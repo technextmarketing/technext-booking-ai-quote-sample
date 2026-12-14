@@ -292,6 +292,9 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .opts .btn{height:34px;padding:0 14px;font-size:13px;border-radius:10px;animation:msgIn .35s var(--out) both}
 .opts .btn svg{width:15px;height:15px}
 .opts .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* typing in the chatbox: only the picked answers (and an active Continue) stay */
+.opts.typing .opt:not([aria-pressed="true"]),.opts.typing .btn:disabled{display:none}
+.opts.typing:not(:has(.opt[aria-pressed="true"],.btn:enabled)){min-height:0;margin:0}
 .ai-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:auto 0 0;padding-top:20px}
 .ai-foot button{font:600 13.5px/1.3 var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);padding:6px 0}
 .ai-foot button:hover{color:var(--blue)}
@@ -988,7 +991,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   function chip(label, delay){ var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = label; b.style.animationDelay = (delay || 0) + 'ms'; return b; }
   function ask(i, my){
-    progress(i); opts.innerHTML = ''; setMode(null);
+    progress(i); opts.innerHTML = ''; setMode(null); if (!$('cin').value.trim()) opts.classList.remove('typing');
     var q = Qs[i];
     return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(){
       var picked = [], btns = [];
@@ -1031,7 +1034,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
         var sk = chip('Skip this one'); sk.onclick = function(){ if (my !== run) return; detailCb = null; setMode(null); opts.innerHTML = ''; res(false); };
         opts.appendChild(sk);
         detailCb = function(text){ N.push({k:fu.k, t:text, qi:i}); setMode(null); opts.innerHTML = ''; res(true); };
-        if (!matchMedia('(max-width:767.98px)').matches) $('cin').focus({preventScroll:true});
+        if (!matchMedia('(max-width:767.98px)').matches){ pf = true; $('cin').focus({preventScroll:true}); pf = false; }
       });
     }).then(function(sent){ return say(sent ? 'Got it. That goes in your notes for Jeric and Neil.' : 'No problem. Moving on.', 500, my); });
   }
@@ -1067,10 +1070,16 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     for (var k = 0; k < R.length; k++) if (R[k][0].test(x)) return R[k][1] + tail;
     return 'Good question. I added it to your notes, so Jeric and Neil answer it on your call.';
   }
+  // planning to type -> hide the answers not picked; they come back after sending or when the box is left empty
+  var cin = $('cin'), pf = false;
+  function typingMode(on){ opts.classList.toggle('typing', on); }
+  cin.addEventListener('focus', function(){ if (!pf) typingMode(true); });
+  cin.addEventListener('input', function(){ if (cin.value.trim()) typingMode(true); });
+  cin.addEventListener('blur', function(e){ if (!cin.value.trim() && !(e.relatedTarget && opts.contains(e.relatedTarget))) typingMode(false); });
   $('cbox').addEventListener('submit', function(e){
     e.preventDefault();
     var t = $('cin').value.trim(); if (!t || busy) return;
-    $('cin').value = ''; me(t);
+    $('cin').value = ''; typingMode(false); me(t);
     if (mode === 'detail' && detailCb){ var cb = detailCb; detailCb = null; cb(t); return; }
     N.push({k:/\?\s*$/.test(t) ? 'Your question' : 'Your note', t:t, qi:Object.keys(A).length});
     say(esc(reply(t)), 700, run).catch(function(){});
