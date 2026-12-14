@@ -282,14 +282,15 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;min-height:42px}
-.opt{min-height:42px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:600 14px/1.2 var(--font);color:var(--ink);text-align:left;
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;min-height:34px}
+.opt{min-height:32px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:600 12.5px/1.25 var(--font);color:var(--ink);text-align:left;
   transition:border-color .2s,color .2s,background-color .2s,transform .2s var(--out);animation:msgIn .35s var(--out) both}
 .opt:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
 .opt:active{transform:scale(.97)}
 .opt[aria-pressed="true"]{background:var(--blue-050);border-color:var(--blue);color:var(--blue)}
 .opt[aria-pressed="true"]::before{content:"\2713\00a0"}
-.opts .btn{height:42px;animation:msgIn .35s var(--out) both}
+.opts .btn{height:34px;padding:0 14px;font-size:13px;border-radius:10px;animation:msgIn .35s var(--out) both}
+.opts .btn svg{width:15px;height:15px}
 .opts .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .ai-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:auto 0 0;padding-top:20px}
 .ai-foot button{font:600 13.5px/1.3 var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);padding:6px 0}
@@ -304,7 +305,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- v3: Nexi profile beside the chat, Nexi avatar on her messages, chatbox ---------- */
-.ai-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;flex:1;min-height:0}
+.ai-body{display:block;flex:1;min-height:0}
 .ai-main{display:flex;flex-direction:column;min-width:0}
 .nx-card{align-self:start;position:sticky;top:20px;padding:20px 16px 18px;border:1px solid var(--blue-100);border-radius:16px;background:linear-gradient(180deg,var(--blue-050),var(--paper) 62%);text-align:center}
 .nx-pw{position:relative;width:112px;height:112px;margin:0 auto 12px}
@@ -510,7 +511,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 }
 @media screen and (max-width:767.98px){
   .chat{max-height:none;min-height:0}
-  .opt{font-size:13.5px;padding:9px 14px}
+  .opt{font-size:12.5px;padding:6px 11px}
   .ai-foot{flex-direction:column-reverse;align-items:flex-start;gap:4px}
   .qt{padding:24px 18px}
   .q-top img{width:110px}
@@ -646,14 +647,6 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit details</button></div>
     <h2 id="aiH">5 quick questions for your <span>quotation</span></h2>
     <div class="ai-body">
-      <aside class="nx-card" id="nxCard" aria-label="Nexi, TechNext assistant">
-        <div class="nx-pw"><div class="nx-pic"><img src="assets/nexi-avatar.webp" alt="Nexi, the TechNext robot" width="112" height="112"></div><span class="nx-dot" aria-hidden="true"></span></div>
-        <p class="nx-name">Nexi</p>
-        <p class="nx-role">TechNext assistant</p>
-        <p class="nx-st" id="nxSt">Online</p>
-        <p class="nx-bio">Allergic to messy books. I ask five quick questions, then draft your quotation.</p>
-        <ul class="nx-list"><li>Asks about your pain points</li><li>Takes your own questions</li><li>Passes your notes to Jeric and Neil</li></ul>
-      </aside>
       <div class="ai-main">
         <div class="prog"><ol id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span id="progTxt">Question 1 of 5</span></div>
         <div class="chat" id="chat" aria-live="polite"></div>
@@ -923,17 +916,17 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var f = focusIx(), partner = f === 3;
     return [
       { id:'pain', short:'Biggest headaches', multi:true, max:3,
-        ask:'First, the mess. What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.',
+        ask:'What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.',
         opts: PAINS[f].map(function(x){ return x.t; }).concat(['Something else']) },
       { id:'vol', short:'Invoices a month',
         ask:(partner ? 'Across your clients, about how many sales invoices go out each month?' : 'About how many sales invoices and receipts does ' + esc(val('c')) + ' issue each month?') + ' So I size it right.',
         opts:['Under 200','200 to 1,000','1,000 to 5,000','More than 5,000'],
-        ack:['Small and tidy. A lighter set-up fits.','Noted. That is hours of SLSP work a month I can take off you.','That volume by hand? No. Automation pays back fastest here.','Big one. We plan the data import and checks with extra care.'] },
+        ack:['Thanks, noted.','Thanks, noted.','Thanks, noted.','Thanks, noted. We plan the data import with care.'] },
       { id:'br', short: partner ? 'Client companies, first year' : 'Branches / TINs',
         ask: partner ? 'How many client companies would you move onto the system in the first year?' : 'How many branches or TINs need BIR-ready books?',
         opts: partner ? ['1 to 5','6 to 20','21 to 50','More than 50'] : ['1 (head office only)','2 to 3','4 to 10','More than 10'],
-        ack: partner ? ['Good. We start with one client and build the routine.','Noted. One routine your team repeats per client.','Noted. That needs a set routine across every client.','Noted. Your adviser plans the roll-out with you.'] :
-                       ['One TIN. Simple. I like simple.','Noted. Each branch gets its own BIR reports.','Noted. One set-up that covers every branch.','Noted. Your adviser maps every entity with you on the call.'] },
+        ack: partner ? ['Thanks, noted.','Thanks, noted.','Thanks, noted.','Thanks. Your adviser plans the roll-out with you.'] :
+                       ['Thanks, noted.','Thanks. Each branch gets its own BIR reports.','Thanks. One set-up covers every branch.','Thanks. Your adviser maps every entity with you.'] },
       [ { id:'st', short:'CAS / CBA status', ask:'Where are you with BIR CAS or CBA registration?',
           opts:['Not started yet','Application filed','Registered, the system needs updating','Not sure'] },
         { id:'st', short:'Current books', ask:'Do your books already run on a registered CAS or CBA?',
@@ -959,7 +952,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   function bot(html){ return botRow('', html); }
   function me(text){ var r = document.createElement('div'); r.className = 'row me'; var m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; r.appendChild(m); chat.appendChild(r); scrollChat(); }
-  function setBusy(b){ busy = b; $('csend').disabled = b; $('nxCard').classList.toggle('typing', b); $('nxSt').textContent = b ? 'Typing…' : 'Online'; }
+  function setBusy(b){ busy = b; $('csend').disabled = b; }
   function say(html, ms, my){
     setBusy(true);
     var t = botRow('typing', '<i></i><i></i><i></i>', NX_IDLE); t.querySelector('.msg').setAttribute('aria-label', 'Nexi is typing');
@@ -970,7 +963,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('progTxt').textContent = i >= 5 ? 'All 5 answered' : 'Question ' + (i + 1) + ' of 5';
     $('aiBack').disabled = i === 0 || i >= 5;
   }
-  function intro(){ return 'Hi ' + esc(first()) + '! I\'m Nexi. Five quick questions about <b>' + esc(val('c')) + '</b>, then I draft your quotation. Jeric and Neil check it with you on the call.'; }
+  function intro(){ return '<small>Nexi \u00b7 TechNext assistant</small>Hi ' + esc(first()) + ', I\'m Nexi. I ask five quick questions about <b>' + esc(val('c')) + '</b>, then draft your quotation for Jeric and Neil to check with you on the call. You can type your own questions below any time.'; }
   function setMode(m, ph){ mode = m; $('cbox').classList.toggle('ask', m === 'detail'); $('cin').placeholder = ph || 'Ask Nexi a question, or add detail'; }
 
   function openAI(){
@@ -1025,9 +1018,9 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     });
   }
   function painAck(a){
-    var P = PAINS[focusIx()], hand = a.some(function(i){ return P[i] && P[i].hand; });
-    if (!a.length || (a.length === 1 && !P[a[0]])) return 'Something else? Tell me more in a second.';
-    return hand ? 'By hand?! Hmph. It\'s not you. It\'s the process. Noted.' : 'Mess detected. I\'ll aim your quotation right at it.';
+    var P = PAINS[focusIx()];
+    if (!a.length || (a.length === 1 && !P[a[0]])) return 'Thanks. Tell me more in a moment.';
+    return 'Thanks. I\'ll build your quotation around ' + (a.length === 1 ? 'that.' : 'these.');
   }
   // Nexi asks for more detail: the client types it in the chatbox, or skips
   function askDetail(fu, i, my){
@@ -1046,7 +1039,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     if (my !== run) return;
     var q = Qs[i]; A[q.id] = a; opts.innerHTML = ''; me(ansText(q));
     var ack = q.id === 'pain' ? painAck(a)
-      : q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' straight from the system. Type it once. Done.' : 'No problem, we pick the reports with you on the call.')
+      : q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' from the system.' : 'No problem, we pick the reports with you on the call.')
       : q.ack[a];
     var fu = null;
     if (q.id === 'pain') fu = {k:'What goes wrong today', ask:'Tell me in one line what goes wrong today. Like: <q>SLSP takes three days and still has errors.</q> Type it below, or skip.'};
@@ -1062,7 +1055,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var R = [
       [/odoo|licen|subscription/, 'Odoo licences are not in TechNext\'s quotation. Odoo S.A. quotes and bills them directly.'],
       [/price|cost|how much|magkano|budget|expensive|discount|mahal/, 'Fair question. Your draft quotation shows the price for your answers. Jeric and Neil confirm scope and price on the call.'],
-      [/penalt|audit|fine\b|rdo|letter/, 'Audits get scary when numbers live in ten files. In one system, every entry keeps an audit trail.'],
+      [/penalt|audit|fine\b|rdo|letter/, 'In one system, every entry keeps an audit trail, so you can show where each number came from.'],
       [/quickbooks|xero|excel|sap|peachtree|sage|keep|current software|existing/, 'You don\'t have to throw out what you use today. Your adviser checks on the call what connects and what moves.'],
       [/eis|e-invoic|einvoic|pti|permit to issue/, 'EIS is the BIR\'s e-invoicing system. Your quotation includes or offers an EIS readiness check with a written action list.'],
       [/\bcas\b|\bcba\b|accredit|register|permit/, 'We prepare the documents for your CAS application. The BIR decides on it. TechNext is not affiliated with the BIR.'],
@@ -1084,7 +1077,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   });
   function build(my){
     progress(5);
-    return say('All five done, ' + esc(first()) + '! Drafting your quotation now.<ul class="build" id="build"><li>Reading your answers and notes</li><li>Matching TechNext services to your pain points</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
+    return say('Thanks, ' + esc(first()) + '. Drafting your quotation now.<ul class="build" id="build"><li>Reading your answers and notes</li><li>Matching TechNext services to your pain points</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
       var li = $('build').children, k = 0;
       return new Promise(function(res){
         (function step(){
