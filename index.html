@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Book your BIR Blueprint Call + AI quotation | TechNext (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* SAMPLE 14 Dec 2026 v2: + step 2b (AI assistant asks 5 questions after the basic details) and step 2c (draft quotation
+   built from the TechNext Odoo quotation template, t24 layout). LOCAL ONLY, nothing pushed to Odoo.
+   v1: TechNext booking page in a 3-pane layout (details | month | times), light brand.
+   Odoo /appointment/2 would get this look through tn-booking.css; this file is a static mock with sample slots. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --faint:#C2BFCC; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --ok:#137A4A;
+  --shadow:0 2px 6px rgba(31,31,61,.05),0 24px 48px -30px rgba(31,31,61,.32);
+  --shadow-blue:0 12px 28px -12px rgba(49,103,202,.55);
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 32px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+::selection{background:var(--blue-100);color:var(--ink)}
+
+/* ---------- the card: details | month | times ---------- */
+.bk{width:100%;max-width:1260px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:380px minmax(0,1fr) 340px;min-height:600px;overflow:hidden;
+  animation:rise .6s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.pane{padding:28px}
+.pane + .pane{border-left:1px solid var(--line)}
+
+/* live step-1 copy, inside the details column */
+.warn{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px 7px 11px;border-radius:999px;background:#FDF6E9;color:var(--amber);font:700 13.5px/1.2 var(--font)}
+.warn svg{width:16px;height:16px;flex:none}
+/* live red deadline pill (tn-booking.css .tnb-warn), sized to stay on one row in the column */
+.info{container-type:inline-size}
+.info .warn{display:inline-flex;align-items:center;gap:.5em;margin:0 0 16px;padding:.62em .9em .62em .7em;border-radius:10px;background:#D92D20;color:#fff;
+  font:800 clamp(10px,3.6cqi,18px)/1.1 var(--display);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;max-width:100%;
+  box-shadow:0 12px 24px -12px rgba(217,45,32,.8)}
+.info .warn svg{width:1.2em;height:1.2em;flex:none}
+.info h1.ttl{font:800 1.85rem/1.12 var(--display);letter-spacing:-.025em;color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.info h1.ttl span{color:var(--blue)}
+.lead{font-size:15px;line-height:1.6;color:var(--body);max-width:60ch;margin:0 0 22px}
+.lead b{color:var(--ink);font-weight:600}
+.plan-note{margin:auto 0 0;padding-top:22px;font-size:11px;line-height:1.45;color:var(--muted);max-width:72ch}
+/* details */
+.info{display:flex;flex-direction:column;gap:0}
+.info .logo{display:block;width:150px;height:auto;margin:0 0 22px}
+.who{font:700 1.05rem/1.3 var(--display);color:var(--ink);margin:0 0 18px}
+
+.info h1{font:800 1.6rem/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0 0 12px;text-wrap:balance}
+.info h1 span{color:var(--blue)}
+.desc{font-size:15px;line-height:1.6;margin:0 0 20px}
+.desc b{color:var(--ink);font-weight:600}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.meta li{display:flex;align-items:center;gap:12px;font:500 15px/1.3 var(--font);color:var(--ink)}
+.ico{width:20px;height:20px;flex:none;color:var(--blue);overflow:visible}
+.ico path,.ico rect,.ico circle,.ico polyline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.motion .ico *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--out) forwards}
+.motion .meta li:nth-child(2) .ico *{animation-delay:.12s}.motion .meta li:nth-child(3) .ico *{animation-delay:.24s}
+.motion .meta li:nth-child(4) .ico *{animation-delay:.36s}.motion .meta li:nth-child(5) .ico *{animation-delay:.48s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tz{display:inline-flex;align-items:center;gap:4px;position:relative}
+.tz select{appearance:none;border:0;background:transparent;font:inherit;color:inherit;padding:2px 18px 2px 0;cursor:pointer;border-radius:6px;field-sizing:content}
+.tz svg{position:absolute;right:0;width:12px;height:12px;pointer-events:none;color:var(--muted)}
+.picked{display:none;margin:4px 0 0;padding:12px 14px;border-radius:12px;background:var(--blue-050);color:var(--ink);font:600 14px/1.45 var(--font)}
+.picked small{display:block;font-weight:500;color:var(--body)}
+.is-form .picked,.is-done .picked{display:block}
+.note{margin:auto 0 0;padding-top:22px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.deadline{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:600 13px/1.3 var(--font);color:var(--amber)}
+.deadline svg{width:16px;height:16px;flex:none}
+
+/* month */
+/* card title (live: "Book your Expert Advisor"), bare icon, no tile */
+.cal-title{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 14px;font:800 1.5rem/1.2 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.cal-title svg{width:24px;height:24px;flex:none;color:var(--blue)}
+.times .t-head{height:36px;padding-bottom:0;margin-bottom:16px;border-bottom:0}
+/* calendar: same look + motion as live tn-booking.css (#calendarHeader, .o_day_wrapper) */
+.cal-head{display:flex;align-items:center;gap:8px;height:48px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.cal-head h2{font:800 1.15rem/1 var(--display);color:var(--ink);margin:0 auto 0 0;letter-spacing:-.02em;white-space:nowrap}
+.cal-head h2 span{color:inherit;font-weight:inherit}
+.open-days{display:inline-flex;align-items:center;height:26px;font:600 12px/1 var(--font);color:var(--blue);padding:0 10px 0 22px;border-radius:999px;
+  background:radial-gradient(circle at 12px 50%,var(--blue) 3px,transparent 3.5px),var(--blue-050);margin-right:4px;white-space:nowrap}
+.nav{display:flex;gap:8px}
+.nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);transition:border-color .2s,color .2s}
+.nav button:hover:not(:disabled){border-color:var(--blue-300);color:var(--blue)}
+.nav button:disabled{display:none}
+.nav svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.grid > *{padding:3px}
+.dow{height:40px;display:grid;place-items:center;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day{margin:0 auto;width:52px;max-width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:0;border-radius:12px;border:1px solid transparent;
+  font:500 15px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--faint);background:transparent;position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,color .2s,border-color .2s}
+.day.on{color:var(--ink);background:var(--paper);border-color:var(--blue-100);font-weight:700;cursor:pointer;padding-bottom:6px;
+  box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25)}
+/* availability: one dot per open time */
+.day.on::after{content:"";position:absolute;bottom:8px;left:50%;height:4px;width:calc(var(--n,1) * 6px);transform:translateX(-50%);
+  background:radial-gradient(circle,var(--blue) 2px,transparent 2.2px) 0 50%/6px 4px repeat-x}
+.day.on:hover{transform:translateY(-2px);border-color:var(--blue-300);color:var(--blue);box-shadow:0 12px 20px -14px rgba(49,103,202,.7)}
+.day.on:active{transform:scale(.95);transition-duration:.08s}
+/* the chosen day fills from its centre */
+.day.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--blue);clip-path:circle(0% at 50% 50%);transition:clip-path .45s var(--out)}
+.day.sel,.day.sel:hover{color:#fff;border-color:transparent;transform:none;box-shadow:var(--shadow-blue)}
+.day.sel::before{clip-path:circle(75% at 50% 50%)}
+.day.sel::after{background-image:radial-gradient(circle,#fff 2px,transparent 2.2px)}
+/* today: blue number with a short bar */
+.day.today:not(.on){color:var(--blue);font-weight:700}
+.day.today:not(.on)::after{content:"";position:absolute;bottom:9px;left:50%;width:14px;height:2px;margin-left:-7px;border-radius:1px;background:var(--blue)}
+@keyframes tnbPop{from{opacity:0;transform:scale(.82)}}
+.motion .day.on.wave{animation:tnbPop .5s var(--out) backwards;animation-delay:calc(var(--d,0) * 35ms + .1s)}
+
+/* times */
+.times{display:flex;flex-direction:column;min-height:0}
+.t-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;height:48px;border-bottom:1px solid var(--line)}
+.t-head h3{font:700 1.05rem/1 var(--display);color:var(--ink);margin:0}
+.t-head h3 span{color:var(--muted);font-weight:500}
+.seg{display:flex;padding:3px;border-radius:10px;background:var(--alt);border:1px solid var(--line)}
+.seg button{padding:5px 9px;border-radius:7px;font:600 12px/1 var(--font);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(31,31,61,.12)}
+/* times: same look + motion as live tn-booking.css (#slotsList .o_slot_hours) */
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px;overflow-y:auto;overscroll-behavior:contain;max-height:404px;
+  margin:0 -6px 0 -2px;padding:2px 6px 8px 2px;scrollbar-width:thin;scrollbar-color:#CBD5E8 transparent}
+.tb{position:relative;overflow:hidden;isolation:isolate;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);
+  font:700 14.5px/1 var(--font);font-variant-numeric:tabular-nums;padding:0 10px 0 28px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s,box-shadow .2s}
+.tb::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#21B799;
+  box-shadow:0 0 0 3px rgba(33,183,153,.16);transition:background .2s,box-shadow .2s}
+.tb::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);clip-path:inset(0 100% 0 0);transition:clip-path .35s var(--out)}
+.tb:hover,.tb:focus-visible{transform:translateY(-2px);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+.tb:hover::after,.tb:focus-visible::after,.tb.is-picking::after{clip-path:inset(0 0 0 0)}
+.tb:hover::before,.tb:focus-visible::before,.tb.is-picking::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.tb:active{transform:scale(.97);transition-duration:.08s}
+.tb.is-picking{color:#fff;border-color:var(--blue)}
+.tb.is-picking::before{animation:tnbBeat .8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes tnbBeat{50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@keyframes tnbSlot{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.motion .slots.fresh .tb{animation:tnbSlot .45s var(--out) backwards}
+.empty{grid-column:1 / -1;margin:24px 0 0;font-size:14px;color:var(--muted);text-align:center}
+
+/* step 2: form replaces month + times */
+.form,.done{display:none;grid-column:2 / 4;border-left:1px solid var(--line)}
+.is-form .cal,.is-form .times,.is-done .cal,.is-done .times{display:none}
+.is-form .form{display:block}
+.is-done .done{display:flex}
+.form h2,.done h2{font:800 1.5rem/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin:0 0 6px}
+.form h2 span,.done h2 span{color:var(--blue)}
+.form > p{margin:0 0 24px;font-size:15px;line-height:1.55}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:none}
+.fields .wide{grid-column:1 / -1}
+label{display:block;font:600 14px/1.3 var(--font);color:var(--ink);margin:0 0 7px}
+label i{font-style:normal;color:var(--muted);font-weight:500}
+label b{color:#D93A30;font-weight:600}
+select{appearance:none;padding-right:38px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2377778F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;cursor:pointer}
+select:invalid{color:var(--faint)}
+.when{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;margin:0 0 22px;padding:12px 16px;border-radius:12px;background:var(--blue-050)}
+.when p{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.when span{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.when strong{font-weight:700}
+.change{font:600 14px/1 var(--font);color:var(--blue);padding:8px 10px;border-radius:8px}
+.change:hover{background:var(--paper)}
+.cfnote{max-width:none;margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+.is-form .picked{display:none}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;font:500 15px/1.4 var(--font);color:var(--ink);
+  transition:border-color .2s,box-shadow .2s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-050)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.actions{display:flex;gap:10px;justify-content:flex-end;max-width:none;margin:16px 0 0}
+.btn{height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--font);display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .2s var(--out)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--alt)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+.btn.primary:hover{background:var(--blue-700)}
+.btn svg{width:18px;height:18px}
+.err{grid-column:1 / -1;margin:0;color:#D93A30;font-size:14px}
+.err:empty{display:none}
+[aria-invalid="true"]{border-color:#D93A30!important}
+
+/* step 3: confirmation, one wide card */
+.done{display:none;grid-column:1 / -1;border-left:0;padding:36px 40px 32px}
+.is-done{max-width:960px;grid-template-columns:minmax(0,1fr)!important}
+.is-done > .pane{display:none!important}
+.is-done .done{display:block}
+.d-head{display:flex;gap:18px;align-items:flex-start;margin:0 0 22px}
+.d-head .ok{width:48px;height:48px;flex:none;color:var(--ok)}
+.d-head .ok *{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.motion .is-done .d-head .ok *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--out) .1s forwards}
+.motion .is-done .d-head .ok polyline{animation-delay:.45s}
+.done h2{font:800 1.75rem/1.15 var(--display);color:var(--ink);letter-spacing:-.02em;margin:2px 0 8px;text-wrap:balance}
+.done h2 span{color:var(--blue)}
+.d-head p{margin:0;font-size:15.5px;line-height:1.6;max-width:60ch}
+.d-count{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 18px;border-radius:14px;background:var(--blue-050);margin:0 0 24px}
+.d-count p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.d-dl{display:flex;align-items:center;gap:10px;font-weight:700;color:#D92D20!important}
+.d-dl b{font:800 13px/1 var(--font);color:#fff;background:#D92D20;box-shadow:0 8px 16px -10px rgba(217,45,32,.8);text-transform:uppercase;letter-spacing:.02em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 28px}
+.d-box{border:1px solid var(--line);border-radius:16px;padding:22px}
+.d-k{margin:0 0 10px;font:700 12px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.d-k2{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.d-box h3{font:700 1.1rem/1.3 var(--display);color:var(--ink);margin:0 0 14px}
+.d-rows,.d-contact,.d-people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.d-rows li,.d-contact li{display:flex;align-items:flex-start;gap:12px;font:500 15px/1.4 var(--font);color:var(--ink)}
+.d-rows small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.d-rows .ico{margin-top:1px}
+.d-contact svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.d-contact span{overflow-wrap:anywhere}
+.d-cal{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.btn.line{border:1px solid var(--line);height:40px;padding:0 14px;font-size:14px;text-decoration:none}
+.btn.line:hover{border-color:var(--blue);color:var(--blue);background:var(--paper)}
+.btn.line svg{width:16px;height:16px}
+.d-people li{display:flex;flex-direction:column;font-size:15px;color:var(--ink)}
+.d-people small{font-size:13px;color:var(--muted)}
+.d-qa{margin:0;display:flex;flex-direction:column;gap:12px}
+.d-qa dt{font-size:13px;color:var(--muted);margin:0 0 2px}
+.d-qa dd{margin:0;font:500 15px/1.4 var(--font);color:var(--ink);overflow-wrap:anywhere}
+.d-film{margin:0 0 28px}
+.player{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--blue-700),var(--blue));aspect-ratio:16/9;box-shadow:var(--shadow)}
+.player video{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:5%;bottom:9%;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 9px;border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1 var(--font);box-shadow:0 10px 30px -10px rgba(31,31,61,.5);transition:transform .2s var(--out)}
+.play:hover{transform:scale(1.04)}
+.play svg{width:34px;height:34px;padding:9px;border-radius:50%;background:var(--blue);color:#fff}
+.play small{font-weight:500;color:var(--muted)}
+.sound{position:absolute;left:4%;top:7%;display:none;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(31,31,61,.72);color:#fff;font:600 14px/1 var(--font);backdrop-filter:blur(6px)}
+.sound svg{width:20px;height:20px}
+.player.is-playing .play{display:none}
+.player.is-playing.is-muted .sound{display:flex}
+.d-cap{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.d-read{margin:0 0 28px;padding:0 0 28px;border-bottom:1px solid var(--line)}
+.d-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.d-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 40px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .2s,transform .25s var(--out),box-shadow .25s}
+.d-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.d-card span{font:600 12px/1 var(--font);color:var(--blue)}
+.d-card strong{font:600 14.5px/1.35 var(--font)}
+.d-card svg{position:absolute;left:16px;bottom:14px;width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--out)}
+.d-card:hover svg{transform:translateX(4px)}
+.d-refer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 18px;border-radius:14px;background:var(--alt);border:1px solid var(--line)}
+.d-refer p{margin:0;font-size:14.5px;line-height:1.5}
+.d-refer strong{color:var(--ink)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.d-change{margin:22px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.d-change a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.d-change a:hover{color:var(--blue)}
+
+/* ---------- step 2b: AI assistant, 5 questions ---------- */
+.ai{display:none;grid-column:2 / 4;border-left:1px solid var(--line)}
+.is-ai .cal,.is-ai .times{display:none}
+.is-ai .ai{display:flex;flex-direction:column}
+.ai-badge{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font:700 12px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.ai-badge svg{width:16px;height:16px;flex:none}
+.ai h2{font:800 1.5rem/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin:0 0 6px}
+.ai h2 span{color:var(--blue)}
+.ai-sub{margin:0 0 18px;font-size:15px;line-height:1.55}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.prog ol{display:flex;gap:6px;flex:1;list-style:none;margin:0;padding:0}
+.prog li{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.prog li::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+.prog li.on::after{transform:none}
+.prog span{font:600 13px/1 var(--font);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:230px;max-height:390px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px 2px;scrollbar-width:thin;scrollbar-color:#CBD5E8 transparent}
+.msg{max-width:min(580px,90%);padding:11px 15px;border-radius:16px;font:500 15px/1.5 var(--font);animation:msgIn .4s var(--out) both}
+.msg.bot{align-self:flex-start;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:6px}
+.msg.bot small{display:block;margin:0 0 3px;font:700 11px/1.2 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.msg.bot b{font-weight:700}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.msg.typing{display:inline-flex;gap:5px;padding:15px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;min-height:42px}
+.opt{min-height:42px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:600 14px/1.2 var(--font);color:var(--ink);text-align:left;
+  transition:border-color .2s,color .2s,background-color .2s,transform .2s var(--out);animation:msgIn .35s var(--out) both}
+.opt:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:var(--blue-050);border-color:var(--blue);color:var(--blue)}
+.opt[aria-pressed="true"]::before{content:"\2713\00a0"}
+.opts .btn{height:42px;animation:msgIn .35s var(--out) both}
+.opts .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ai-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:auto 0 0;padding-top:20px}
+.ai-foot button{font:600 13.5px/1.3 var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);padding:6px 0}
+.ai-foot button:hover{color:var(--blue)}
+.ai-foot button:disabled{visibility:hidden}
+.build{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:9px}
+.build li{display:flex;align-items:center;gap:10px;font:500 14.5px/1.3 var(--font);color:var(--muted);transition:color .3s}
+.build li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.build li.run::before{border-color:var(--blue-100);border-top-color:var(--blue);animation:spin .8s linear infinite}
+.build li.ok{color:var(--ink)}
+.build li.ok::before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- step 2c: draft quotation (same blocks as the Odoo quotation template t24) ---------- */
+.qt{display:none;grid-column:1 / -1;padding:36px 40px 32px}
+.is-quote{max-width:960px;grid-template-columns:minmax(0,1fr)!important}
+.is-quote > .pane{display:none!important}
+.is-quote .qt{display:block;animation:rise .5s var(--out) both}
+.q-sample{display:flex;gap:8px;align-items:flex-start;margin:0 0 22px;padding:9px 14px;border-radius:10px;background:#FDF6E9;color:var(--amber);font:600 13px/1.45 var(--font)}
+.q-sample svg{width:16px;height:16px;flex:none;margin-top:1px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 26px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.q-top img{width:132px;height:auto;display:block}
+.q-top p{margin:0;text-align:right;font-size:13px;line-height:1.45;color:var(--muted)}
+.q-top b{color:var(--ink);font-weight:700}
+.q-kick{margin:0 0 8px;font:700 12px/1.35 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.qt h2{font:800 1.85rem/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0 0 10px;text-wrap:balance}
+.qt h2 span{color:var(--blue)}
+.q-intro{margin:0 0 20px;font-size:15.5px;line-height:1.6;max-width:70ch}
+.q-intro b{color:var(--ink);font-weight:600}
+.q-sum{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px 20px;margin:0 0 16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px}
+.q-sum dt{font-size:12.5px;color:var(--muted);margin:0 0 5px}
+.q-sum dd{margin:0;font:600 16px/1.2 var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+.q-sum dd.big{font:800 1.65rem/1.05 var(--display);letter-spacing:-.01em}
+.q-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.q-btns .btn.line{height:46px;font-size:15px;padding:0 18px}
+.q-help{margin:0 0 30px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.q-basis{padding:18px 20px;border-radius:14px;background:var(--blue-050);margin:0}
+.q-basis .d-k{margin-bottom:12px}
+.q-basis dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;margin:0}
+.q-basis dt{font-size:12.5px;color:var(--body)}
+.q-basis dd{margin:3px 0 0;font:600 14.5px/1.4 var(--font);color:var(--ink)}
+.q-sec{padding:28px 0 0;margin:30px 0 0;border-top:1px solid var(--line)}
+.q-sec > h3{font:800 1.3rem/1.2 var(--display);color:var(--ink);margin:0 0 16px;letter-spacing:-.01em}
+.q-sec > h3 span{color:var(--blue)}
+.q-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0 0 14px;padding:18px 20px;border-radius:14px;background:var(--alt);border:1px solid var(--line)}
+.q-det dt{font-size:12.5px;color:var(--muted)}
+.q-det dd{margin:3px 0 0;font:600 14.5px/1.35 var(--font);color:var(--ink)}
+.q-parties{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;margin:0 0 18px}
+.q-parties > div{padding:16px 20px;font-size:14px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.q-parties > div + div{border-left:1px solid var(--line)}
+.q-parties .d-k{margin:0 0 6px}
+.q-parties b{font-weight:700}
+.q-parties a{color:var(--blue)}
+.q-parties i{font-style:normal;color:var(--muted)}
+.q-cur{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.q-lines{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.q-lines th{background:var(--blue-100);color:var(--ink);font:700 12.5px/1.2 var(--font);padding:10px 12px;text-align:right;white-space:nowrap}
+.q-lines th:first-child{text-align:left;border-radius:8px 0 0 8px}
+.q-lines th:last-child{border-radius:0 8px 8px 0}
+.q-lines td{padding:12px;vertical-align:top;text-align:right;font-size:14px;line-height:1.4;color:var(--ink);border-bottom:1px solid var(--line)}
+.q-lines td:first-child{text-align:left}
+.q-lines tr.sec td{color:var(--blue);font:700 14px/1.3 var(--font);border-bottom:0;padding-top:22px}
+.q-lines .ln strong{display:block;font-weight:700}
+.q-lines .ln small{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.q-lines .ln .mq{display:none}
+.q-lines td.u{color:var(--muted);white-space:nowrap}
+.q-lines td.a{font-weight:700;white-space:nowrap}
+.q-lines tr.sub td{border-bottom:0;font-weight:600;color:var(--body);padding-top:10px}
+.q-lines tr.sub td.a{color:var(--ink)}
+.q-lines tr.note td{border-bottom:0;font-style:italic;font-size:13px;color:var(--muted);padding-top:4px;padding-bottom:4px}
+.q-tot{display:grid;grid-template-columns:1fr auto;gap:8px 28px;max-width:360px;margin:14px 0 0 auto;padding:0 12px;font-size:14px;color:var(--body)}
+.q-tot dt{text-align:right}
+.q-tot dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.q-total{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0 0;padding:18px 22px;border-radius:14px;background:var(--blue-050)}
+.q-total p{margin:0;font:700 17px/1.3 var(--display);color:var(--ink)}
+.q-total small{display:block;margin-top:3px;font:500 12.5px/1.4 var(--font);color:var(--body)}
+.q-total strong{font:800 1.75rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-opt{margin:16px 0 0;padding:16px 20px;border:1.5px dashed var(--blue-300);border-radius:14px}
+.q-opt .d-k{margin-bottom:8px}
+.q-opt-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:6px 0}
+.q-opt-row + .q-opt-row{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.q-opt-row strong{display:block;font:700 14.5px/1.35 var(--font);color:var(--ink)}
+.q-opt-row small{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.q-opt-row b{font:700 15px/1.35 var(--font);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.q-opt-foot{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.q-lic{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--body)}
+.q-lic b{color:var(--ink)}
+.q-terms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q-terms li{position:relative;padding-left:18px;font-size:14px;line-height:1.55}
+.q-terms li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.q-terms strong{display:block;color:var(--ink);font-weight:700}
+.q-steps{list-style:none;margin:0;padding:0}
+.q-steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.q-steps li:last-child{border-bottom:0}
+.q-steps .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font);border:1.5px solid var(--blue);color:var(--blue);background:var(--paper)}
+.q-steps li.tn .n{background:var(--blue);color:#fff}
+.q-steps .who{font:600 12px/1.2 var(--font);color:var(--muted);margin:0 0 2px}
+.q-steps strong{display:block;font:700 15px/1.3 var(--font);color:var(--ink)}
+.q-steps small{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--body)}
+.q-steps .when2{font:700 12.5px/1.3 var(--font);color:var(--blue);text-align:right;white-space:nowrap}
+.q-val{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.q-val li{padding:16px 18px;border-radius:14px;background:var(--blue-050)}
+.q-val b{display:block;font:800 1.15rem/1 var(--display);color:var(--blue);margin:0 0 8px}
+.q-val strong{display:block;font:700 14.5px/1.35 var(--font);color:var(--ink)}
+.q-val small{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--body)}
+.q-next{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;margin:32px 0 0;padding:18px 22px;border-radius:14px;background:var(--alt);border:1px solid var(--line)}
+.q-next p{flex:1 1 320px;margin:0;font-size:14.5px;line-height:1.5}
+.q-next strong{color:var(--ink)}
+/* confirmation: link back to the draft quotation */
+.d-quote{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 24px;padding:16px 18px;border:1px solid var(--blue-100);border-radius:14px;background:var(--paper)}
+.has-quote .d-quote{display:flex}
+.d-quote .d-k{margin:0 0 4px}
+.d-quote p:not(.d-k){margin:0;font-size:15px;color:var(--ink)}
+.d-quote p span{color:var(--muted)}
+
+.foot{margin:22px 0 0;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font:500 13px/1.4 var(--font);color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--blue)}
+
+/* ---------- tablet: details on top, month + times side by side ---------- */
+@media screen and (max-width:1099.98px){
+  .d-cards{grid-template-columns:1fr 1fr}
+  .bk{grid-template-columns:minmax(0,1fr) 320px;max-width:860px}
+  .info{grid-column:1 / -1;border-bottom:1px solid var(--line)}
+  .info .note{margin-top:0}
+  .cal{border-left:0!important}
+  .form,.done{grid-column:1 / -1;border-left:0}
+}
+/* ---------- phone: one column; details compact (no long copy) ---------- */
+@media screen and (max-width:767.98px){
+  body{padding:16px 12px 24px;justify-content:flex-start}
+  .bk{grid-template-columns:minmax(0,1fr);border-radius:16px;min-height:0}
+  .pane{padding:20px}
+  .times .t-head{height:48px;border-bottom:1px solid var(--line)}
+  .cal-title{font-size:1.3rem;height:auto;margin-bottom:10px}
+  .pane + .pane{border-left:0;border-top:1px solid var(--line)}
+  .info{border-bottom:0}
+  .info .logo{width:120px;margin-bottom:16px}
+  .info h1{font-size:1.35rem}
+  .lead,.plan-note{display:none}
+  .info h1.ttl{font-size:min(1.85rem,7.4vw);line-height:1.12}
+  .warn{font-size:12.5px}
+  .meta{flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;gap:0 min(14px,3vw)}
+  .meta li{font-size:min(13.5px,3.4vw);gap:6px;white-space:nowrap;min-width:0}
+  .meta .ico{width:18px;height:18px}
+  .tz select{padding-right:15px}
+  .day{border-radius:10px;font-size:14px}
+  .day.on::after{bottom:5px}
+  .day.today:not(.on)::after{bottom:6px}
+  .grid > *{padding:2px}
+  .slots{max-height:none;overflow:visible}
+  .fields{grid-template-columns:1fr}
+  .actions{flex-direction:column-reverse}
+  .when{flex-wrap:wrap}
+  .actions .btn{justify-content:center;width:100%}
+  .done{padding:24px 20px}
+  .d-head{flex-direction:column;gap:12px}
+  .done h2{font-size:1.45rem}
+  .d-grid{grid-template-columns:1fr}
+  .d-cards{grid-template-columns:1fr 1fr}
+  .d-count,.d-refer{flex-direction:column;align-items:flex-start}
+  .play span{display:none}.play{padding:7px;right:4%;bottom:7%}
+}
+
+@media screen and (max-width:1099.98px){
+  .ai{grid-column:1 / -1;border-left:0}
+  .q-val{grid-template-columns:1fr}
+}
+@media screen and (max-width:767.98px){
+  .chat{max-height:none;min-height:0}
+  .opt{font-size:13.5px;padding:9px 14px}
+  .ai-foot{flex-direction:column-reverse;align-items:flex-start;gap:4px}
+  .qt{padding:24px 18px}
+  .q-top img{width:110px}
+  .qt h2{font-size:1.45rem}
+  .q-sum{grid-template-columns:1fr 1fr;padding:16px 18px}
+  .q-sum div:nth-child(2){grid-column:1 / -1;order:-1}
+  .q-btns{flex-direction:column}
+  .q-btns .btn{justify-content:center}
+  .q-basis dl,.q-det{grid-template-columns:1fr 1fr}
+  .q-parties{grid-template-columns:1fr}
+  .q-parties > div + div{border-left:0;border-top:1px solid var(--line)}
+  .q-lines{table-layout:fixed}
+  .q-lines th.q,.q-lines th.u{width:0}
+  .q-lines th:last-child{width:112px}
+  .q-lines th.q,.q-lines th.u,.q-lines td.q,.q-lines td.u{padding:0;font-size:0;overflow:hidden;border-left:0;border-right:0}
+  .q-lines .ln .mq{display:block}
+  .q-lines td{padding:11px 8px}
+  .q-total{padding:16px 18px}
+  .q-total strong{font-size:1.4rem}
+  .q-steps li{grid-template-columns:28px minmax(0,1fr)}
+  .q-steps .when2{grid-column:2;text-align:left}
+  .q-next{flex-direction:column;align-items:stretch}
+  .q-next .btn{justify-content:center}
+}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;padding:0;display:block}
+  .foot,.q-btns,.q-help,.q-next,.q-sample{display:none!important}
+  .bk{box-shadow:none;border:0;max-width:none;animation:none;overflow:visible}
+  .qt{padding:0 4px 0 0!important}
+  .qt{padding:0;animation:none}
+  .q-total,.q-opt,.q-lines tr,.q-steps li,.q-val li,.q-parties,.q-det{break-inside:avoid}
+  .q-sec > h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .day.on:hover,.tb:hover{transform:none}
+  .ico *{stroke-dashoffset:0!important}
+  .d-head .ok *{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('motion')</script>
+
+<main class="bk" id="bk" aria-label="Book a BIR Blueprint Call">
+  <!-- details -->
+  <section class="pane info">
+    <img class="logo" src="assets/logo-horizontal.png" alt="TechNext" width="150" height="30">
+    <p class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>BIR EIS (E-Invoicing) Deadline: 31 Dec 2026!</p>
+    <h1 class="ttl">Start Your <span>5 Days* BIR CAS Set-Up</span> Today!</h1>
+    <p class="lead"><b>From 31 December 2026, BIR CAS and CBA users must issue e-invoices, and your Permit to Issue (PTI) comes first.</b> Book a 15&#8209;minute online meeting with a BIR Compliance Expert and leave with your BIR Blueprint and your 5 Days* BIR CAS Set-Up plan.</p>
+    <ul class="meta">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="1"/><polyline points="12 7.5 12 12 15 14" pathLength="1"/></svg>15 min</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5" pathLength="1"/><path d="M15.5 10.5 21 7.5v9l-5.5-3" pathLength="1"/></svg>Google Meet</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5" pathLength="1"/></svg>
+        <span class="tz"><label for="tz" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Time zone</label>
+          <select id="tz"><option value="Asia/Manila">Asia/Manila</option><option value="Asia/Singapore">Asia/Singapore</option></select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span></li>
+    </ul>
+    <p class="picked" id="picked"></p>
+    <p class="plan-note">*Timing depends on your scope and on your data being ready. Your accountant or RDO confirms what applies to you. TechNext is not affiliated with the BIR.</p>
+  </section>
+
+  <!-- month -->
+  <section class="pane cal" aria-labelledby="calTitle">
+    <h2 class="cal-title" id="calTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book your Expert Advisor</h2>
+    <div class="cal-head">
+      <h2 id="month" aria-live="polite"></h2>
+      <span class="open-days">Open days</span>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" id="next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="grid" id="grid" role="grid"></div>
+  </section>
+
+  <!-- times -->
+  <section class="pane times" aria-label="Choose a time">
+    <div class="t-head">
+      <h3 id="dayLabel"></h3>
+      <div class="seg" role="group" aria-label="Clock format">
+        <button type="button" data-h="12" aria-pressed="true">12h</button>
+        <button type="button" data-h="24" aria-pressed="false">24h</button>
+      </div>
+    </div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <!-- step 2: same fields, order and wording as the live form (tn-booking.js, 24-25 Nov 2026 rules) -->
+  <section class="pane form" aria-label="Your details">
+    <div class="when"><p><span>Your meeting</span><strong id="whenTxt"></strong></p><button type="button" class="change" id="back">Change time</button></div>
+    <h2>Where can we <span>reach you?</span></h2>
+    <p>All fields are required.</p>
+    <form id="f" novalidate>
+      <div class="fields">
+        <div><label for="e">Email <b>*</b></label><input id="e" type="email" autocomplete="email" placeholder="name@company.com" spellcheck="false" autocapitalize="off" required></div>
+        <div><label for="p">Mobile number <b>*</b></label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxxx" required></div>
+        <div><label for="n">Your name <b>*</b></label><input id="n" autocomplete="name" placeholder="e.g. Maria Santos" required></div>
+        <div><label for="c">Company name <b>*</b></label><input id="c" autocomplete="organization" placeholder="e.g. ABC Trading Inc." required></div>
+        <div><label for="w">Company website <b>*</b></label><input id="w" inputmode="url" autocomplete="url" placeholder="e.g. yourcompany.com" spellcheck="false" autocapitalize="off" required></div>
+        <div><label for="need">What is your primary focus for this call? <b>*</b></label>
+          <select id="need" required><option value="" disabled selected>Choose one</option><option>Registering CAS/CBA Books</option><option>EIS / E-Invoicing Readiness (Dec 31 Deadline)</option><option>Automating SLSP, 2307s, and Quarter-End reporting</option><option>Exploring an Accounting Firm Partnership</option></select></div>
+        <div class="wide"><label for="sw">Accounting software you (or your clients) use <b>*</b></label><input id="sw" placeholder="e.g. QuickBooks, Xero, Excel, none yet" autocomplete="off" required></div>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+      <p class="cfnote">A Cloudflare "Verify you are human" box appears here only when Cloudflare asks for it.</p>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="go">Secure My BIR Blueprint<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- step 2b: after the basic details, the AI assistant asks 5 questions (they change with the "primary focus" answer) -->
+  <section class="pane ai" aria-labelledby="aiH">
+    <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit details</button></div>
+    <p class="ai-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9z"/><path d="M19 3v3.5M17.25 4.75h3.5"/></svg>TechNext assistant</p>
+    <h2 id="aiH">5 quick questions for your <span>quotation</span></h2>
+    <p class="ai-sub">Answer five questions and get a draft quotation now, before your call. It takes about a minute.</p>
+    <div class="prog"><ol id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span id="progTxt">Question 1 of 5</span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
+    <div class="ai-foot"><button type="button" id="aiBack" disabled>Previous question</button><button type="button" id="aiSkip">Skip this, we'll cover it on the call</button></div>
+  </section>
+
+  <!-- step 2c: draft quotation, auto-filled into the TechNext quotation template (Odoo t24 blocks: hero, document, terms, how it works, value) -->
+  <section class="qt" id="qt" aria-live="polite"></section>
+
+  <!-- step 3: confirmation (live /calendar/view/<token>: Odoo's card + TechNext extras from tn-booking.js) -->
+  <section class="done" aria-live="polite">
+    <!-- 60-second film (live: muted autoplay, "Tap for sound") -->
+    <section class="d-film" id="film" aria-labelledby="dFilmH">
+      <p class="d-k" id="dFilmH">While you wait: meet TechNext in 60 seconds</p>
+      <div class="player is-muted" id="player">
+        <video id="vid" muted playsinline preload="none" poster="assets/film-poster.webp" width="1920" height="1080" aria-label="TechNext introduction video, 60 seconds">
+          <source src="https://technext.odoo.com/assets/video/technext-intro-v2.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play" id="play" aria-label="Play the TechNext introduction video (60 seconds)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Play the film</span><small>1:00</small></button>
+        <button type="button" class="sound" id="sound" aria-label="Turn the sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound</button>
+      </div>
+      <p class="d-cap">Sound on. English captions in the player menu.</p>
+    </section>
+
+    <!-- read or watch -->
+    <section class="d-read" aria-labelledby="dReadH">
+      <p class="d-k" id="dReadH">Read or watch before your call</p>
+      <div class="d-cards">
+        <a href="#film" class="d-card" id="toFilm"><span>Watch · 1 min</span><strong>Meet TechNext in 60 seconds</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://technext.asia/bir-cas?utm_source=odoo&amp;utm_medium=booking&amp;utm_campaign=before_call&amp;utm_content=bir_cas" target="_blank" rel="noopener" class="d-card"><span>Read</span><strong>How the 5&nbsp;Days* BIR CAS Set&#8209;Up works</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://technext.asia/bir-e-invoicing?utm_source=odoo&amp;utm_medium=booking&amp;utm_campaign=before_call&amp;utm_content=bir_einv" target="_blank" rel="noopener" class="d-card"><span>Read</span><strong>BIR EIS (E-Invoicing): what changes on 31 Dec 2026</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://technext.asia/nexi-explains?utm_source=odoo&amp;utm_medium=booking&amp;utm_campaign=before_call&amp;utm_content=nexi" target="_blank" rel="noopener" class="d-card"><span>Watch</span><strong>Short explainer videos</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <header class="d-head">
+      <svg class="ok" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="1"/><polyline points="15 24.5 21.5 31 33.5 18" pathLength="1"/></svg>
+      <div>
+        <h2>Your Blueprint Call is <span>requested</span></h2>
+        <p>Check your inbox for a summary. We confirm the time by email, then send your calendar invite and Google Meet link.</p>
+      </div>
+    </header>
+
+    <div class="d-count">
+      <p><strong id="dIn"></strong> Add it to your calendar now, so the time is held for you.</p>
+      <p class="d-dl"><span>BIR EIS (E-Invoicing) Deadline: 31 Dec 2026</span><b id="dLeft"></b></p>
+    </div>
+
+    <div class="d-quote" id="dQuote">
+      <div><p class="d-k">Your draft quotation</p><p><strong id="dqNo"></strong> <span>&middot;</span> <strong id="dqTot"></strong> <span>&middot; your adviser confirms it on the call</span></p></div>
+      <button type="button" class="btn ghost line" id="dqView">View quotation</button>
+    </div>
+
+    <div class="d-grid">
+      <!-- meeting -->
+      <section class="d-box d-meet" aria-labelledby="dMeetH">
+        <p class="d-k" id="dMeetH">Your meeting</p>
+        <h3>BIR Compliance Blueprint Call</h3>
+        <ul class="d-rows">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dDate"></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15 14"/></svg><span id="dTime"></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg><span>Google Meet <small>the link comes with your calendar invite</small></span></li>
+        </ul>
+        <div class="d-cal">
+          <a class="btn ghost line" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>Google Calendar</a>
+          <a class="btn ghost line" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Outlook / iCal</a>
+        </div>
+        <p class="d-k d-k2">Who you'll meet</p>
+        <ul class="d-people">
+          <li><strong>Jeric Bulayungan</strong><small>Business Development</small></li>
+          <li><strong>Neil Matan</strong><small>BIR Compliance Expert</small></li>
+        </ul>
+      </section>
+
+      <!-- your details -->
+      <section class="d-box" aria-labelledby="dYouH">
+        <p class="d-k" id="dYouH">Contact details</p>
+        <ul class="d-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg><span id="dName"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span id="dMail"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span id="dPhone"></span></li>
+        </ul>
+        <p class="d-k d-k2">Your answers</p>
+        <dl class="d-qa" id="dQA"></dl>
+      </section>
+    </div>
+
+    <!-- refer -->
+    <div class="d-refer">
+      <p><strong>Know a business that needs this too?</strong> Copy this message and send it to them.</p>
+      <button type="button" class="btn primary sm" id="refer">Copy message</button>
+      <span class="sr" role="status" id="referOk"></span>
+    </div>
+
+    <p class="d-change">Need to make a change? <a href="#" id="resched">Reschedule</a> <span aria-hidden="true">·</span> <a href="#" onclick="return false">Cancel</a></p>
+  </section>
+</main>
+
+<footer class="foot"><span>TechNext, Taguig City</span><a href="https://technext.asia/privacy">Privacy</a><a href="https://technext.asia/terms">Terms</a></footer>
+
+<script>
+(function(){
+  // LIVE snapshot of technext.odoo.com/appointment/2 read 14 Dec 2026 (Asia/Manila, 15-min call every 30 min, 1 person per time).
+  // Odoo opens bookings from 17 Dec to 31 Dec only; weekday gaps are the staff calendar's busy times.
+  var SLOTS = {
+    '2026-12-17':['11:30','17:00','17:30'], '2026-12-18':['11:30','17:00','17:30'],
+    '2026-12-19':['09:00','09:30','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:30','16:00','16:30','17:00','17:30'],
+    '2026-12-21':['11:30','17:00','17:30'], '2026-12-22':['17:00','17:30'], '2026-12-23':['17:00','17:30'],
+    '2026-12-24':['11:30','17:00','17:30'], '2026-12-25':['11:30','17:00','17:30'],
+    '2026-12-26':['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'],
+    '2026-12-28':['11:30','17:00','17:30'], '2026-12-29':['17:00','17:30'], '2026-12-30':['11:30','17:00','17:30'], '2026-12-31':['11:30','17:00','17:30']
+  };
+  var TODAY = new Date(2026, 11, 14);
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'], DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var view = new Date(2026, 11, 1), sel = new Date(2026, 11, 17), h24 = false, pickedMin = null;
+  var $ = function(id){return document.getElementById(id)}, bk = $('bk');
+  function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function avail(d){ return !!SLOTS[key(d)]; }
+  function same(a,b){ return a && b && a.toDateString() === b.toDateString(); }
+  function ord(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+  function fmt(min){ var h=Math.floor(min/60), m=String(min%60).padStart(2,'0');
+    return h24 ? String(h).padStart(2,'0')+':'+m : ((h%12)||12)+':'+m+(h<12?' AM':' PM'); }
+  function renderMonth(wave){
+    var wi = 0;
+    $('month').innerHTML = MONTHS[view.getMonth()] + ' <span>' + view.getFullYear() + '</span>';
+    $('prev').disabled = view.getFullYear() === 2026 && view.getMonth() === 11;
+    $('next').disabled = view.getFullYear() === 2027;   // live: Dec has the open days, Jan shows none yet
+    var g = $('grid'), html = DOW.map(function(d){return '<div class="dow" role="columnheader">'+d+'</div>'}).join('');
+    var start = new Date(view.getFullYear(), view.getMonth(), 1).getDay(), n = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+    for (var i=0;i<start;i++) html += '<div class="cell"></div>';
+    for (var d=1; d<=n; d++){
+      var dt = new Date(view.getFullYear(), view.getMonth(), d), on = avail(dt);
+      var cls = 'day' + (on?' on':' off') + (same(dt,sel)?' sel':'') + (same(dt,TODAY)?' today':'');
+      html += on ? '<div class="cell"><button type="button" class="'+cls+(wave?' wave':'')+'" style="--n:'+Math.min(SLOTS[key(dt)].length,6)+';--d:'+(wi++)+'" data-d="'+d+'" aria-pressed="'+same(dt,sel)+'" aria-label="'+DAYS[dt.getDay()]+' '+d+' '+MONTHS[dt.getMonth()]+'">'+d+'</button></div>'
+                 : '<div class="cell"><div class="'+cls+'" aria-disabled="true">'+d+'</div></div>';
+    }
+    g.innerHTML = html;
+  }
+  function renderTimes(){
+    $('dayLabel').innerHTML = DAYS[sel.getDay()] + ' <span>' + ord(sel.getDate()) + '</span>';
+    var box = $('slots'), html = '';
+    (SLOTS[key(sel)] || []).forEach(function(hm){
+      var min = +hm.slice(0,2)*60 + +hm.slice(3);
+      html += '<button type="button" class="tb" data-m="'+min+'">'+fmt(min)+'</button>';
+    });
+    box.innerHTML = html || '<p class="empty">No times left on this day.</p>';
+    box.classList.remove('fresh'); void box.offsetWidth; box.classList.add('fresh');
+    [].forEach.call(box.querySelectorAll('.tb'), function(s,i){ s.style.animationDelay = Math.min(i*40, 200)+'ms'; });
+  }
+  function summary(){
+    var end = pickedMin + 15;
+    return DAYS[sel.getDay()]+', '+sel.getDate()+' '+MONTHS[sel.getMonth()]+' '+sel.getFullYear()+'<small>'+fmt(pickedMin)+' - '+fmt(end)+' ('+$('tz').value+')</small>';
+  }
+
+  $('grid').addEventListener('click', function(e){
+    var b = e.target.closest('.day.on'); if (!b) return;
+    sel = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); pickedMin = null; renderMonth(); renderTimes();
+    if (matchMedia('(max-width:767.98px)').matches) $('slots').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('prev').onclick = function(){ view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderMonth(true); };
+  $('next').onclick = function(){ view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderMonth(true); };
+  // live: picking a time fills the button blue, the dot beats, then the details form opens
+  function openForm(){
+    $('picked').innerHTML = summary();
+    $('whenTxt').textContent = DAYS[sel.getDay()]+', '+sel.getDate()+' '+MONTHS[sel.getMonth()].slice(0,3)+' · '+fmt(pickedMin);
+    bk.classList.add('is-form'); $('e').focus({preventScroll:true}); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  $('slots').addEventListener('click', function(e){
+    var t = e.target.closest('.tb'); if (!t || t.classList.contains('is-picking')) return;
+    pickedMin = +t.dataset.m; t.classList.add('is-picking');
+    setTimeout(function(){ t.classList.remove('is-picking'); openForm(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
+  });
+  [].forEach.call(document.querySelectorAll('.seg button'), function(b){
+    b.onclick = function(){ h24 = b.dataset.h === '24';
+      [].forEach.call(document.querySelectorAll('.seg button'), function(x){ x.setAttribute('aria-pressed', x === b); }); renderTimes(); };
+  });
+  $('tz').onchange = function(){ if (pickedMin !== null) $('picked').innerHTML = summary(); };
+  $('back').onclick = function(){ run++; bk.classList.remove('is-form','is-ai'); };
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [], v = function(id){ return $(id).value.trim(); };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('e'))) bad.push(['e','a valid email']);
+    if (v('p').replace(/\D/g,'').length < 10) bad.push(['p','a mobile number']);
+    if (v('n').length < 2) bad.push(['n','your name']);
+    if (!v('c')) bad.push(['c','your company name']);
+    if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/.test(v('w'))) bad.push(['w','your company website']);
+    if (!$('need').value) bad.push(['need','your focus for the call']);
+    if (!v('sw')) bad.push(['sw','the accounting software you use, or "none yet"']);
+    ['e','p','n','c','w','need','sw'].forEach(function(id){ $(id).removeAttribute('aria-invalid'); });
+    bad.forEach(function(x){ $(x[0]).setAttribute('aria-invalid','true'); });
+    $('err').textContent = bad.length ? 'Please add ' + bad.map(function(x){return x[1]}).join(', ') + '.' : '';
+    if (bad.length){ $(bad[0][0]).focus(); return; }
+    openAI();   // v2: basic details saved -> the AI assistant asks 5 questions, then drafts the quotation
+  });
+
+  // step 3: confirmation (same as v1, plus the 5 answers and a link back to the draft quotation)
+  function fillDone(){
+    var v = function(id){ return $(id).value.trim(); };
+    var day = Math.round((sel - TODAY) / 864e5), left = Math.round((new Date(2026, 11, 31) - TODAY) / 864e5);
+    $('dIn').textContent = day === 0 ? 'Your call is today.' : day === 1 ? 'Your call is tomorrow.' : 'Your call is in ' + day + ' days.';
+    $('dLeft').textContent = left + (left === 1 ? ' day left' : ' days left');
+    $('dDate').textContent = DAYS[sel.getDay()] + ', ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()] + ' ' + sel.getFullYear();
+    $('dTime').innerHTML = fmt(pickedMin) + ' - ' + fmt(pickedMin + 15) + ' <small>15 minutes, ' + $('tz').value + '</small>';
+    $('dName').textContent = v('n'); $('dMail').textContent = v('e'); $('dPhone').textContent = v('p');
+    var qa = [['Company name', v('c')], ['Company website', v('w')], ['Primary focus for this call', $('need').value], ['Accounting software', v('sw')]];
+    if (QUOTE) Qs.forEach(function(q){ if (A[q.id] !== undefined) qa.push([q.short, ansText(q)]); });
+    $('dQA').innerHTML = '';
+    qa.forEach(function(x){ var d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd');
+      t.textContent = x[0]; dd.textContent = x[1]; d.appendChild(t); d.appendChild(dd); $('dQA').appendChild(d); });
+    bk.classList.toggle('has-quote', !!QUOTE);
+    if (QUOTE){ $('dqNo').textContent = QUOTE.no + ' (draft)'; $('dqTot').textContent = peso(QUOTE.total); }
+    bk.classList.remove('is-form','is-ai','is-quote'); bk.classList.add('is-done'); window.scrollTo({top:0,behavior:'smooth'});
+    startFilm(true);
+  }
+
+  /* ================= v2: AI assistant (5 questions) -> draft quotation =================
+     Sample logic: questions branch on the "primary focus" answer; the live version would send the answers to an AI
+     model and write the quotation into Odoo (sale.order from template). Prices = Dec 2026 package PLAN (not approved). */
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chat = $('chat'), opts = $('opts');
+  var A = {}, Qs = [], QUOTE = null, run = 0;
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function val(id){ return $(id).value.trim(); }
+  function first(){ return val('n').split(/\s+/)[0] || 'there'; }
+  function focusIx(){ return Math.max(0, $('need').selectedIndex - 1); }
+  function peso(n){ return '\u20B1' + n.toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function num(n){ return n.toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, RM ? 0 : ms); }); }
+  function dstr(d, short){ return (short ? '' : DAYS[d.getDay()] + ', ') + d.getDate() + ' ' + (short ? MONTHS[d.getMonth()].slice(0,3) : MONTHS[d.getMonth()]) + ' ' + d.getFullYear(); }
+  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+  function buildQs(){
+    var f = focusIx(), partner = f === 3;
+    return [
+      { id:'vol', short:'Invoices a month',
+        ask: partner ? 'Across your client companies, about how many sales invoices go out each month?' : 'About how many sales invoices and official receipts does ' + esc(val('c')) + ' issue each month?',
+        opts:['Under 200','200 to 1,000','1,000 to 5,000','More than 5,000'],
+        ack:['Thanks. A lighter set-up fits that volume.','Thanks. At that volume, your SLSP straight from the system saves real hours.','Thanks. At that volume, automation pays back fastest.','Thanks. With that volume we plan the data import and checks with extra care.'] },
+      { id:'br', short: partner ? 'Client companies, first year' : 'Branches / TINs',
+        ask: partner ? 'How many client companies would you move onto the system in the first year?' : 'How many branches or TINs need BIR-ready books?',
+        opts: partner ? ['1 to 5','6 to 20','21 to 50','More than 50'] : ['1 (head office only)','2 to 3','4 to 10','More than 10'],
+        ack: partner ? ['Good, we start with one client and build the routine.','Noted. We set up one routine your team repeats per client.','Noted. That calls for a set routine across all clients.','Noted. Your adviser plans the roll-out with you on the call.'] :
+                       ['One TIN keeps the set-up simple.','Noted. Each branch gets its own BIR reports.','Noted. We plan one set-up that covers every branch.','Noted. Your adviser maps every entity with you on the call.'] },
+      [ { id:'st', short:'CAS / CBA status', ask:'Where are you with BIR CAS or CBA registration?',
+          opts:['Not started yet','Application filed','Registered, the system needs updating','Not sure'] },
+        { id:'st', short:'Current books', ask:'Do your books already run on a registered CAS or CBA?',
+          opts:['Yes, CAS','Yes, CBA','No, manual or loose-leaf books','Not sure'] },
+        { id:'st', short:'Reports made today', ask:'How are your SLSP and 2307s made today?',
+          opts:['By hand in Excel','Exported from our accounting software','Our bookkeeper or firm does it','Not sure'] },
+        { id:'st', short:'Firm\'s current method', ask:'How does your firm prepare client BIR reports today?',
+          opts:['Excel templates','Each client\'s own software','A mix of both','Not sure'] } ][f],
+      { id:'rep', short:'Reports from the system', multi:true, ask:'Which BIR reports should come straight from the system? Pick all that apply.',
+        opts:['SLSP (sales and purchases)','2307 and 1601-EQ','VAT return (2550Q)','Books of accounts','Alphalist','E-invoices for EIS'] },
+      { id:'when', short:'Start', ask:'Last one. When do you want to start using it?',
+        opts:['As soon as possible','January 2027','February to March 2027','Just comparing options'],
+        ack:['Last one done.','Last one done.','Last one done.','Last one done.'] }
+    ].map(function(q){ q.ack = q.ack || ['Got it.','Got it.','Got it.','Got it.']; return q; });
+  }
+  function ansText(q){ var a = A[q.id]; return q.multi ? (a.length ? a.map(function(i){ return q.opts[i]; }).join(', ') : 'Not sure yet') : q.opts[a]; }
+
+  function scrollChat(){ chat.scrollTop = chat.scrollHeight; if (matchMedia('(max-width:767.98px)').matches) opts.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'nearest'}); }
+  function bot(html){ var m = document.createElement('div'); m.className = 'msg bot'; m.innerHTML = html; chat.appendChild(m); scrollChat(); return m; }
+  function me(text){ var m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; chat.appendChild(m); scrollChat(); }
+  function say(html, ms, my){
+    var t = document.createElement('div'); t.className = 'msg bot typing'; t.setAttribute('aria-label','The assistant is typing'); t.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(t); scrollChat();
+    return wait(ms || 650).then(function(){ t.remove(); if (my !== run) throw 'stale'; return bot(html); });
+  }
+  function progress(i){
+    [].forEach.call($('prog').children, function(li, k){ li.classList.toggle('on', k < i); });
+    $('progTxt').textContent = i >= 5 ? 'All 5 answered' : 'Question ' + (i + 1) + ' of 5';
+    $('aiBack').disabled = i === 0 || i >= 5;
+  }
+  function intro(){ return '<small>TechNext assistant</small>Hi ' + esc(first()) + '. Five quick questions about <b>' + esc(val('c')) + '</b>, then I draft your quotation from our template. Your adviser checks it with you on the call.'; }
+
+  function openAI(){
+    Qs = buildQs(); A = {}; QUOTE = null; run++;
+    $('whenTxt2').textContent = $('whenTxt').textContent;
+    bk.classList.remove('is-form','is-done','is-quote'); bk.classList.add('is-ai'); window.scrollTo({top:0,behavior:'smooth'});
+    chat.innerHTML = ''; opts.innerHTML = ''; progress(0);
+    var my = run;
+    say(intro(), 500, my).then(function(){ return ask(0, my); }).catch(function(){});
+  }
+  // go back: rebuild the chat up to question i (instant), then ask it again
+  function rewind(i){
+    run++; var my = run; chat.innerHTML = ''; opts.innerHTML = '';
+    Object.keys(A).forEach(function(k){ var ix = Qs.findIndex(function(q){ return q.id === k; }); if (ix >= i) delete A[k]; });
+    bot(intro());
+    for (var k = 0; k < i; k++){ bot('<small>Question ' + (k + 1) + ' of 5</small>' + Qs[k].ask); me(ansText(Qs[k])); }
+    ask(i, my).catch(function(){});
+  }
+  function ask(i, my){
+    progress(i); opts.innerHTML = '';
+    var q = Qs[i];
+    return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(){
+      var picked = [];
+      q.opts.forEach(function(o, k){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o; b.style.animationDelay = (k * 50) + 'ms';
+        if (q.multi) b.setAttribute('aria-pressed', 'false');
+        b.onclick = function(){
+          if (!q.multi){ answer(i, k, my); return; }
+          var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+          if (on) picked.push(k); else picked.splice(picked.indexOf(k), 1);
+          go.disabled = !picked.length; go.firstChild.textContent = picked.length ? 'Continue with ' + picked.length : 'Pick at least one';
+        };
+        opts.appendChild(b);
+      });
+      if (q.multi){
+        var ns = document.createElement('button'); ns.type = 'button'; ns.className = 'opt'; ns.textContent = 'Not sure yet'; ns.style.animationDelay = (q.opts.length * 50) + 'ms';
+        ns.onclick = function(){ answer(i, [], my); }; opts.appendChild(ns);
+        var go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary'; go.disabled = true;
+        go.innerHTML = 'Pick at least one<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        go.style.animationDelay = ((q.opts.length + 1) * 50) + 'ms';
+        go.onclick = function(){ answer(i, picked.slice().sort(), my); };
+        opts.appendChild(go);
+      }
+      var f = opts.querySelector('.opt'); if (f && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
+    });
+  }
+  function answer(i, a, my){
+    if (my !== run) return;
+    var q = Qs[i]; A[q.id] = a; opts.innerHTML = ''; me(ansText(q));
+    var ack = q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' set up to come straight from Odoo.' : 'No problem, we pick the reports with you on the call.') : q.ack[a];
+    var p = say(ack, 550, my);
+    (i < 4 ? p.then(function(){ return ask(i + 1, my); }) : p.then(function(){ return build(my); })).catch(function(){});
+  }
+  function build(my){
+    progress(5);
+    return say('Thanks, ' + esc(first()) + '. Drafting your quotation now.<ul class="build" id="build"><li>Reading your 5 answers</li><li>Matching TechNext services to your scope</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
+      var li = $('build').children, k = 0;
+      return new Promise(function(res){
+        (function step(){
+          if (my !== run) return;
+          if (k) { li[k-1].classList.remove('run'); li[k-1].classList.add('ok'); }
+          if (k === li.length){ res(); return; }
+          li[k].classList.add('run'); scrollChat(); k++; setTimeout(step, RM ? 0 : 750);
+        })();
+      });
+    }).then(function(){ return wait(350); }).then(function(){ if (my !== run) return; renderQuote(); });
+  }
+
+  // ---------- quotation: lines from the answers (prices: Dec 2026 package plan, NOT approved) ----------
+  var TIER = ['Starter','Standard','Plus'], CAS = [65000,125000,220000], CARE = [18000,28000,45000];
+  var BR_COVER = ['1 TIN','up to 3 branches or TINs','up to 10 branches or TINs','more than 10 branches or TINs (scope confirmed on the call)'];
+  function makeQuote(){
+    var f = focusIx(), t = Math.max([0,0,1,2][A.vol], [0,1,2,2][A.br]);
+    var reps = (A.rep || []).map(function(i){ return Qs[3].opts[i].replace(/ \(.*\)/, ''); });
+    var wantsEIS = (A.rep || []).indexOf(5) > -1;
+    var repTxt = reps.length ? reps.filter(function(r){ return r !== 'E-invoices for EIS'; }).join(', ') : 'SLSP, 2307 and VAT';
+    if (!repTxt) repTxt = 'SLSP, 2307 and VAT';
+    var casLine = function(tier, qty, note){
+      return { t:'5 Days* BIR CAS Set-Up \u00b7 ' + TIER[tier], qty:qty || 1, unit:CAS[tier], uom:'Set-up',
+        d:(f === 0 && A.st === 2 ? 'Update of your registered system in Odoo' : 'Odoo set up for BIR CAS') + ': chart of accounts, VAT and withholding taxes, ' + repTxt + ' report formats, and ' + (f === 0 && A.st === 2 ? 'a check of your registered CAS records' : 'the documents for your CAS application') + '. Covers ' + (note || BR_COVER[A.br]) + '.' };
+    };
+    var EIS = { t:'BIR EIS (E-Invoicing) readiness assessment', qty:1, unit:9990, uom:'Assessment',
+      d:'Checks your invoice data, your Permit to Issue (PTI) steps and what your system must send to EIS. You get a written action list.' };
+    var AUTO = { t:'Bank and bill automation', qty:1, unit:25000, uom:'Set-up',
+      d:'Bank feeds and supplier bills read into Odoo and matched, so 2307s and the SLSP fill themselves.' };
+    var set = [], opt = [];
+    if (f === 0){ set.push(casLine(t)); if (wantsEIS) set.push(EIS); opt.push(wantsEIS ? AUTO : EIS); }
+    else if (f === 1){ set.push(EIS); if (A.st >= 2) set.push(casLine(t)); else opt.push(casLine(t)); if (!opt.length) opt.push(AUTO); }
+    else if (f === 2){ set.push(casLine(t)); set.push(AUTO); opt.push(EIS); if (wantsEIS){ set.push(EIS); opt = []; } }
+    else { set.push(casLine(0, 1, 'your first client company')); opt.push({ t:'Each additional client company set-up', qty:1, unit:CAS[0], uom:'Set-up', d:'Same routine for the next client, run by your team with ours.' }); }
+    var care = { t:'Compliance Care \u00b7 ' + TIER[t], qty:12, unit:CARE[t], uom:'Months',
+      d: f === 3 ? 'Per month, from go-live: helpdesk for your team, month-end check-in, BIR report checks across your client companies.' : 'Per month, from go-live: helpdesk with P1-P4 response times, month-end check-in, BIR report checks and minor changes.' };
+    var secs = [
+      { name:'A. One-time set-up', lines:set },
+      { name:'B. Monthly support \u00b7 12-month term', lines:[care], note:'One-time set-up is billed in two halves: on acceptance and at go-live. Support is billed monthly.' }
+    ];
+    secs.forEach(function(s){ s.sub = s.lines.reduce(function(a, l){ return a + l.qty * l.unit; }, 0); });
+    var total = secs.reduce(function(a, s){ return a + s.sub; }, 0);
+    return { no:'S00173', date:TODAY, valid:addDays(TODAY, 30), secs:secs, opt:opt.slice(0, 1), total:total, tier:t };
+  }
+
+  function renderQuote(){
+    var Q = QUOTE = makeQuote(), co = esc(val('c')), nm = esc(val('n'));
+    var callTxt = DAYS[sel.getDay()] + ', ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()].slice(0,3) + ' at ' + fmt(pickedMin);
+    var rows = '';
+    Q.secs.forEach(function(s){
+      rows += '<tr class="sec"><td colspan="4">' + s.name + '</td></tr>';
+      s.lines.forEach(function(l){
+        rows += '<tr><td class="ln"><strong>' + esc(l.t) + '</strong><small>' + esc(l.d) + (l.qty > 1 ? ' Unit: ' + l.uom + '.' : '') + '</small><small class="mq">' + l.qty + ' \u00d7 ' + num(l.unit) + '</small></td>' +
+                '<td class="q">' + l.qty + '</td><td class="u">' + num(l.unit) + '</td><td class="a">' + num(l.qty * l.unit) + '</td></tr>';
+      });
+      if (s.note) rows += '<tr class="note"><td colspan="4">' + s.note + '</td></tr>';
+      rows += '<tr class="sub"><td colspan="3" style="text-align:right">Subtotal ' + s.name + '</td><td class="a">' + num(s.sub) + '</td></tr>';
+    });
+    var optHtml = Q.opt.length ? '<div class="q-opt"><p class="d-k">Optional \u00b7 not in the total</p>' + Q.opt.map(function(l){
+      return '<div class="q-opt-row"><div><strong>' + esc(l.t) + '</strong><small>' + esc(l.d) + '</small></div><b>' + peso(l.unit) + '</b></div>'; }).join('') +
+      '<p class="q-opt-foot">Ask your adviser to add it on the call.</p></div>' : '';
+    var basis = Qs.map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
+      '<div><dt>Primary focus</dt><dd>' + esc($('need').value) + '</dd></div>';
+    var kick = ['Next open week','January 2027','February 2027','When you are ready'][A.when];
+    var steps = [
+      ['', 'You', 'Review', 'This draft, with your team.', 'Today'],
+      ['tn', 'You + TechNext', 'Check the scope', 'On your Blueprint call with Jeric and Neil.', callTxt.replace(' at ', ', ')],
+      ['', 'You', 'Accept and sign', 'The final quotation, online in Odoo, in one click.', 'By ' + dstr(Q.valid, true)],
+      ['tn', 'TechNext', 'Kick-off', 'Discovery workshop and a project plan with dates.', kick],
+      ['tn', 'TechNext', '5 Days* BIR CAS Set-Up', 'Set-up, data import and BIR report checks on your own data.', 'Week 1'],
+      ['', 'You', 'Test and approve', 'Each report, before go-live.', 'Within 15 days'],
+      ['tn', 'TechNext', 'Go-live and support', 'Training on your own data, then monthly Compliance Care.', 'Agreed date']
+    ].map(function(s, i){ return '<li class="' + s[0] + '"><span class="n">' + (i + 1) + '</span><div><p class="who">' + s[1] + '</p><strong>' + s[2] + '</strong><small>' + s[3] + '</small></div><span class="when2">' + esc(s[4]) + '</span></li>'; }).join('');
+
+    $('qt').innerHTML =
+      '<p class="q-sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Local sample only: prices come from the December 2026 package plan (not approved). Nothing is sent to Odoo.</span></p>' +
+      '<div class="q-top"><img src="assets/logo-horizontal.png" alt="TechNext" width="132" height="26"><p><b>Quotation ' + Q.no + ' (draft)</b><br>' + co + '</p></div>' +
+      '<p class="q-kick">Draft quotation ' + Q.no + ' \u00b7 valid until ' + dstr(Q.valid).replace(/^\w+, /, '') + '</p>' +
+      '<h2>Your quotation is ready, <span>' + esc(first()) + '</span>.</h2>' +
+      '<p class="q-intro">Here is TechNext\'s draft quotation for <b>' + co + '</b>, built from your answers. Your adviser checks the scope with you on <b>' + callTxt + '</b>, then sends the final quotation to accept and sign online in Odoo.</p>' +
+      '<dl class="q-sum"><div><dt>Quotation</dt><dd>' + Q.no + '</dd></div><div><dt>Total</dt><dd class="big">' + peso(Q.total) + '</dd></div><div><dt>Valid until</dt><dd>' + dstr(Q.valid, true) + '</dd></div></dl>' +
+      '<div class="q-btns"><button type="button" class="btn primary" id="qNext">Continue to my booking<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+        '<button type="button" class="btn ghost line" id="qPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save as PDF</button>' +
+        '<button type="button" class="btn ghost line" id="qRedo">Change my answers</button></div>' +
+      '<p class="q-help">We also email this draft to ' + esc(val('e')) + '. Questions? Bring them to your call.</p>' +
+      '<div class="q-basis"><p class="d-k">Built from your answers</p><dl>' + basis + '</dl></div>' +
+
+      '<section class="q-sec"><h3>Quotation ' + Q.no + '</h3>' +
+        '<dl class="q-det"><div><dt>Quotation no.</dt><dd>' + Q.no + ' (draft)</dd></div><div><dt>Quotation date</dt><dd>' + dstr(Q.date).replace(/^\w+, /, '') + '</dd></div><div><dt>Valid until</dt><dd>' + dstr(Q.valid).replace(/^\w+, /, '') + '</dd></div>' +
+          '<div><dt>Salesperson</dt><dd>Jeric Bulayungan</dd></div><div><dt>Payment terms</dt><dd>50% now, balance on go-live</dd></div><div><dt>Your reference</dt><dd>Blueprint call, ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()].slice(0,3) + ' ' + sel.getFullYear() + '</dd></div></dl>' +
+        '<div class="q-parties"><div><p class="d-k">Bill to</p><b>' + co + '</b><br>Attn: ' + nm + '<br>' + esc(val('e')) + '<br>' + esc(val('p')) + '<br>' + esc(val('w')) + '<br><i>TIN: confirmed on the call</i></div>' +
+          '<div><p class="d-k">From</p><b>TECHNEXT PTE. LTD.</b><br>UEN 202699888G<br>261 Waterloo Street #03-36<br>Singapore 180261<br><a href="mailto:hello@technext.asia">hello@technext.asia</a></div></div>' +
+        '<p class="q-cur">Prices in Philippine Peso (PHP).</p>' +
+        '<table class="q-lines"><thead><tr><th>Description</th><th class="q">Qty</th><th class="u">Unit price</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<dl class="q-tot"><dt>Untaxed amount</dt><dd>' + peso(Q.total) + '</dd><dt>Taxes</dt><dd>' + peso(0) + '</dd></dl>' +
+        '<div class="q-total"><p>Total<small>Payment terms: 50% now, balance on go-live</small></p><strong>' + peso(Q.total) + '</strong></div>' +
+        optHtml +
+        '<p class="q-lic"><b>Odoo licences</b> are not part of this quotation: Odoo S.A. quotes and bills them directly.</p></section>' +
+
+      '<section class="q-sec"><h3>Terms and conditions.</h3><ul class="q-terms">' +
+        '<li><strong>Draft</strong>This draft comes from your answers. Your adviser confirms scope and price on the call, then sends the final quotation from Odoo.</li>' +
+        '<li><strong>Scope</strong>Work outside the lines above is added only through a signed change request, with its own price and timing.</li>' +
+        '<li><strong>Payment</strong>As per the payment terms above. Invoices are issued from Odoo.</li>' +
+        '<li><strong>Your data</strong>Kept confidential and handed over in a standard export if the engagement ends.</li>' +
+        '<li><strong>Odoo licence</strong>Paid to Odoo S.A. under Odoo\'s own terms, unless it is listed above.</li>' +
+        '<li><strong>5 Days*</strong>*Timing depends on your scope and on your data being ready. Your accountant or RDO confirms what applies to you. TechNext is not affiliated with the BIR.</li></ul></section>' +
+
+      '<section class="q-sec"><h3>How it works from here.</h3><ol class="q-steps">' + steps + '</ol></section>' +
+
+      '<section class="q-sec"><h3>What TechNext <span>does for you</span>.</h3><ul class="q-val">' +
+        '<li><b>1</b><strong>One system, one source of truth.</strong><small>Sales, purchases and accounting live in one Odoo database, so BIR reports come from the same numbers.</small></li>' +
+        '<li><b>2</b><strong>Less manual work, fewer errors.</strong><small>Invoices, bills and approvals run as workflows instead of spreadsheets.</small></li>' +
+        '<li><b>3</b><strong>An adviser who stays.</strong><small>The same team sets up your system, trains your people and supports you after go-live.</small></li></ul></section>' +
+
+      '<div class="q-next"><p><strong>Your call is on ' + callTxt + '.</strong> Next: your booking details and what to prepare.</p>' +
+        '<button type="button" class="btn primary" id="qNext2">Continue to my booking<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';
+
+    bk.classList.remove('is-ai','is-form','is-done'); bk.classList.add('is-quote'); window.scrollTo({top:0,behavior: RM ? 'auto' : 'smooth'});
+    $('qNext').onclick = $('qNext2').onclick = fillDone;
+    $('qPdf').onclick = function(){ window.print(); };
+    $('qRedo').onclick = function(){ bk.classList.remove('is-quote'); bk.classList.add('is-ai'); rewind(0); };
+  }
+
+  $('aiBack').onclick = function(){ var i = Object.keys(A).length; if (i > 0) rewind(i - 1); };
+  $('aiSkip').onclick = function(){ run++; QUOTE = null; fillDone(); };
+  $('aiEdit').onclick = function(){ run++; bk.classList.remove('is-ai'); bk.classList.add('is-form'); };
+  $('dqView').onclick = function(){ vid.pause(); bk.classList.remove('is-done'); bk.classList.add('is-quote'); window.scrollTo({top:0}); };
+
+  // film: like live, tries a muted autoplay with "Tap for sound"; the Play button plays with sound
+  var vid = $('vid'), pl = $('player');
+  function loud(){ vid.muted = false; vid.volume = 1; pl.classList.remove('is-muted'); vid.setAttribute('controls',''); }
+  function startFilm(auto){
+    if (auto && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!auto) loud();
+    vid.preload = 'auto';
+    var p = vid.play();
+    if (p && p.then) p.then(function(){ pl.classList.add('is-playing'); if (!vid.muted) vid.setAttribute('controls',''); }, function(){});
+  }
+  $('play').onclick = function(){ startFilm(false); };
+  $('sound').onclick = loud;
+  $('toFilm').onclick = function(e){ e.preventDefault(); $('film').scrollIntoView({behavior:'smooth', block:'center'}); if (!pl.classList.contains('is-playing')) startFilm(false); else loud(); };
+  $('refer').onclick = function(){
+    var msg = 'I booked a 15-minute BIR Compliance Blueprint call with TechNext to get ready for the BIR EIS (E-Invoicing) deadline on 31 Dec 2026. If your business needs help with BIR CAS or e-invoicing too, you can book a call here: https://technext.odoo.com/book/c82cf8a9?utm_source=referral&utm_medium=booking&utm_campaign=refer_a_friend';
+    var b = this; function ok(){ b.textContent = 'Copied'; $('referOk').textContent = 'Message copied. Paste it into a chat or email.'; setTimeout(function(){ b.textContent = 'Copy message'; }, 2500); }
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(ok, ok); else ok();
+  };
+  $('resched').onclick = function(e){ e.preventDefault(); vid.pause(); run++; bk.classList.remove('is-done','is-quote','is-ai'); pickedMin = null; renderTimes(); };
+
+  renderMonth(true); renderTimes();
+
+  // preview shortcuts: #form opens step 2, #done fills sample answers and opens the confirmation
+  // v2 shortcuts: #ai opens the 5 questions, #quote (or #quote-cas / -eis / -auto / -partner) answers them and shows the quotation
+  var H = location.hash.match(/^#(form|ai|quote|done)(?:-(cas|eis|auto|partner))?$/);
+  if (H){
+    sel = new Date(2026, 11, 19); pickedMin = 11*60; renderMonth(); renderTimes();
+    openForm();
+    if (H[1] !== 'form'){
+      [['e','maria@abctrading.ph'],['p','0917 123 4567'],['n','Maria Santos'],['c','ABC Trading Inc.'],['w','abctrading.ph'],['sw','QuickBooks']].forEach(function(x){ $(x[0]).value = x[1]; });
+      $('need').selectedIndex = 1 + Math.max(0, ['cas','eis','auto','partner'].indexOf(H[2] || 'eis'));
+      $('f').requestSubmit();
+      if (H[1] !== 'ai'){
+        run++; Qs = buildQs(); A = {vol:2, br:1, st:2, rep:[0,1,2,5], when:0};
+        renderQuote();
+        if (H[1] === 'done'){ fillDone(); vid.pause(); pl.classList.remove('is-playing'); }
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
