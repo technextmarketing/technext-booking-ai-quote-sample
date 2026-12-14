@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
-<title>Book your BIR Blueprint Call + AI quotation | TechNext (sample)</title>
+<title>Book your BIR Blueprint Call + chat with Nexi | TechNext (sample)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -271,7 +271,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .prog li::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
 .prog li.on::after{transform:none}
 .prog span{font:600 13px/1 var(--font);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.chat{display:flex;flex-direction:column;gap:10px;min-height:230px;max-height:390px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px 2px;scrollbar-width:thin;scrollbar-color:#CBD5E8 transparent}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:250px;max-height:400px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px 2px;scrollbar-width:thin;scrollbar-color:#CBD5E8 transparent}
 .msg{max-width:min(580px,90%);padding:11px 15px;border-radius:16px;font:500 15px/1.5 var(--font);animation:msgIn .4s var(--out) both}
 .msg.bot{align-self:flex-start;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:6px}
 .msg.bot small{display:block;margin:0 0 3px;font:700 11px/1.2 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
@@ -302,6 +302,56 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .build li.ok{color:var(--ink)}
 .build li.ok::before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- v3: Nexi profile beside the chat, Nexi avatar on her messages, chatbox ---------- */
+.ai-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;flex:1;min-height:0}
+.ai-main{display:flex;flex-direction:column;min-width:0}
+.nx-card{align-self:start;position:sticky;top:20px;padding:20px 16px 18px;border:1px solid var(--blue-100);border-radius:16px;background:linear-gradient(180deg,var(--blue-050),var(--paper) 62%);text-align:center}
+.nx-pw{position:relative;width:112px;height:112px;margin:0 auto 12px}
+.nx-pic{width:100%;height:100%;border-radius:50%;background:var(--paper);border:1px solid var(--blue-100);overflow:hidden;box-shadow:0 12px 24px -16px rgba(49,103,202,.6)}
+.nx-pic img{width:126%;height:126%;max-width:none;margin:-6% 0 0 -13%;object-fit:cover;display:block}
+.motion .nx-pic img{animation:nxFloat 3.2s ease-in-out infinite}
+@keyframes nxFloat{50%{transform:translateY(-4px)}}
+.nx-dot{position:absolute;right:8px;bottom:8px;width:16px;height:16px;border-radius:50%;background:#21B799;border:3px solid var(--paper)}
+.nx-name{font:800 1.3rem/1.1 var(--display);color:var(--ink);margin:0;letter-spacing:-.01em}
+.nx-role{font:600 12.5px/1.3 var(--font);color:var(--blue);margin:4px 0 10px}
+.nx-st{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 10px;border-radius:999px;background:#E7F6EF;color:var(--ok);font:600 12px/1 var(--font)}
+.nx-st::before{content:"";width:7px;height:7px;border-radius:50%;background:#21B799}
+.nx-card.typing .nx-st::before{animation:dot 1s infinite}
+.nx-bio{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--body);text-align:left}
+.nx-list{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;text-align:left}
+.nx-list li{position:relative;padding-left:18px;font:500 13px/1.4 var(--font);color:var(--ink)}
+.nx-list li::before{content:"";position:absolute;left:1px;top:3px;width:10px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.row{display:flex;align-items:flex-start;gap:10px;animation:msgIn .4s var(--out) both}
+.row .msg{animation:none}
+.row.me{justify-content:flex-end}
+.nx-av{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:var(--blue-050);border:1px solid var(--blue-100)}
+.nx-av img{width:130%;height:130%;max-width:none;margin:-8% 0 0 -15%;object-fit:cover;display:block}
+.row.cont .nx-av{visibility:hidden}
+.msg.bot q{quotes:"\201C" "\201D";color:var(--body)}
+.cbox{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 5px 5px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .2s,box-shadow .2s}
+.cbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-050)}
+.cbox.ask{border-color:var(--blue-300);box-shadow:0 0 0 4px var(--blue-050)}
+.cbox input{flex:1;min-width:0;width:auto;border:0;border-radius:0;padding:9px 0;background:transparent;box-shadow:none!important}
+.cbox button{width:42px;height:42px;flex:none;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;transition:background .2s,transform .2s var(--out)}
+.cbox button:hover:not(:disabled){background:var(--blue-700)}
+.cbox button:active:not(:disabled){transform:scale(.94)}
+.cbox button:disabled{opacity:.4;cursor:not-allowed}
+.cbox svg{width:18px;height:18px}
+.cnote{margin:7px 2px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+/* quotation: pains -> fixes, notes for the call */
+.q-pain{margin:16px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.q-pain ul{list-style:none;margin:0;padding:0}
+.q-pain li{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.35fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.q-pain li:first-child{border-top:0;padding-top:2px}
+.q-pain strong{color:var(--ink);font-weight:600}
+.q-pain svg{width:18px;height:18px;margin-top:1px;color:var(--blue)}
+.q-pain span{color:var(--body)}
+.q-notes{margin:16px 0 0;padding:16px 20px;border-radius:14px;background:var(--alt);border:1px solid var(--line)}
+.q-notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.q-notes li{font-size:14.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.q-notes li span{display:block;font-size:12px;color:var(--muted)}
+.q-notes .f{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
 
 /* ---------- step 2c: draft quotation (same blocks as the Odoo quotation template t24) ---------- */
 .qt{display:none;grid-column:1 / -1;padding:36px 40px 32px}
@@ -485,6 +535,21 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   .q-next{flex-direction:column;align-items:stretch}
   .q-next .btn{justify-content:center}
 }
+
+@media screen and (max-width:767.98px){
+  .ai-body{grid-template-columns:minmax(0,1fr);gap:14px}
+  .nx-card{position:static;display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;padding:12px 14px}
+  .nx-pw{width:60px;height:60px;margin:0;grid-row:span 3}
+  .nx-dot{right:1px;bottom:1px;width:13px;height:13px;border-width:2px}
+  .nx-name{font-size:1.1rem}
+  .nx-role{margin:2px 0 6px}
+  .nx-st{justify-self:start}
+  .nx-bio,.nx-list{display:none}
+  .nx-av{width:30px;height:30px}
+  .row{gap:8px}
+  .q-pain li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .q-pain svg{display:none}
+}
 @media print{
   @page{margin:14mm}
   body{background:#fff;padding:0;display:block}
@@ -576,16 +641,32 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     </form>
   </section>
 
-  <!-- step 2b: after the basic details, the AI assistant asks 5 questions (they change with the "primary focus" answer) -->
+  <!-- step 2b (v3): chat with Nexi. 5 pain-point questions, her follow-ups, and a chatbox for the client's own questions -->
   <section class="pane ai" aria-labelledby="aiH">
     <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit details</button></div>
-    <p class="ai-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9z"/><path d="M19 3v3.5M17.25 4.75h3.5"/></svg>TechNext assistant</p>
     <h2 id="aiH">5 quick questions for your <span>quotation</span></h2>
-    <p class="ai-sub">Answer five questions and get a draft quotation now, before your call. It takes about a minute.</p>
-    <div class="prog"><ol id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span id="progTxt">Question 1 of 5</span></div>
-    <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
-    <div class="ai-foot"><button type="button" id="aiBack" disabled>Previous question</button><button type="button" id="aiSkip">Skip this, we'll cover it on the call</button></div>
+    <div class="ai-body">
+      <aside class="nx-card" id="nxCard" aria-label="Nexi, TechNext assistant">
+        <div class="nx-pw"><div class="nx-pic"><img src="assets/nexi-avatar.webp" alt="Nexi, the TechNext robot" width="112" height="112"></div><span class="nx-dot" aria-hidden="true"></span></div>
+        <p class="nx-name">Nexi</p>
+        <p class="nx-role">TechNext assistant</p>
+        <p class="nx-st" id="nxSt">Online</p>
+        <p class="nx-bio">Allergic to messy books. I ask five quick questions, then draft your quotation.</p>
+        <ul class="nx-list"><li>Asks about your pain points</li><li>Takes your own questions</li><li>Passes your notes to Jeric and Neil</li></ul>
+      </aside>
+      <div class="ai-main">
+        <div class="prog"><ol id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span id="progTxt">Question 1 of 5</span></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
+        <form class="cbox" id="cbox" autocomplete="off">
+          <label for="cin" class="sr">Message Nexi</label>
+          <input id="cin" maxlength="300" placeholder="Ask Nexi a question, or add detail" enterkeyhint="send">
+          <button type="submit" id="csend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></button>
+        </form>
+        <p class="cnote">Type your own question any time. Nexi adds it to your notes for the call.</p>
+        <div class="ai-foot"><button type="button" id="aiBack" disabled>Previous question</button><button type="button" id="aiSkip">Skip this, we'll cover it on the call</button></div>
+      </div>
+    </div>
   </section>
 
   <!-- step 2c: draft quotation, auto-filled into the TechNext quotation template (Odoo t24 blocks: hero, document, terms, how it works, value) -->
@@ -788,7 +869,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('dTime').innerHTML = fmt(pickedMin) + ' - ' + fmt(pickedMin + 15) + ' <small>15 minutes, ' + $('tz').value + '</small>';
     $('dName').textContent = v('n'); $('dMail').textContent = v('e'); $('dPhone').textContent = v('p');
     var qa = [['Company name', v('c')], ['Company website', v('w')], ['Primary focus for this call', $('need').value], ['Accounting software', v('sw')]];
-    if (QUOTE) Qs.forEach(function(q){ if (A[q.id] !== undefined) qa.push([q.short, ansText(q)]); });
+    if (QUOTE){ Qs.forEach(function(q){ if (A[q.id] !== undefined) qa.push([q.short, ansText(q)]); }); N.forEach(function(n){ qa.push([n.k, n.t]); }); }
     $('dQA').innerHTML = '';
     qa.forEach(function(x){ var d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd');
       t.textContent = x[0]; dd.textContent = x[1]; d.appendChild(t); d.appendChild(dd); $('dQA').appendChild(d); });
@@ -814,18 +895,45 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function dstr(d, short){ return (short ? '' : DAYS[d.getDay()] + ', ') + d.getDate() + ' ' + (short ? MONTHS[d.getMonth()].slice(0,3) : MONTHS[d.getMonth()]) + ' ' + d.getFullYear(); }
   function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
+  // pain points by call focus (accountant words). fix = what the quotation does about it; add = line it pulls in
+  var PAINS = [
+    [ {t:'Books still in Excel or loose-leaf', fix:'Your books move into a BIR CAS-ready system. Type it once.', add:'cas', hand:1},
+      {t:'BIR reports take days to prepare', fix:'SLSP, 2307 and VAT reports come straight from your books.'},
+      {t:'Worried about BIR audits and penalties', fix:'Every entry keeps an audit trail, so you can show where each number came from.'},
+      {t:'Month-end closing is always late', fix:'Bank feeds and matched bills take the chasing out of month-end.', add:'auto'},
+      {t:'Data spread across too many files', fix:'Sales, purchases and accounting live in one database.'} ],
+    [ {t:'Not sure what EIS needs from us', fix:'The EIS readiness assessment gives you a written action list.', add:'eis'},
+      {t:'Our software cannot issue e-invoices', fix:'Your adviser maps how your invoices reach EIS, from your system or Odoo.', add:'eis'},
+      {t:'Invoices still written or typed by hand', fix:'Invoices come out of the system in series, typed once.', add:'cas', hand:1},
+      {t:'Running out of time before 31 Dec', fix:'We start with the steps EIS needs first, then the rest.', urgent:1},
+      {t:'No one on the team owns this', fix:'Your adviser team guides each step, and Compliance Care stays after go-live.'} ],
+    [ {t:'SLSP built by hand in Excel', fix:'Your SLSP comes straight from your books.', hand:1},
+      {t:'Chasing 2307s every quarter', fix:'2307s are prepared from the bills you already recorded.', add:'auto'},
+      {t:'Bank reconciliation takes too long', fix:'Bank feeds match payments for you to approve.', add:'auto'},
+      {t:'Quarter-end is a scramble', fix:'Quarter-end reports are ready from the same numbers, any day.'},
+      {t:'Errors found after filing', fix:'Every report pulls from one set of books, so totals match.'} ],
+    [ {t:'Each client uses different software', fix:'One routine on one system, client after client.'},
+      {t:'Staff re-key client data', fix:'Bank feeds and bills come in once. No re-keying.', add:'auto', hand:1},
+      {t:'Quarter-end crunch across all clients', fix:'Client reports are ready from their books, any day.'},
+      {t:'Hard to grow without hiring', fix:'Each new client follows the same set-up routine.'},
+      {t:'Clients ask about CAS and EIS', fix:'We set up your clients\' CAS with you, so you can say yes.'} ]
+  ];
+  var N = [], mode = null, detailCb = null, busy = false;   // N = notes for the call {k, t, qi}
   function buildQs(){
     var f = focusIx(), partner = f === 3;
     return [
+      { id:'pain', short:'Biggest headaches', multi:true, max:3,
+        ask:'First, the mess. What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.',
+        opts: PAINS[f].map(function(x){ return x.t; }).concat(['Something else']) },
       { id:'vol', short:'Invoices a month',
-        ask: partner ? 'Across your client companies, about how many sales invoices go out each month?' : 'About how many sales invoices and official receipts does ' + esc(val('c')) + ' issue each month?',
+        ask:(partner ? 'Across your clients, about how many sales invoices go out each month?' : 'About how many sales invoices and receipts does ' + esc(val('c')) + ' issue each month?') + ' So I size it right.',
         opts:['Under 200','200 to 1,000','1,000 to 5,000','More than 5,000'],
-        ack:['Thanks. A lighter set-up fits that volume.','Thanks. At that volume, your SLSP straight from the system saves real hours.','Thanks. At that volume, automation pays back fastest.','Thanks. With that volume we plan the data import and checks with extra care.'] },
+        ack:['Small and tidy. A lighter set-up fits.','Noted. That is hours of SLSP work a month I can take off you.','That volume by hand? No. Automation pays back fastest here.','Big one. We plan the data import and checks with extra care.'] },
       { id:'br', short: partner ? 'Client companies, first year' : 'Branches / TINs',
         ask: partner ? 'How many client companies would you move onto the system in the first year?' : 'How many branches or TINs need BIR-ready books?',
         opts: partner ? ['1 to 5','6 to 20','21 to 50','More than 50'] : ['1 (head office only)','2 to 3','4 to 10','More than 10'],
-        ack: partner ? ['Good, we start with one client and build the routine.','Noted. We set up one routine your team repeats per client.','Noted. That calls for a set routine across all clients.','Noted. Your adviser plans the roll-out with you on the call.'] :
-                       ['One TIN keeps the set-up simple.','Noted. Each branch gets its own BIR reports.','Noted. We plan one set-up that covers every branch.','Noted. Your adviser maps every entity with you on the call.'] },
+        ack: partner ? ['Good. We start with one client and build the routine.','Noted. One routine your team repeats per client.','Noted. That needs a set routine across every client.','Noted. Your adviser plans the roll-out with you.'] :
+                       ['One TIN. Simple. I like simple.','Noted. Each branch gets its own BIR reports.','Noted. One set-up that covers every branch.','Noted. Your adviser maps every entity with you on the call.'] },
       [ { id:'st', short:'CAS / CBA status', ask:'Where are you with BIR CAS or CBA registration?',
           opts:['Not started yet','Application filed','Registered, the system needs updating','Not sure'] },
         { id:'st', short:'Current books', ask:'Do your books already run on a registered CAS or CBA?',
@@ -834,31 +942,39 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
           opts:['By hand in Excel','Exported from our accounting software','Our bookkeeper or firm does it','Not sure'] },
         { id:'st', short:'Firm\'s current method', ask:'How does your firm prepare client BIR reports today?',
           opts:['Excel templates','Each client\'s own software','A mix of both','Not sure'] } ][f],
-      { id:'rep', short:'Reports from the system', multi:true, ask:'Which BIR reports should come straight from the system? Pick all that apply.',
-        opts:['SLSP (sales and purchases)','2307 and 1601-EQ','VAT return (2550Q)','Books of accounts','Alphalist','E-invoices for EIS'] },
-      { id:'when', short:'Start', ask:'Last one. When do you want to start using it?',
-        opts:['As soon as possible','January 2027','February to March 2027','Just comparing options'],
-        ack:['Last one done.','Last one done.','Last one done.','Last one done.'] }
+      { id:'rep', short:'Reports from the system', multi:true, notSure:true, ask:'Last one. Which BIR reports should come straight from the system? Pick all that apply.',
+        opts:['SLSP (sales and purchases)','2307 and 1601-EQ','VAT return (2550Q)','Books of accounts','Alphalist','E-invoices for EIS'] }
     ].map(function(q){ q.ack = q.ack || ['Got it.','Got it.','Got it.','Got it.']; return q; });
   }
+  function qById(id){ return Qs.filter(function(q){ return q.id === id; })[0]; }
   function ansText(q){ var a = A[q.id]; return q.multi ? (a.length ? a.map(function(i){ return q.opts[i]; }).join(', ') : 'Not sure yet') : q.opts[a]; }
 
-  function scrollChat(){ chat.scrollTop = chat.scrollHeight; if (matchMedia('(max-width:767.98px)').matches) opts.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'nearest'}); }
-  function bot(html){ var m = document.createElement('div'); m.className = 'msg bot'; m.innerHTML = html; chat.appendChild(m); scrollChat(); return m; }
-  function me(text){ var m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; chat.appendChild(m); scrollChat(); }
+  var NX = 'assets/nexi-avatar.webp', NX_IDLE = 'assets/nexi-avatar-idle.webp';
+  function scrollChat(){ chat.scrollTop = chat.scrollHeight; requestAnimationFrame(function(){ chat.scrollTop = chat.scrollHeight; }); if (matchMedia('(max-width:767.98px)').matches) $('cbox').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'nearest'}); }
+  function botRow(cls, html, img){
+    var last = chat.lastElementChild, r = document.createElement('div');
+    r.className = 'row bot' + (last && last.classList.contains('bot') ? ' cont' : '');
+    r.innerHTML = '<span class="nx-av"><img src="' + (img || NX) + '" alt="" width="34" height="34"></span><div class="msg bot ' + cls + '">' + html + '</div>';
+    chat.appendChild(r); scrollChat(); return r;
+  }
+  function bot(html){ return botRow('', html); }
+  function me(text){ var r = document.createElement('div'); r.className = 'row me'; var m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; r.appendChild(m); chat.appendChild(r); scrollChat(); }
+  function setBusy(b){ busy = b; $('csend').disabled = b; $('nxCard').classList.toggle('typing', b); $('nxSt').textContent = b ? 'Typing…' : 'Online'; }
   function say(html, ms, my){
-    var t = document.createElement('div'); t.className = 'msg bot typing'; t.setAttribute('aria-label','The assistant is typing'); t.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(t); scrollChat();
-    return wait(ms || 650).then(function(){ t.remove(); if (my !== run) throw 'stale'; return bot(html); });
+    setBusy(true);
+    var t = botRow('typing', '<i></i><i></i><i></i>', NX_IDLE); t.querySelector('.msg').setAttribute('aria-label', 'Nexi is typing');
+    return wait(ms || 650).then(function(){ t.remove(); setBusy(false); if (my !== run) throw 'stale'; return bot(html); });
   }
   function progress(i){
     [].forEach.call($('prog').children, function(li, k){ li.classList.toggle('on', k < i); });
     $('progTxt').textContent = i >= 5 ? 'All 5 answered' : 'Question ' + (i + 1) + ' of 5';
     $('aiBack').disabled = i === 0 || i >= 5;
   }
-  function intro(){ return '<small>TechNext assistant</small>Hi ' + esc(first()) + '. Five quick questions about <b>' + esc(val('c')) + '</b>, then I draft your quotation from our template. Your adviser checks it with you on the call.'; }
+  function intro(){ return 'Hi ' + esc(first()) + '! I\'m Nexi. Five quick questions about <b>' + esc(val('c')) + '</b>, then I draft your quotation. Jeric and Neil check it with you on the call.'; }
+  function setMode(m, ph){ mode = m; $('cbox').classList.toggle('ask', m === 'detail'); $('cin').placeholder = ph || 'Ask Nexi a question, or add detail'; }
 
   function openAI(){
-    Qs = buildQs(); A = {}; QUOTE = null; run++;
+    Qs = buildQs(); A = {}; N = []; QUOTE = null; run++; setMode(null);
     $('whenTxt2').textContent = $('whenTxt').textContent;
     bk.classList.remove('is-form','is-done','is-quote'); bk.classList.add('is-ai'); window.scrollTo({top:0,behavior:'smooth'});
     chat.innerHTML = ''; opts.innerHTML = ''; progress(0);
@@ -867,50 +983,108 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   // go back: rebuild the chat up to question i (instant), then ask it again
   function rewind(i){
-    run++; var my = run; chat.innerHTML = ''; opts.innerHTML = '';
-    Object.keys(A).forEach(function(k){ var ix = Qs.findIndex(function(q){ return q.id === k; }); if (ix >= i) delete A[k]; });
+    run++; var my = run; chat.innerHTML = ''; opts.innerHTML = ''; setMode(null); setBusy(false);
+    Qs.forEach(function(q, k){ if (k >= i) delete A[q.id]; });
+    N = N.filter(function(n){ return n.qi < i; });
     bot(intro());
-    for (var k = 0; k < i; k++){ bot('<small>Question ' + (k + 1) + ' of 5</small>' + Qs[k].ask); me(ansText(Qs[k])); }
+    for (var k = 0; k < i; k++){
+      bot('<small>Question ' + (k + 1) + ' of 5</small>' + Qs[k].ask); me(ansText(Qs[k]));
+      N.forEach(function(n){ if (n.qi === k){ me(n.t); } });
+    }
     ask(i, my).catch(function(){});
   }
+  function chip(label, delay){ var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = label; b.style.animationDelay = (delay || 0) + 'ms'; return b; }
   function ask(i, my){
-    progress(i); opts.innerHTML = '';
+    progress(i); opts.innerHTML = ''; setMode(null);
     var q = Qs[i];
     return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(){
-      var picked = [];
+      var picked = [], btns = [];
       q.opts.forEach(function(o, k){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o; b.style.animationDelay = (k * 50) + 'ms';
+        var b = chip(o, k * 50); btns.push(b);
         if (q.multi) b.setAttribute('aria-pressed', 'false');
         b.onclick = function(){
           if (!q.multi){ answer(i, k, my); return; }
-          var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          if (on && q.max && picked.length >= q.max) return;
+          b.setAttribute('aria-pressed', on);
           if (on) picked.push(k); else picked.splice(picked.indexOf(k), 1);
+          if (q.max) btns.forEach(function(x){ x.disabled = picked.length >= q.max && x.getAttribute('aria-pressed') !== 'true'; });
           go.disabled = !picked.length; go.firstChild.textContent = picked.length ? 'Continue with ' + picked.length : 'Pick at least one';
         };
         opts.appendChild(b);
       });
       if (q.multi){
-        var ns = document.createElement('button'); ns.type = 'button'; ns.className = 'opt'; ns.textContent = 'Not sure yet'; ns.style.animationDelay = (q.opts.length * 50) + 'ms';
-        ns.onclick = function(){ answer(i, [], my); }; opts.appendChild(ns);
+        if (q.notSure){ var ns = chip('Not sure yet', q.opts.length * 50); ns.onclick = function(){ answer(i, [], my); }; opts.appendChild(ns); }
         var go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary'; go.disabled = true;
         go.innerHTML = 'Pick at least one<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
         go.style.animationDelay = ((q.opts.length + 1) * 50) + 'ms';
-        go.onclick = function(){ answer(i, picked.slice().sort(), my); };
+        go.onclick = function(){ answer(i, picked.slice().sort(function(a, b){ return a - b; }), my); };
         opts.appendChild(go);
       }
-      var f = opts.querySelector('.opt'); if (f && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
+      var f = opts.querySelector('.opt'); if (f && document.activeElement !== $('cin') && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
     });
+  }
+  function painAck(a){
+    var P = PAINS[focusIx()], hand = a.some(function(i){ return P[i] && P[i].hand; });
+    if (!a.length || (a.length === 1 && !P[a[0]])) return 'Something else? Tell me more in a second.';
+    return hand ? 'By hand?! Hmph. It\'s not you. It\'s the process. Noted.' : 'Mess detected. I\'ll aim your quotation right at it.';
+  }
+  // Nexi asks for more detail: the client types it in the chatbox, or skips
+  function askDetail(fu, i, my){
+    return say(fu.ask, 650, my).then(function(){
+      return new Promise(function(res){
+        setMode('detail', 'Type your answer here');
+        opts.innerHTML = '';
+        var sk = chip('Skip this one'); sk.onclick = function(){ if (my !== run) return; detailCb = null; setMode(null); opts.innerHTML = ''; res(false); };
+        opts.appendChild(sk);
+        detailCb = function(text){ N.push({k:fu.k, t:text, qi:i}); setMode(null); opts.innerHTML = ''; res(true); };
+        if (!matchMedia('(max-width:767.98px)').matches) $('cin').focus({preventScroll:true});
+      });
+    }).then(function(sent){ return say(sent ? 'Got it. That goes in your notes for Jeric and Neil.' : 'No problem. Moving on.', 500, my); });
   }
   function answer(i, a, my){
     if (my !== run) return;
     var q = Qs[i]; A[q.id] = a; opts.innerHTML = ''; me(ansText(q));
-    var ack = q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' set up to come straight from Odoo.' : 'No problem, we pick the reports with you on the call.') : q.ack[a];
+    var ack = q.id === 'pain' ? painAck(a)
+      : q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' straight from the system. Type it once. Done.' : 'No problem, we pick the reports with you on the call.')
+      : q.ack[a];
+    var fu = null;
+    if (q.id === 'pain') fu = {k:'What goes wrong today', ask:'Tell me in one line what goes wrong today. Like: <q>SLSP takes three days and still has errors.</q> Type it below, or skip.'};
+    if (q.id === 'st' && a === 3) fu = {k:q.short + ', more detail', ask:'No problem. Anything you know helps, like <q>our bookkeeper files by hand</q>. Type it below, or skip.'};
     var p = say(ack, 550, my);
+    if (fu) p = p.then(function(){ return askDetail(fu, i, my); });
     (i < 4 ? p.then(function(){ return ask(i + 1, my); }) : p.then(function(){ return build(my); })).catch(function(){});
   }
+  // the client's own questions: Nexi answers the common ones, every one goes into the notes for the call
+  function reply(t){
+    var x = t.toLowerCase(), q = Qs[Object.keys(A).length] || {}, tail = ' I added it to your notes for the call.';
+    if (/\d/.test(x) && (q.id === 'vol' || q.id === 'br')) return 'Noted. Pick the closest option above so I can size your quotation.' + tail;
+    var R = [
+      [/odoo|licen|subscription/, 'Odoo licences are not in TechNext\'s quotation. Odoo S.A. quotes and bills them directly.'],
+      [/price|cost|how much|magkano|budget|expensive|discount|mahal/, 'Fair question. Your draft quotation shows the price for your answers. Jeric and Neil confirm scope and price on the call.'],
+      [/penalt|audit|fine\b|rdo|letter/, 'Audits get scary when numbers live in ten files. In one system, every entry keeps an audit trail.'],
+      [/quickbooks|xero|excel|sap|peachtree|sage|keep|current software|existing/, 'You don\'t have to throw out what you use today. Your adviser checks on the call what connects and what moves.'],
+      [/eis|e-invoic|einvoic|pti|permit to issue/, 'EIS is the BIR\'s e-invoicing system. Your quotation includes or offers an EIS readiness check with a written action list.'],
+      [/\bcas\b|\bcba\b|accredit|register|permit/, 'We prepare the documents for your CAS application. The BIR decides on it. TechNext is not affiliated with the BIR.'],
+      [/how long|days|timeline|fast|quick|kailan|when/, 'The set-up runs 5 Days* once your data is ready. *Timing depends on your scope and your data.'],
+      [/data|import|migrat|transfer|opening balance|records/, 'We import your customers, suppliers, products and opening balances. Bring a sample file to the call.'],
+      [/train|support|help|after go/, 'Training is on your own data. After go-live, Compliance Care covers the helpdesk and month-end checks.'],
+      [/pay|terms|installment|downpayment|down payment/, 'Set-up is billed in two halves: on acceptance and at go-live. Support is billed monthly.']
+    ];
+    for (var k = 0; k < R.length; k++) if (R[k][0].test(x)) return R[k][1] + tail;
+    return 'Good question. I added it to your notes, so Jeric and Neil answer it on your call.';
+  }
+  $('cbox').addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = $('cin').value.trim(); if (!t || busy) return;
+    $('cin').value = ''; me(t);
+    if (mode === 'detail' && detailCb){ var cb = detailCb; detailCb = null; cb(t); return; }
+    N.push({k:/\?\s*$/.test(t) ? 'Your question' : 'Your note', t:t, qi:Object.keys(A).length});
+    say(esc(reply(t)), 700, run).catch(function(){});
+  });
   function build(my){
     progress(5);
-    return say('Thanks, ' + esc(first()) + '. Drafting your quotation now.<ul class="build" id="build"><li>Reading your 5 answers</li><li>Matching TechNext services to your scope</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
+    return say('All five done, ' + esc(first()) + '! Drafting your quotation now.<ul class="build" id="build"><li>Reading your answers and notes</li><li>Matching TechNext services to your pain points</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
       var li = $('build').children, k = 0;
       return new Promise(function(res){
         (function step(){
@@ -928,7 +1102,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   var BR_COVER = ['1 TIN','up to 3 branches or TINs','up to 10 branches or TINs','more than 10 branches or TINs (scope confirmed on the call)'];
   function makeQuote(){
     var f = focusIx(), t = Math.max([0,0,1,2][A.vol], [0,1,2,2][A.br]);
-    var reps = (A.rep || []).map(function(i){ return Qs[3].opts[i].replace(/ \(.*\)/, ''); });
+    var QR = qById('rep'), reps = (A.rep || []).map(function(i){ return QR.opts[i].replace(/ \(.*\)/, ''); });
     var wantsEIS = (A.rep || []).indexOf(5) > -1;
     var repTxt = reps.length ? reps.filter(function(r){ return r !== 'E-invoices for EIS'; }).join(', ') : 'SLSP, 2307 and VAT';
     if (!repTxt) repTxt = 'SLSP, 2307 and VAT';
@@ -945,6 +1119,12 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     else if (f === 1){ set.push(EIS); if (A.st >= 2) set.push(casLine(t)); else opt.push(casLine(t)); if (!opt.length) opt.push(AUTO); }
     else if (f === 2){ set.push(casLine(t)); set.push(AUTO); opt.push(EIS); if (wantsEIS){ set.push(EIS); opt = []; } }
     else { set.push(casLine(0, 1, 'your first client company')); opt.push({ t:'Each additional client company set-up', qty:1, unit:CAS[0], uom:'Set-up', d:'Same routine for the next client, run by your team with ours.' }); }
+    // pain points pull their fix into the set-up (and out of "optional")
+    var has = function(arr, t){ for (var k = 0; k < arr.length; k++) if (arr[k].t.split(' \u00b7')[0] === t.split(' \u00b7')[0]) return k; return -1; };
+    var ensure = function(line){ var k = has(opt, line.t); if (k > -1) opt.splice(k, 1); if (has(set, line.t) < 0) set.push(line); };
+    (A.pain || []).forEach(function(i){ var P = PAINS[f][i]; if (!P || !P.add) return;
+      if (P.add === 'auto') ensure(AUTO); if (P.add === 'eis') ensure(EIS); if (P.add === 'cas' && f !== 3) ensure(casLine(t)); });
+    if (!opt.length) [EIS, AUTO].forEach(function(l){ if (!opt.length && has(set, l.t) < 0) opt.push(l); });
     var care = { t:'Compliance Care \u00b7 ' + TIER[t], qty:12, unit:CARE[t], uom:'Months',
       d: f === 3 ? 'Per month, from go-live: helpdesk for your team, month-end check-in, BIR report checks across your client companies.' : 'Per month, from go-live: helpdesk with P1-P4 response times, month-end check-in, BIR report checks and minor changes.' };
     var secs = [
@@ -972,9 +1152,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var optHtml = Q.opt.length ? '<div class="q-opt"><p class="d-k">Optional \u00b7 not in the total</p>' + Q.opt.map(function(l){
       return '<div class="q-opt-row"><div><strong>' + esc(l.t) + '</strong><small>' + esc(l.d) + '</small></div><b>' + peso(l.unit) + '</b></div>'; }).join('') +
       '<p class="q-opt-foot">Ask your adviser to add it on the call.</p></div>' : '';
-    var basis = Qs.map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
+    var basis = Qs.filter(function(q){ return q.id !== 'pain'; }).map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
       '<div><dt>Primary focus</dt><dd>' + esc($('need').value) + '</dd></div>';
-    var kick = ['Next open week','January 2027','February 2027','When you are ready'][A.when];
+    var PF = PAINS[focusIx()], myPains = (A.pain || []).map(function(i){ return PF[i]; }).filter(Boolean);
+    var kick = myPains.some(function(x){ return x.urgent; }) ? 'Next open week' : 'Agreed on the call';
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    var painHtml = myPains.length ? '<div class="q-pain"><p class="d-k">Your pain points, and what fixes them</p><ul>' + myPains.map(function(x){ return '<li><strong>' + esc(x.t) + '</strong>' + ARROW + '<span>' + esc(x.fix) + '</span></li>'; }).join('') + '</ul></div>' : '';
+    var notesHtml = N.length ? '<div class="q-notes"><p class="d-k">Your notes for the call</p><ul>' + N.map(function(n){ return '<li><span>' + esc(n.k) + '</span>' + esc(n.t) + '</li>'; }).join('') + '</ul><p class="f">Jeric and Neil answer these on your call.</p></div>' : '';
     var steps = [
       ['', 'You', 'Review', 'This draft, with your team.', 'Today'],
       ['tn', 'You + TechNext', 'Check the scope', 'On your Blueprint call with Jeric and Neil.', callTxt.replace(' at ', ', ')],
@@ -990,13 +1174,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       '<div class="q-top"><img src="assets/logo-horizontal.png" alt="TechNext" width="132" height="26"><p><b>Quotation ' + Q.no + ' (draft)</b><br>' + co + '</p></div>' +
       '<p class="q-kick">Draft quotation ' + Q.no + ' \u00b7 valid until ' + dstr(Q.valid).replace(/^\w+, /, '') + '</p>' +
       '<h2>Your quotation is ready, <span>' + esc(first()) + '</span>.</h2>' +
-      '<p class="q-intro">Here is TechNext\'s draft quotation for <b>' + co + '</b>, built from your answers. Your adviser checks the scope with you on <b>' + callTxt + '</b>, then sends the final quotation to accept and sign online in Odoo.</p>' +
+      '<p class="q-intro">Here is TechNext\'s draft quotation for <b>' + co + '</b>, built from your answers to Nexi. Your adviser checks the scope with you on <b>' + callTxt + '</b>, then sends the final quotation to accept and sign online in Odoo.</p>' +
       '<dl class="q-sum"><div><dt>Quotation</dt><dd>' + Q.no + '</dd></div><div><dt>Total</dt><dd class="big">' + peso(Q.total) + '</dd></div><div><dt>Valid until</dt><dd>' + dstr(Q.valid, true) + '</dd></div></dl>' +
       '<div class="q-btns"><button type="button" class="btn primary" id="qNext">Continue to my booking<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
         '<button type="button" class="btn ghost line" id="qPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save as PDF</button>' +
         '<button type="button" class="btn ghost line" id="qRedo">Change my answers</button></div>' +
       '<p class="q-help">We also email this draft to ' + esc(val('e')) + '. Questions? Bring them to your call.</p>' +
-      '<div class="q-basis"><p class="d-k">Built from your answers</p><dl>' + basis + '</dl></div>' +
+      '<div class="q-basis"><p class="d-k">Built from your answers</p><dl>' + basis + '</dl></div>' + painHtml + notesHtml +
 
       '<section class="q-sec"><h3>Quotation ' + Q.no + '</h3>' +
         '<dl class="q-det"><div><dt>Quotation no.</dt><dd>' + Q.no + ' (draft)</dd></div><div><dt>Quotation date</dt><dd>' + dstr(Q.date).replace(/^\w+, /, '') + '</dd></div><div><dt>Valid until</dt><dd>' + dstr(Q.valid).replace(/^\w+, /, '') + '</dd></div>' +
@@ -1035,8 +1219,8 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
 
   $('aiBack').onclick = function(){ var i = Object.keys(A).length; if (i > 0) rewind(i - 1); };
-  $('aiSkip').onclick = function(){ run++; QUOTE = null; fillDone(); };
-  $('aiEdit').onclick = function(){ run++; bk.classList.remove('is-ai'); bk.classList.add('is-form'); };
+  $('aiSkip').onclick = function(){ run++; setBusy(false); QUOTE = null; N.forEach(function(){}); fillDone(); };
+  $('aiEdit').onclick = function(){ run++; setBusy(false); bk.classList.remove('is-ai'); bk.classList.add('is-form'); };
   $('dqView').onclick = function(){ vid.pause(); bk.classList.remove('is-done'); bk.classList.add('is-quote'); window.scrollTo({top:0}); };
 
   // film: like live, tries a muted autoplay with "Tap for sound"; the Play button plays with sound
@@ -1062,8 +1246,19 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   renderMonth(true); renderTimes();
 
   // preview shortcuts: #form opens step 2, #done fills sample answers and opens the confirmation
+  // #chat preview: plays a short real conversation (pains, a typed detail, a typed question)
+  function autoplay(){
+    var pk = function(t){ var b = [].filter.call(opts.querySelectorAll('button'), function(x){ return x.textContent.replace('\u2713\u00a0','').indexOf(t) === 0; })[0]; if (b) b.click(); return !!b; };
+    var tx = function(t){ $('cin').value = t; $('cbox').requestSubmit(); return true; };
+    var S = [
+      function(){ return pk('Not sure what EIS') && pk('Invoices still') && pk('Continue'); },
+      function(){ return mode === 'detail' && tx('Our invoices are handwritten booklets, and our bookkeeper retypes them every week.'); },
+      function(){ return mode === null && $('progTxt').textContent === 'Question 2 of 5' && opts.querySelector('.opt') && tx('How much is the Odoo licence?'); }
+    ], k = 0;
+    (function tick(){ if (k >= S.length) return; if (!busy && S[k]()) k++; setTimeout(tick, RM ? 40 : 500); })();
+  }
   // v2 shortcuts: #ai opens the 5 questions, #quote (or #quote-cas / -eis / -auto / -partner) answers them and shows the quotation
-  var H = location.hash.match(/^#(form|ai|quote|done)(?:-(cas|eis|auto|partner))?$/);
+  var H = location.hash.match(/^#(form|ai|chat|quote|done)(?:-(cas|eis|auto|partner))?$/);
   if (H){
     sel = new Date(2026, 11, 19); pickedMin = 11*60; renderMonth(); renderTimes();
     openForm();
@@ -1071,8 +1266,10 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       [['e','maria@abctrading.ph'],['p','0917 123 4567'],['n','Maria Santos'],['c','ABC Trading Inc.'],['w','abctrading.ph'],['sw','QuickBooks']].forEach(function(x){ $(x[0]).value = x[1]; });
       $('need').selectedIndex = 1 + Math.max(0, ['cas','eis','auto','partner'].indexOf(H[2] || 'eis'));
       $('f').requestSubmit();
-      if (H[1] !== 'ai'){
-        run++; Qs = buildQs(); A = {vol:2, br:1, st:2, rep:[0,1,2,5], when:0};
+      if (H[1] === 'chat') autoplay();
+      if (H[1] !== 'ai' && H[1] !== 'chat'){
+        run++; Qs = buildQs(); A = {pain:[0,3], vol:2, br:1, st:2, rep:[0,1,2,5]};
+        N = [{k:'What goes wrong today', t:'Our SLSP takes three days every month and still has errors.', qi:0}, {k:'Your question', t:'Can we keep QuickBooks while we move?', qi:2}];
         renderQuote();
         if (H[1] === 'done'){ fillDone(); vid.pause(); pl.classList.remove('is-playing'); }
       }
