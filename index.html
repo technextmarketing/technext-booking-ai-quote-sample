@@ -1251,7 +1251,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var pk = function(t){ var b = [].filter.call(opts.querySelectorAll('button'), function(x){ return x.textContent.replace('\u2713\u00a0','').indexOf(t) === 0; })[0]; if (b) b.click(); return !!b; };
     var tx = function(t){ $('cin').value = t; $('cbox').requestSubmit(); return true; };
     var S = [
-      function(){ return pk('Not sure what EIS') && pk('Invoices still') && pk('Continue'); },
+      function(){ var o = opts.querySelectorAll('.opt'); if (o.length < 6) return false; o[0].click(); o[2].click(); return pk('Continue'); },
       function(){ return mode === 'detail' && tx('Our invoices are handwritten booklets, and our bookkeeper retypes them every week.'); },
       function(){ return mode === null && $('progTxt').textContent === 'Question 2 of 5' && opts.querySelector('.opt') && tx('How much is the Odoo licence?'); }
     ], k = 0;
