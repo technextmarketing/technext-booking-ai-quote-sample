@@ -332,6 +332,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .nx-av{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:var(--blue-050);border:1px solid var(--blue-100)}
 .nx-av img{width:130%;height:130%;max-width:none;margin:-8% 0 0 -15%;object-fit:cover;display:block}
 .row.cont .nx-av{visibility:hidden}
+/* focus on the question Nexi is asking now: older messages fade back, hover brings them back */
+.row{transition:opacity .3s var(--out)}
+.row.old{opacity:.4}
+.row.old:hover{opacity:1}
+.row.now .msg.bot{background:#EEF4FF;border-color:#B9CEF5;box-shadow:0 0 0 3px rgba(49,104,206,.10)}
+.row.now.cont .nx-av{visibility:visible}
+@media (hover:none){.row.old{opacity:.55}}
 .msg.bot q{quotes:"\201C" "\201D";color:var(--body)}
 .cbox{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 5px 5px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .2s,box-shadow .2s}
 .cbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-050)}
@@ -956,6 +963,11 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function bot(html){ return botRow('', html); }
   function me(text){ var r = document.createElement('div'); r.className = 'row me'; var m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; r.appendChild(m); chat.appendChild(r); scrollChat(); }
   function setBusy(b){ busy = b; $('csend').disabled = b; }
+  // the question being asked now is highlighted; everything before it fades back
+  function markQ(r){
+    var past = true;
+    [].forEach.call(chat.children, function(x){ if (x === r) past = false; x.classList.toggle('old', past); x.classList.toggle('now', x === r); });
+  }
   function say(html, ms, my){
     setBusy(true);
     var t = botRow('typing', '<i></i><i></i><i></i>', NX_IDLE); t.querySelector('.msg').setAttribute('aria-label', 'Nexi is typing');
@@ -993,7 +1005,8 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function ask(i, my){
     progress(i); opts.innerHTML = ''; setMode(null); if (!$('cin').value.trim()) opts.classList.remove('typing');
     var q = Qs[i];
-    return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(){
+    return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(r){
+      markQ(r);
       var picked = [], btns = [];
       q.opts.forEach(function(o, k){
         var b = chip(o, k * 50); btns.push(b);
@@ -1027,7 +1040,8 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   // Nexi asks for more detail: the client types it in the chatbox, or skips
   function askDetail(fu, i, my){
-    return say(fu.ask, 650, my).then(function(){
+    return say(fu.ask, 650, my).then(function(r){
+      markQ(r);
       return new Promise(function(res){
         setMode('detail', 'Type your answer here');
         opts.innerHTML = '';
