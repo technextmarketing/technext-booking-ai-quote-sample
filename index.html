@@ -173,7 +173,7 @@ select:invalid{color:var(--faint)}
 .change:hover{background:var(--paper)}
 .cfnote{max-width:none;margin:18px 0 0;font-size:12.5px;color:var(--muted)}
 .is-form .picked{display:none}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;font:500 15px/1.4 var(--font);color:var(--ink);
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background-color:var(--paper);padding:12px 14px;font:500 15px/1.4 var(--font);color:var(--ink);
   transition:border-color .2s,box-shadow .2s}
 textarea{min-height:92px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-050)}
@@ -260,6 +260,15 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .ai{display:none;grid-column:2 / 4;border-left:1px solid var(--line)}
 .is-ai .cal,.is-ai .times{display:none}
 .is-ai .ai{display:flex;flex-direction:column}
+/* step 2b: tell us about your business (before Nexi) */
+.biz{display:none;grid-column:2 / 4;border-left:1px solid var(--line)}
+.is-biz .biz{display:block}
+.is-biz .cal,.is-biz .times{display:none}
+.biz h2{font:800 1.5rem/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin:0 0 6px}
+.biz h2 span{color:var(--blue)}
+.biz > p{margin:0 0 24px;font-size:15px;line-height:1.55}
+.biz > p strong{color:var(--ink);font-weight:700}
+.biz .fields label small{font-weight:500;color:var(--muted)}
 .ai-badge{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font:700 12px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
 .ai-badge svg{width:16px;height:16px;flex:none}
 .ai h2{font:800 1.5rem/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin:0 0 6px}
@@ -477,7 +486,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   .info{grid-column:1 / -1;border-bottom:1px solid var(--line)}
   .info .note{margin-top:0}
   .cal{border-left:0!important}
-  .form,.done{grid-column:1 / -1;border-left:0}
+  .form,.done,.biz{grid-column:1 / -1;border-left:0}
 }
 /* ---------- phone: one column; details compact (no long copy) ---------- */
 @media screen and (max-width:767.98px){
@@ -652,9 +661,34 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     </form>
   </section>
 
-  <!-- step 2b (v3): chat with Nexi. 5 pain-point questions, her follow-ups, and a chatbox for the client's own questions -->
+  <!-- step 2b (v4): tell us about your business. Nexi reads these, the main problem most of all -->
+  <section class="pane biz" aria-labelledby="bizH">
+    <div class="when"><p><span>Your meeting</span><strong id="whenTxt3"></strong></p><button type="button" class="change" id="bizBack">Edit contact details</button></div>
+    <h2 id="bizH">Tell us about <span>your business</span></h2>
+    <p>Your time is reserved for <strong id="bizWhen"></strong> (Manila time). These six answers help us prepare.</p>
+    <form id="bf" novalidate>
+      <div class="fields">
+        <div><label for="ind">Industry <b>*</b></label>
+          <select id="ind" required><option value="" disabled selected>Choose</option><option>Retail and trading</option><option>Distribution and wholesale</option><option>Manufacturing</option><option>Food and restaurants</option><option>Professional services</option><option>Construction and real estate</option><option>Healthcare</option><option>Hospitality and travel</option><option>Accounting or bookkeeping firm</option><option>Other</option></select></div>
+        <div><label for="staff">Number of staff <b>*</b></label><input id="staff" inputmode="numeric" placeholder="For example 45" autocomplete="off" maxlength="6" required></div>
+        <div><label for="ctry">Country <b>*</b></label>
+          <select id="ctry" required><option selected>Philippines</option><option>Singapore</option><option>Other</option></select></div>
+        <div><label for="start">When do you want to start? <b>*</b></label>
+          <select id="start" required><option>Within 1 month</option><option selected>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just exploring</option></select></div>
+        <div class="wide"><label for="sys">Current accounting or ERP system <b>*</b></label><input id="sys" placeholder="For example Xero, QuickBooks, SAP Business One, spreadsheets" autocomplete="off" required></div>
+        <div class="wide"><label for="prob">What is the main problem you want solved? <b>*</b></label><textarea id="prob" maxlength="500" placeholder="For example: our SLSP takes three days every month and still has errors." required></textarea></div>
+        <p class="err" id="bErr" role="alert"></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary">Continue to Nexi's questions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="cfnote">Nexi, TechNext's assistant, reads these answers and picks the next questions. You can ask for a person any time by replying to your confirmation email.</p>
+    </form>
+  </section>
+
+  <!-- step 2c (v3): chat with Nexi. 5 pain-point questions, her follow-ups, and a chatbox for the client's own questions -->
   <section class="pane ai" aria-labelledby="aiH">
-    <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit details</button></div>
+    <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit business details</button></div>
     <h2 id="aiH">5 quick questions for your <span>quotation</span></h2>
     <div class="ai-body">
       <div class="ai-main">
@@ -844,7 +878,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       [].forEach.call(document.querySelectorAll('.seg button'), function(x){ x.setAttribute('aria-pressed', x === b); }); renderTimes(); };
   });
   $('tz').onchange = function(){ if (pickedMin !== null) $('picked').innerHTML = summary(); };
-  $('back').onclick = function(){ run++; bk.classList.remove('is-form','is-ai'); };
+  $('back').onclick = function(){ run++; bk.classList.remove('is-form','is-ai','is-biz'); };
   $('f').addEventListener('submit', function(e){
     e.preventDefault();
     var bad = [], v = function(id){ return $(id).value.trim(); };
@@ -859,8 +893,34 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     bad.forEach(function(x){ $(x[0]).setAttribute('aria-invalid','true'); });
     $('err').textContent = bad.length ? 'Please add ' + bad.map(function(x){return x[1]}).join(', ') + '.' : '';
     if (bad.length){ $(bad[0][0]).focus(); return; }
-    openAI();   // v2: basic details saved -> the AI assistant asks 5 questions, then drafts the quotation
+    openBiz();   // v4: contact details saved -> tell us about your business -> Nexi's 5 questions -> draft quotation
   });
+  function openBiz(){
+    $('whenTxt3').textContent = $('whenTxt').textContent;
+    $('bizWhen').textContent = DAYS[sel.getDay()] + ' ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()] + ', ' + fmt(pickedMin);
+    if (!$('sys').value.trim()) $('sys').value = $('sw').value.trim();
+    bk.classList.remove('is-form','is-ai','is-done','is-quote'); bk.classList.add('is-biz'); window.scrollTo({top:0,behavior:'smooth'});
+    if (!matchMedia('(max-width:767.98px)').matches) $('ind').focus({preventScroll:true});
+  }
+  $('bizBack').onclick = function(){ bk.classList.remove('is-biz'); bk.classList.add('is-form'); };
+  $('bf').addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [], v = function(id){ return $(id).value.trim(); };
+    if (!$('ind').value) bad.push(['ind','your industry']);
+    if (!/^\d{1,6}$/.test(v('staff').replace(/[,\s]/g,'')) || +v('staff').replace(/[,\s]/g,'') < 1) bad.push(['staff','the number of staff']);
+    if (!v('sys')) bad.push(['sys','your current system, or "spreadsheets"']);
+    if (v('prob').length < 8) bad.push(['prob','the main problem you want solved']);
+    ['ind','staff','sys','prob'].forEach(function(id){ $(id).removeAttribute('aria-invalid'); });
+    bad.forEach(function(x){ $(x[0]).setAttribute('aria-invalid','true'); });
+    $('bErr').textContent = bad.length ? 'Please add ' + bad.map(function(x){return x[1]}).join(', ') + '.' : '';
+    if (bad.length){ $(bad[0][0]).focus(); return; }
+    $('sw').value = v('sys');
+    openAI();
+  });
+  function bizRows(){
+    var v = function(id){ return $(id).value.trim(); };
+    return [['Industry', $('ind').value], ['Number of staff', v('staff')], ['Country', $('ctry').value], ['Start', $('start').value]];
+  }
 
   // step 3: confirmation (same as v1, plus the 5 answers and a link back to the draft quotation)
   function fillDone(){
@@ -871,14 +931,14 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('dDate').textContent = DAYS[sel.getDay()] + ', ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()] + ' ' + sel.getFullYear();
     $('dTime').innerHTML = fmt(pickedMin) + ' - ' + fmt(pickedMin + 15) + ' <small>15 minutes, ' + $('tz').value + '</small>';
     $('dName').textContent = v('n'); $('dMail').textContent = v('e'); $('dPhone').textContent = v('p');
-    var qa = [['Company name', v('c')], ['Company website', v('w')], ['Primary focus for this call', $('need').value], ['Accounting software', v('sw')]];
+    var qa = [['Company name', v('c')], ['Company website', v('w')], ['Primary focus for this call', $('need').value], ['Accounting software', v('sw')]].concat(bizRows(), [['Main problem to solve', v('prob')]]);
     if (QUOTE){ Qs.forEach(function(q){ if (A[q.id] !== undefined) qa.push([q.short, ansText(q)]); }); N.forEach(function(n){ qa.push([n.k, n.t]); }); }
     $('dQA').innerHTML = '';
     qa.forEach(function(x){ var d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd');
       t.textContent = x[0]; dd.textContent = x[1]; d.appendChild(t); d.appendChild(dd); $('dQA').appendChild(d); });
     bk.classList.toggle('has-quote', !!QUOTE);
     if (QUOTE){ $('dqNo').textContent = QUOTE.no + ' (draft)'; $('dqTot').textContent = peso(QUOTE.total); }
-    bk.classList.remove('is-form','is-ai','is-quote'); bk.classList.add('is-done'); window.scrollTo({top:0,behavior:'smooth'});
+    bk.classList.remove('is-form','is-ai','is-quote','is-biz'); bk.classList.add('is-done'); window.scrollTo({top:0,behavior:'smooth'});
     startFilm(true);
   }
 
@@ -921,12 +981,25 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       {t:'Hard to grow without hiring', fix:'Each new client follows the same set-up routine.'},
       {t:'Clients ask about CAS and EIS', fix:'We set up your clients\' CAS with you, so you can say yes.'} ]
   ];
+  var KW = [
+    [/excel|spreadsheet|loose.?leaf|manual|by hand|handwrit|paper|notebook|ledger/, /slsp|report|2550|1601|vat return|takes? (days|long|hours)|prepar/, /audit|penalt|\bfine|rdo|letter|open case|assessment/, /month.?end|clos(e|ing)|late|reconcil|bank/, /files|scattered|spread|too many|several (system|file|sheet)|retyp|re-?key|twice|duplicate/],
+    [/requirement|what .*(need|required)|not sure|don.?t know|no idea|confus|unclear|what (is|are) (eis|e-?invoic)/, /software|system|pos\b|cannot|can.?t|doesn.?t (support|issue)|not (able|compatible)/, /by hand|handwrit|typed|manual|booklet|receipt book|official receipt/, /deadline|31 dec|december|urgent|asap|soon|rush|running out|close/, /no one|nobody|in charge|owns?\b|no staff|small team|busy|resource/],
+    [/slsp|excel|by hand|manual|spreadsheet/, /2307|withholding|ewt|chas/, /bank|reconcil/, /quarter|qtr|scramble|crunch|deadline/, /error|mistake|wrong|amend|penalt|mismatch|do(es)?n.?t match/],
+    [/different (software|system|tool)|each client|many systems|various/, /re-?key|retyp|encod|data entry|manual|by hand/, /quarter|crunch|deadline|peak|overtime/, /grow|hire|hiring|scale|capacity|more clients/, /\bcas\b|\beis\b|clients? ask|e-?invoic/]
+  ];
+  function prob(){ return val('prob'); }
+  function guessPains(){
+    var t = prob().toLowerCase(), out = [];
+    if (!t) return out;
+    KW[focusIx()].forEach(function(re, k){ if (out.length < 3 && re.test(t)) out.push(k); });
+    return out;
+  }
   var N = [], mode = null, detailCb = null, busy = false;   // N = notes for the call {k, t, qi}
   function buildQs(){
     var f = focusIx(), partner = f === 3;
     return [
-      { id:'pain', short:'Biggest headaches', multi:true, max:3,
-        ask:'What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.',
+      { id:'pain', short:'Biggest headaches', multi:true, max:3, pre: guessPains(),
+        ask:'What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.' + (guessPains().length ? ' From your note, I already picked what matches. Change it if I got it wrong.' : ''),
         opts: PAINS[f].map(function(x){ return x.t; }).concat(['Something else']) },
       { id:'vol', short:'Invoices a month',
         ask:(partner ? 'Across your clients, about how many sales invoices go out each month?' : 'About how many sales invoices and receipts does ' + esc(val('c')) + ' issue each month?') + ' So I size it right.',
@@ -978,13 +1051,18 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('progTxt').textContent = i >= 5 ? 'All 5 answered' : 'Question ' + (i + 1) + ' of 5';
     $('aiBack').disabled = i === 0 || i >= 5;
   }
-  function intro(){ return '<small>Nexi \u00b7 TechNext assistant</small>Hi ' + esc(first()) + ', I\'m Nexi. I ask five quick questions about <b>' + esc(val('c')) + '</b>, then draft your quotation for Jeric and Neil to check with you on the call. You can type your own questions below any time.'; }
+  function intro(){
+    var pb = prob(), sg = $('ctry').value !== 'Philippines';
+    return '<small>Nexi \u00b7 TechNext assistant</small>Hi ' + esc(first()) + ', I\'m Nexi. I read your note' + (pb ? ': <q>' + esc(pb.length > 140 ? pb.slice(0, 137).replace(/\s+\S*$/, '') + '\u2026' : pb) + '</q>' + (/[.!?\u2026]$/.test(pb.length > 140 ? '\u2026' : pb) ? '' : '.') : '.') +
+      ' Five quick questions about <b>' + esc(val('c')) + '</b> now, then I draft your quotation for Jeric and Neil to check with you on the call.' +
+      (sg ? ' BIR rules are Philippine rules, so your adviser checks what applies in ' + esc($('ctry').value === 'Singapore' ? 'Singapore' : 'your country') + '.' : '');
+  }
   function setMode(m, ph){ mode = m; $('cbox').classList.toggle('ask', m === 'detail'); $('cin').placeholder = ph || 'Ask Nexi a question, or add detail'; }
 
   function openAI(){
     Qs = buildQs(); A = {}; N = []; QUOTE = null; run++; setMode(null);
     $('whenTxt2').textContent = $('whenTxt').textContent;
-    bk.classList.remove('is-form','is-done','is-quote'); bk.classList.add('is-ai'); window.scrollTo({top:0,behavior:'smooth'});
+    bk.classList.remove('is-form','is-done','is-quote','is-biz'); bk.classList.add('is-ai'); window.scrollTo({top:0,behavior:'smooth'});
     chat.innerHTML = ''; opts.innerHTML = ''; progress(0);
     var my = run;
     say(intro(), 500, my).then(function(){ return ask(0, my); }).catch(function(){});
@@ -1029,13 +1107,14 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
         go.style.animationDelay = ((q.opts.length + 1) * 50) + 'ms';
         go.onclick = function(){ answer(i, picked.slice().sort(function(a, b){ return a - b; }), my); };
         opts.appendChild(go);
+        (q.pre || []).forEach(function(k){ if (btns[k]) btns[k].click(); });
       }
       var f = opts.querySelector('.opt'); if (f && document.activeElement !== $('cin') && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
     });
   }
   function painAck(a){
     var P = PAINS[focusIx()];
-    if (!a.length || (a.length === 1 && !P[a[0]])) return 'Thanks. Tell me more in a moment.';
+    if (!a.length || (a.length === 1 && !P[a[0]])) return prob() ? 'Thanks. Your note covers it, and Jeric and Neil read it before the call.' : 'Thanks. Tell me more in a moment.';
     return 'Thanks. I\'ll build your quotation around ' + (a.length === 1 ? 'that.' : 'these.');
   }
   // Nexi asks for more detail: the client types it in the chatbox, or skips
@@ -1059,7 +1138,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       : q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' from the system.' : 'No problem, we pick the reports with you on the call.')
       : q.ack[a];
     var fu = null;
-    if (q.id === 'pain') fu = {k:'What goes wrong today', ask:'Tell me in one line what goes wrong today. Like: <q>SLSP takes three days and still has errors.</q> Type it below, or skip.'};
+    if (q.id === 'pain' && !prob()) fu = {k:'What goes wrong today', ask:'Tell me in one line what goes wrong today. Like: <q>SLSP takes three days and still has errors.</q> Type it below, or skip.'};
     if (q.id === 'st' && a === 3) fu = {k:q.short + ', more detail', ask:'No problem. Anything you know helps, like <q>our bookkeeper files by hand</q>. Type it below, or skip.'};
     var p = say(ack, 550, my);
     if (fu) p = p.then(function(){ return askDetail(fu, i, my); });
@@ -1168,13 +1247,14 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var optHtml = Q.opt.length ? '<div class="q-opt"><p class="d-k">Optional \u00b7 not in the total</p>' + Q.opt.map(function(l){
       return '<div class="q-opt-row"><div><strong>' + esc(l.t) + '</strong><small>' + esc(l.d) + '</small></div><b>' + peso(l.unit) + '</b></div>'; }).join('') +
       '<p class="q-opt-foot">Ask your adviser to add it on the call.</p></div>' : '';
-    var basis = Qs.filter(function(q){ return q.id !== 'pain'; }).map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
+    var basis = bizRows().map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + Qs.filter(function(q){ return q.id !== 'pain'; }).map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
       '<div><dt>Primary focus</dt><dd>' + esc($('need').value) + '</dd></div>';
     var PF = PAINS[focusIx()], myPains = (A.pain || []).map(function(i){ return PF[i]; }).filter(Boolean);
-    var kick = myPains.some(function(x){ return x.urgent; }) ? 'Next open week' : 'Agreed on the call';
+    var kick = myPains.some(function(x){ return x.urgent; }) || $('start').selectedIndex === 0 ? 'Next open week' : 'Agreed on the call';
     var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     var painHtml = myPains.length ? '<div class="q-pain"><p class="d-k">Your pain points, and what fixes them</p><ul>' + myPains.map(function(x){ return '<li><strong>' + esc(x.t) + '</strong>' + ARROW + '<span>' + esc(x.fix) + '</span></li>'; }).join('') + '</ul></div>' : '';
-    var notesHtml = N.length ? '<div class="q-notes"><p class="d-k">Your notes for the call</p><ul>' + N.map(function(n){ return '<li><span>' + esc(n.k) + '</span>' + esc(n.t) + '</li>'; }).join('') + '</ul><p class="f">Jeric and Neil answer these on your call.</p></div>' : '';
+    var NN = (prob() ? [{k:'Main problem to solve', t:prob()}] : []).concat(N);
+    var notesHtml = NN.length ? '<div class="q-notes"><p class="d-k">Your notes for the call</p><ul>' + NN.map(function(n){ return '<li><span>' + esc(n.k) + '</span>' + esc(n.t) + '</li>'; }).join('') + '</ul><p class="f">Jeric and Neil answer these on your call.</p></div>' : '';
     var steps = [
       ['', 'You', 'Review', 'This draft, with your team.', 'Today'],
       ['tn', 'You + TechNext', 'Check the scope', 'On your Blueprint call with Jeric and Neil.', callTxt.replace(' at ', ', ')],
@@ -1236,7 +1316,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 
   $('aiBack').onclick = function(){ var i = Object.keys(A).length; if (i > 0) rewind(i - 1); };
   $('aiSkip').onclick = function(){ run++; setBusy(false); QUOTE = null; N.forEach(function(){}); fillDone(); };
-  $('aiEdit').onclick = function(){ run++; setBusy(false); bk.classList.remove('is-ai'); bk.classList.add('is-form'); };
+  $('aiEdit').onclick = function(){ run++; setBusy(false); bk.classList.remove('is-ai'); bk.classList.add('is-biz'); };
   $('dqView').onclick = function(){ vid.pause(); bk.classList.remove('is-done'); bk.classList.add('is-quote'); window.scrollTo({top:0}); };
 
   // film: like live, tries a muted autoplay with "Tap for sound"; the Play button plays with sound
@@ -1257,7 +1337,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var b = this; function ok(){ b.textContent = 'Copied'; $('referOk').textContent = 'Message copied. Paste it into a chat or email.'; setTimeout(function(){ b.textContent = 'Copy message'; }, 2500); }
     if (navigator.clipboard) navigator.clipboard.writeText(msg).then(ok, ok); else ok();
   };
-  $('resched').onclick = function(e){ e.preventDefault(); vid.pause(); run++; bk.classList.remove('is-done','is-quote','is-ai'); pickedMin = null; renderTimes(); };
+  $('resched').onclick = function(e){ e.preventDefault(); vid.pause(); run++; bk.classList.remove('is-done','is-quote','is-ai','is-biz'); pickedMin = null; renderTimes(); };
 
   renderMonth(true); renderTimes();
 
@@ -1267,14 +1347,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var pk = function(t){ var b = [].filter.call(opts.querySelectorAll('button'), function(x){ return x.textContent.replace('\u2713\u00a0','').indexOf(t) === 0; })[0]; if (b) b.click(); return !!b; };
     var tx = function(t){ $('cin').value = t; $('cbox').requestSubmit(); return true; };
     var S = [
-      function(){ var o = opts.querySelectorAll('.opt'); if (o.length < 6) return false; o[0].click(); o[2].click(); return pk('Continue'); },
-      function(){ return mode === 'detail' && tx('Our invoices are handwritten booklets, and our bookkeeper retypes them every week.'); },
+      function(){ var o = opts.querySelectorAll('.opt'); if (o.length < 6) return false; if (!opts.querySelector('.opt[aria-pressed="true"]')) o[0].click(); return pk('Continue'); },
       function(){ return mode === null && $('progTxt').textContent === 'Question 2 of 5' && opts.querySelector('.opt') && tx('How much is the Odoo licence?'); }
     ], k = 0;
     (function tick(){ if (k >= S.length) return; if (!busy && S[k]()) k++; setTimeout(tick, RM ? 40 : 500); })();
   }
   // v2 shortcuts: #ai opens the 5 questions, #quote (or #quote-cas / -eis / -auto / -partner) answers them and shows the quotation
-  var H = location.hash.match(/^#(form|ai|chat|quote|done)(?:-(cas|eis|auto|partner))?$/);
+  var H = location.hash.match(/^#(form|biz|ai|chat|quote|done)(?:-(cas|eis|auto|partner))?$/);
   if (H){
     sel = new Date(2026, 11, 19); pickedMin = 11*60; renderMonth(); renderTimes();
     openForm();
@@ -1282,10 +1361,19 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       [['e','maria@abctrading.ph'],['p','0917 123 4567'],['n','Maria Santos'],['c','ABC Trading Inc.'],['w','abctrading.ph'],['sw','QuickBooks']].forEach(function(x){ $(x[0]).value = x[1]; });
       $('need').selectedIndex = 1 + Math.max(0, ['cas','eis','auto','partner'].indexOf(H[2] || 'eis'));
       $('f').requestSubmit();
+      if (H[1] !== 'biz'){
+        var fx = ['cas','eis','auto','partner'].indexOf(H[2] || 'eis');
+        $('ind').selectedIndex = fx === 3 ? 9 : 1; $('staff').value = fx === 3 ? '12' : '45';
+        $('prob').value = ['Our books are still in Excel and the BIR reports take days to prepare every month.',
+          'Our invoices are still typed by hand and we are not sure what EIS needs from us before 31 December.',
+          'Our SLSP is built by hand in Excel and we chase 2307s from suppliers every quarter.',
+          'Our staff re-key client data into different software for each client, and quarter-end is a crunch.'][Math.max(0, fx)];
+        $('bf').requestSubmit();
+      }
       if (H[1] === 'chat') autoplay();
-      if (H[1] !== 'ai' && H[1] !== 'chat'){
+      if (H[1] !== 'ai' && H[1] !== 'chat' && H[1] !== 'biz'){
         run++; Qs = buildQs(); A = {pain:[0,3], vol:2, br:1, st:2, rep:[0,1,2,5]};
-        N = [{k:'What goes wrong today', t:'Our SLSP takes three days every month and still has errors.', qi:0}, {k:'Your question', t:'Can we keep QuickBooks while we move?', qi:2}];
+        N = [{k:'Your question', t:'Can we keep QuickBooks while we move?', qi:2}];
         renderQuote();
         if (H[1] === 'done'){ fillDone(); vid.pause(); pl.classList.remove('is-playing'); }
       }
