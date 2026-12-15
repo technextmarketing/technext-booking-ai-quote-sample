@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <title>Book your BIR Blueprint Call + chat with Nexi | TechNext (sample)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -518,7 +518,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-leaf small{margin-top:auto;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
   background:var(--blue-050);color:var(--blue-700);font:700 13px/1 var(--font)}
 .lk-leaf small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.motion .lock.go:not(.is-booked) .lk-leaf small::before{animation:lkPing2 1s ease-out infinite}
+.motion .lock.go:not(.is-booked):not(.is-failed) .lk-leaf small::before{animation:lkPing2 1s ease-out infinite}
 @keyframes lkPing2{0%{box-shadow:0 0 0 0 rgba(49,103,202,.5)}100%{box-shadow:0 0 0 7px rgba(49,103,202,0)}}
 .lk-leaf small{transition:opacity .15s .25s}
 .is-booked .lk-leaf small{opacity:0}
@@ -529,7 +529,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-back:nth-child(2){transform:translate3d(-58px,6px,-60px) rotate(-8deg)}
 .lk-back:nth-child(3){transform:translate3d(58px,8px,-60px) rotate(8deg)}
 .lk-back:nth-child(4){transform:translate3d(112px,28px,-120px) rotate(16deg)}
-.motion .lock.go:not(.is-booked) .lk-back{animation:lkShuffle 1.4s ease-in-out infinite alternate}
+.motion .lock.go:not(.is-booked):not(.is-failed) .lk-back{animation:lkShuffle 1.4s ease-in-out infinite alternate}
 .motion .lock.go .lk-back:nth-child(2),.motion .lock.go .lk-back:nth-child(3){animation-delay:-.7s}
 @keyframes lkShuffle{to{translate:0 -6px;rotate:2deg}}
 .is-booked .lk-back{opacity:0;filter:blur(8px)}
@@ -547,7 +547,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 /* "holding" scan light that sweeps the picked leaf while the slot is held */
 .lk-scan{position:absolute;left:0;right:0;top:46px;height:60px;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,rgba(111,160,245,0),rgba(111,160,245,.28) 70%,rgba(49,103,202,.7) 100%)}
-.motion .lock.go:not(.is-booked) .lk-scan{animation:lkScan .8s cubic-bezier(.45,0,.55,1) .2s infinite}
+.motion .lock.go:not(.is-booked):not(.is-failed) .lk-scan{animation:lkScan .8s cubic-bezier(.45,0,.55,1) .2s infinite}
 @keyframes lkScan{0%{opacity:0;translate:0 -50px}15%{opacity:1}85%{opacity:1}100%{opacity:0;translate:0 160px}}
 
 /* the BOOKED stamp */
@@ -569,13 +569,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-orbit path{fill:none;stroke-linecap:round}
 .lk-orbit .o1{stroke:var(--blue-100);stroke-width:1.5;stroke-dasharray:2 7}
 .lk-orbit .o2{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:22 78;stroke-dashoffset:22;opacity:0}
-.motion .lock.go:not(.is-booked) .lk-orbit .o2{opacity:.75;animation:lkTrail .95s linear}
+.motion .lock.go:not(.is-booked):not(.is-failed) .lk-orbit .o2{opacity:.75;animation:lkTrail .95s linear infinite}
 @keyframes lkTrail{from{stroke-dashoffset:22}to{stroke-dashoffset:-78}}
 .is-booked .lk-orbit{opacity:0;transition:opacity .4s}
 .lk-plane{position:absolute;left:0;top:0;z-index:4;transform:translateZ(44px);width:34px;height:34px;color:var(--blue);opacity:0;
   offset-path:path("M 20 140 A 200 110 0 1 1 420 140 A 200 110 0 1 1 20 140");offset-rotate:auto;offset-distance:0%}
 .lk-plane svg{width:100%;height:100%;display:block;rotate:45deg;filter:drop-shadow(0 6px 8px rgba(49,103,202,.35))}
-.motion .lock.go:not(.is-booked) .lk-plane{opacity:1;animation:lkFly .95s linear}
+.motion .lock.go:not(.is-booked):not(.is-failed) .lk-plane{opacity:1;animation:lkFly .95s linear infinite}
 @keyframes lkFly{to{offset-distance:100%}}
 .motion .is-booked .lk-plane{offset-path:path("M 20 140 C 40 30, 190 -6, 300 50");animation:lkLand .45s cubic-bezier(.5,0,.3,1) both}
 @keyframes lkLand{0%{offset-distance:0%;opacity:1}85%{offset-distance:100%;opacity:1;scale:1}100%{offset-distance:100%;opacity:0;scale:.2}}
@@ -636,6 +636,18 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-go i{display:block;height:100%;width:0;background:var(--blue);border-radius:inherit}
 .motion .is-booked .lk-go i{animation:lkGo 1.25s linear .55s forwards}
 @keyframes lkGo{to{width:100%}}
+.lk-slow{margin:14px auto 0;max-width:40ch;font:500 13.5px/1.45 var(--font);color:var(--amber);opacity:0;transition:opacity .4s}
+.is-slow .lk-slow{opacity:1}
+.lk-c{grid-area:1 / 1;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .35s,translate .5s var(--out)}
+.is-failed .lk-a{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.is-failed .lk-c{opacity:1;visibility:visible;translate:0 0;transition:opacity .4s .5s,translate .6s var(--out) .5s}
+.lk-c > p{margin:0 auto 18px;max-width:44ch;font-size:15px;line-height:1.55}
+.lk-c .lk-act{gap:10px}
+.is-failed .lk-back{opacity:.25}
+.is-failed .lk-pick{transform:rotate(-2deg);filter:grayscale(.6)}
+.is-failed .lk-leaf small,.is-failed .lk-orbit,.is-failed .lk-scan{opacity:0}
+.is-failed .lk-stage .lk-stamp{opacity:1;color:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px var(--amber)}
+.motion .is-failed .lk-stage .lk-stamp{animation:lkStamp .4s cubic-bezier(.3,1.5,.5,1) .15s both}
 .lk-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}
 .lk-skip{font:600 14px/1 var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);padding:8px 4px}
 .lk-skip:hover{color:var(--blue)}
@@ -946,6 +958,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
           <li><svg class="lk-i" viewBox="0 0 24 24"><circle class="r" cx="12" cy="12" r="9"/><path class="c" pathLength="1" d="m7.8 12.4 2.9 2.9 5.6-6"/></svg><span id="lkS2"></span></li>
           <li><svg class="lk-i" viewBox="0 0 24 24"><circle class="r" cx="12" cy="12" r="9"/><path class="c" pathLength="1" d="m7.8 12.4 2.9 2.9 5.6-6"/></svg><span>Preparing your confirmation email</span></li>
         </ol>
+        <p class="lk-slow">Odoo is taking a little longer than usual. Still booking, please keep this page open.</p>
       </div>
       <div class="lk-b">
         <p class="lk-kick">Booking received</p>
@@ -953,6 +966,11 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
         <p id="lkWhen"></p>
         <p class="lk-nxt">Next: a few quick questions about your business</p>
         <div class="lk-go"><i></i></div>
+      </div>
+      <div class="lk-c">
+        <h2 id="lkFH" tabindex="-1"></h2>
+        <p id="lkFP"></p>
+        <div class="lk-act"><button type="button" class="btn primary" id="lkPick2">Pick another time</button><button type="button" class="btn line" id="lkRetry">Try again</button></div>
       </div>
       <p class="lk-sr" id="lkLive" aria-live="polite"></p>
     </div>
@@ -1222,19 +1240,51 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('lkWhen').append(DAYS[sel.getDay()] + ', ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()] + ' ' + sel.getFullYear() + ', ' + fmt(pickedMin) + ' to ' + fmt(pickedMin + 15) + ' (' + $('tz').value + '). Confirmation goes to ');
     var b = document.createElement('b'); b.textContent = v('e'); $('lkWhen').append(b, '.');
     // reset, then play
-    lk.classList.remove('go','is-booked'); $('lkPick').classList.remove('punch'); $('lkWorld').classList.remove('shake'); $('lkBurst').innerHTML = '';
+    lk.classList.remove('go','is-booked','is-failed','is-slow','is-leaving'); $('lkPick').classList.remove('punch'); $('lkWorld').classList.remove('shake'); $('lkBurst').innerHTML = '';
+    lk.querySelector('.lk-stage .lk-stamp').textContent = 'Booked';
     [].forEach.call($('lkSteps').children, function(li){ li.className = ''; }); $('lkBar').style.setProperty('--p','0%'); $('lkLive').textContent = '';
     bk.classList.remove('is-form','is-biz','is-ai','is-done','is-quote'); bk.classList.add('is-lock'); window.scrollTo({top:0,behavior:'smooth'});
     void lk.offsetWidth; lk.classList.add('go');
-    $('lkLive').textContent = 'Locking in your slot.';
-    setTimeout(function(){ exitLock(my); }, RMx ? 1800 : 2600);   // ~3 s: exit starts at 2.6 s, business questions are on screen by 2.9 s
-    if (RMx){ finishLock(my); return; }
-    var steps = $('lkSteps').children;
-    [0,1,2].forEach(function(i){ setTimeout(function(){ if (my !== lockRun) return;
-      if (i) steps[i-1].className = 'ok'; steps[i].className = 'on'; $('lkBar').style.setProperty('--p', (i + 1) * 30 + '%'); }, 50 + i * 290); });
-    var done = false, end = function(){ if (done) return; done = true; finishLock(my); };
-    $('lkPlane').addEventListener('animationend', function h(e){ if (e.animationName !== 'lkFly') return; $('lkPlane').removeEventListener('animationend', h); end(); });
-    setTimeout(end, 1500);   // failsafe if the plane animation never ends
+    $('lkLive').textContent = 'Booking your slot with Odoo.';
+    // the loading lasts as long as the booking takes: each check ticks when its Odoo step answers, the plane circles until then
+    var steps = $('lkSteps').children, T0 = Date.now(), mode = LOCKMODE; LOCKMODE = '';
+    var mark = function(i, c){ if (my !== lockRun) return; steps[i].className = c; $('lkBar').style.setProperty('--p', (c === 'ok' ? (i + 1) * 33 : i * 33 + 12) + '%'); };
+    var slow = setTimeout(function(){ if (my === lockRun && !lk.classList.contains('is-booked')) lk.classList.add('is-slow'); }, 6000);
+    var giveUp = new Promise(function(_, no){ setTimeout(function(){ no(new Error('timeout')); }, 20000); }); giveUp.catch(function(){});
+    Promise.race([bookSlot(mode, mark), giveUp]).then(function(){
+      clearTimeout(slow); if (my !== lockRun) return;
+      setTimeout(function(){ atLapEnd(function(){ finishLock(my); }); }, Math.max(0, 900 - (Date.now() - T0)));   // never flash: at least 0.9 s
+    }, function(e){ clearTimeout(slow); failLock(my, e && e.message === 'taken' ? 'taken' : 'timeout'); });
+  }
+  /* Odoo timings, measured 15 Dec 2026 from Manila against technext.odoo.com/appointment/2 (read-only requests):
+     slot booking form 0.42-0.77 s (it is fetched when the time is picked, so it is usually ready), Odoo pages 0.7-1.9 s.
+     The submit itself (event + lead + emails) was not timed, to avoid a real booking: 1.2-2.4 s is an estimate.
+     Live version: these three waits are the real requests (GET /info, POST /submit, the confirmation page), not timers. */
+  var ODOO = {form:[420, 770], submit:[1200, 2400], confirm:[700, 1900]}, LOCKMODE = '';
+  function bookSlot(mode, mark){
+    var wait = function(r, f){ return new Promise(function(ok){ setTimeout(ok, (r[0] + Math.random() * (r[1] - r[0])) * (f || 1)); }); };
+    mark(0, 'on');
+    return wait(ODOO.form, .35).then(function(){ mark(0, 'ok'); mark(1, 'on'); return wait(ODOO.submit, mode === 'slow' ? 4 : 1); })
+      .then(function(){ if (mode === 'fail') throw new Error('taken'); mark(1, 'ok'); mark(2, 'on'); return wait(ODOO.confirm); })
+      .then(function(){ mark(2, 'ok'); });
+  }
+  function atLapEnd(cb){   // the plane lands from the start of its lap, so wait for the lap to finish
+    var p = $('lkPlane'), done = false, go = function(){ if (done) return; done = true; p.removeEventListener('animationiteration', go); cb(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    p.addEventListener('animationiteration', go); setTimeout(go, 600);
+    [p, lk.querySelector('.lk-orbit .o2')].forEach(function(x){ (x.getAnimations ? x.getAnimations() : []).forEach(function(an){ an.playbackRate = 3; }); });   // speed up the last lap
+  }
+  function failLock(my, why){
+    if (my !== lockRun || !bk.classList.contains('is-lock')) return;
+    var when = DAYS[sel.getDay()] + ' ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()].slice(0,3) + ', ' + fmt(pickedMin);
+    lk.querySelector('.lk-stage .lk-stamp').textContent = why === 'taken' ? 'Taken' : 'No reply';
+    $('lkFH').textContent = why === 'taken' ? 'That time was just taken' : 'Odoo did not answer in time';
+    $('lkFP').textContent = why === 'taken' ? 'Someone booked ' + when + ' a moment before you. Your details are kept, so you only need to pick another time.'
+      : 'Your booking for ' + when + ' was not confirmed. Your details are kept. Try again, or pick another time.';
+    $('lkRetry').style.display = why === 'taken' ? 'none' : '';
+    lk.classList.remove('is-slow'); lk.classList.add('is-failed');
+    $('lkLive').textContent = $('lkFH').textContent + '. ' + $('lkFP').textContent;
+    setTimeout(function(){ if (my === lockRun) $('lkFH').focus({preventScroll:true}); }, 500);
   }
   // exit: copy + stamp fade (.3 s), then the date card flies into the "Your meeting" bar and the business form rises in
   function exitLock(my){
@@ -1266,13 +1316,16 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function finishLock(my){
     if (my !== lockRun || !bk.classList.contains('is-lock')) return;
     [].forEach.call($('lkSteps').children, function(li){ li.className = 'ok'; }); $('lkBar').style.setProperty('--p','100%');
-    booked = true; lk.classList.add('is-booked');
+    booked = true; lk.classList.remove('is-slow'); lk.classList.add('is-booked');
+    setTimeout(function(){ exitLock(my); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1800 : 1650);
     $('lkLive').textContent = 'Booking received. ' + $('lkWhen').textContent;
     var RMx = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (RMx) return;
     setTimeout(function(){ if (my !== lockRun) return;   // stamp hits: punch the leaf, shake the stage, burst confetti
       $('lkPick').classList.add('punch'); $('lkWorld').classList.add('shake'); burst(); }, 620);
   }
+  $('lkPick2').onclick = function(){ lockRun++; bk.classList.remove('is-lock'); booked = false; pickedMin = null; renderTimes(); window.scrollTo({top:0,behavior:'smooth'}); };
+  $('lkRetry').onclick = function(){ openLock(); };
   function burst(){
     var box = $('lkBurst'), C = ['#3167CA','#6FA0F5','#1E4691','#DDE7F8','#137A4A','#3167CA'];
     for (var i = 0; i < 38; i++){
@@ -1810,14 +1863,14 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     (function tick(){ if (k >= S.length) return; if (!busy && S[k]()) k++; setTimeout(tick, RM ? 40 : 500); })();
   }
   // v2 shortcuts: #ai opens the 5 questions, #quote (or #quote-cas / -eis / -auto / -partner) answers them and shows the quotation
-  var H = location.hash.match(/^#(form|booked|biz|ai|chat|quote|done)(?:-(cas|eis|auto|partner))?$/);
+  var H = location.hash.match(/^#(form|booked|biz|ai|chat|quote|done)(?:-(cas|eis|auto|partner|slow|fail))?$/);
   if (H){
     sel = new Date(2026, 11, 19); pickedMin = 11*60; renderMonth(); renderTimes();
     openForm();
     if (H[1] !== 'form'){
       [['e','maria@abctrading.ph'],['p','0917 123 4567'],['n','Maria Santos'],['c','ABC Trading Inc.'],['w','abctrading.ph'],['sw','QuickBooks']].forEach(function(x){ $(x[0]).value = x[1]; });
       $('need').selectedIndex = 1 + Math.max(0, ['cas','eis','auto','partner'].indexOf(H[2] || 'eis'));
-      skipLock = H[1] !== 'booked'; $('f').requestSubmit(); skipLock = false;
+      skipLock = H[1] !== 'booked'; if (H[2] === 'slow' || H[2] === 'fail') LOCKMODE = H[2]; $('f').requestSubmit(); skipLock = false;
       if (H[1] !== 'biz' && H[1] !== 'booked'){
         var fx = ['cas','eis','auto','partner'].indexOf(H[2] || 'eis');
         $('ind').selectedIndex = fx === 3 ? 9 : 1; $('staff').value = fx === 3 ? '12' : '45';
