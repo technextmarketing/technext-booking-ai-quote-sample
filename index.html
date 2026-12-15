@@ -572,6 +572,63 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   .q-pain li{grid-template-columns:minmax(0,1fr);gap:2px}
   .q-pain svg{display:none}
 }
+/* ---------- phone, compact (15 Dec): each step fits one screen ---------- */
+@media screen and (max-width:767.98px){
+  body{padding:8px 8px 14px}
+  .pane{padding:16px}
+  .foot{margin:10px 0 0;font-size:12px;gap:14px}
+  /* first screen: calendar and times */
+  .info .logo{width:112px;margin-bottom:10px}
+  .warn{margin-bottom:10px}
+  .info h1.ttl{font-size:min(1.7rem,6.8vw);margin-bottom:10px}
+  .cal-title{font-size:1.15rem;margin-bottom:6px}
+  .grid > *{padding:1.5px}
+  .day{border-radius:9px;font-size:13.5px}
+  .times .t-head{height:40px}
+  /* after the calendar the big header steps back: logo only (the meeting bar shows date and time) */
+  .is-form .info,.is-biz .info,.is-ai .info{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .is-form .info > :not(.logo),.is-biz .info > :not(.logo),.is-ai .info > :not(.logo){display:none!important}
+  .is-form .info .logo,.is-biz .info .logo,.is-ai .info .logo{width:100px;margin:0}
+  .is-form .pane + .pane,.is-biz .pane + .pane,.is-ai .pane + .pane{border-top:0}
+  .when{flex-wrap:nowrap;margin:0 0 12px;padding:9px 12px;gap:8px}
+  .when p{font-size:13px}
+  .when span{font-size:10.5px}
+  .when .change{font-size:12.5px;padding:6px 2px;white-space:nowrap}
+  .form h2,.biz h2,.ai h2{font-size:1.25rem;margin:0 0 4px}
+  .form > p{display:none}
+  .biz > p{font-size:13.5px;line-height:1.45;margin:0 0 12px}
+  /* forms: short fields side by side, tighter inputs */
+  .fields{grid-template-columns:1fr 1fr;gap:10px}
+  .fields > div,.fields .err{grid-column:1 / -1}
+  #f .fields > div:nth-child(-n+4),#bf .fields > div:nth-child(-n+4){grid-column:auto}
+  .ph-x{display:none}
+  label{font-size:12.5px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  input,select,textarea{padding:9px 11px;border-radius:10px;font-size:15px}
+  select{padding-right:32px;background-position:right 8px center}
+  textarea{min-height:64px}
+  .actions{margin:12px 0 0}
+  .actions .btn{height:44px}
+  .cfnote{margin:8px 0 0;font-size:11.5px;line-height:1.4}
+  /* Nexi: the chat scrolls inside its own window so answers + chatbox stay on screen */
+  .ai{min-height:0}
+  .prog{margin:0 0 8px}
+  .chat{max-height:max(180px,calc(100svh - 510px));min-height:160px;overflow-y:auto}
+  .msg{font-size:14px;padding:9px 12px}
+  .opts{gap:4px;margin:8px 0 0;min-height:0}
+  .opt{min-height:24px;padding:3px 8px;font-size:11px;line-height:1.2;border-radius:999px}
+  .opts .btn{height:26px;padding:0 10px;font-size:11.5px;border-radius:8px;gap:5px}
+  .opts .btn svg{width:12px;height:12px}
+  .cbox{margin:8px 0 0}
+  .cnote{display:none}
+  .ai-foot{flex-direction:row;justify-content:space-between;padding-top:8px}
+  .ai-foot button{font-size:12px;white-space:nowrap}
+  .cbox input::placeholder{font-size:13.5px}
+  .done{padding:18px 16px}
+  .tb{height:42px}
+  .slots{gap:8px}
+  #f .fields input::placeholder,#bf .fields input::placeholder{font-size:13.5px}
+  .ai h2{font-size:min(1.25rem,4.6vw);white-space:nowrap}
+}
 @media print{
   @page{margin:14mm}
   body{background:#fff;padding:0;display:block}
@@ -647,7 +704,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     <form id="f" novalidate>
       <div class="fields">
         <div><label for="e">Email <b>*</b></label><input id="e" type="email" autocomplete="email" placeholder="name@company.com" spellcheck="false" autocapitalize="off" required></div>
-        <div><label for="p">Mobile number <b>*</b></label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxxx" required></div>
+        <div><label for="p">Mobile number <b>*</b></label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +63 917 123 4567" maxlength="24" required></div>
         <div><label for="n">Your name <b>*</b></label><input id="n" autocomplete="name" placeholder="e.g. Maria Santos" required></div>
         <div><label for="c">Company name <b>*</b></label><input id="c" autocomplete="organization" placeholder="e.g. ABC Trading Inc." required></div>
         <div><label for="w">Company website <b>*</b></label><input id="w" inputmode="url" autocomplete="url" placeholder="e.g. yourcompany.com" spellcheck="false" autocapitalize="off" required></div>
@@ -675,7 +732,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
         <div><label for="staff">Number of staff <b>*</b></label><input id="staff" inputmode="numeric" placeholder="For example 45" autocomplete="off" maxlength="6" required></div>
         <div><label for="ctry">Country <b>*</b></label>
           <select id="ctry" required><option selected>Philippines</option><option>Singapore</option><option>Other</option></select></div>
-        <div><label for="start">When do you want to start? <b>*</b></label>
+        <div><label for="start">When <span class="ph-x">do you want </span>to start? <b>*</b></label>
           <select id="start" required><option>Within 1 month</option><option selected>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just exploring</option></select></div>
         <div class="wide"><label for="sys">Current accounting or ERP system <b>*</b></label><input id="sys" placeholder="For example Xero, QuickBooks, SAP Business One, spreadsheets" autocomplete="off" required></div>
         <div class="wide"><label for="prob">What is the main problem you want solved? <b>*</b></label><textarea id="prob" maxlength="500" placeholder="For example: our SLSP takes three days every month and still has errors." required></textarea></div>
@@ -885,7 +942,8 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     e.preventDefault();
     var bad = [], v = function(id){ return $(id).value.trim(); };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('e'))) bad.push(['e','a valid email']);
-    if (v('p').replace(/\D/g,'').length < 10) bad.push(['p','a mobile number']);
+    var pd = v('p').replace(/\D/g,'').length;   // any country: + and 7 to 15 digits (spaces, dashes, brackets allowed)
+    if (!/^\+?[\d\s().-]+$/.test(v('p')) || pd < 7 || pd > 15) bad.push(['p','a mobile number (any country, e.g. +63 917 123 4567)']);
     if (v('n').length < 2) bad.push(['n','your name']);
     if (!v('c')) bad.push(['c','your company name']);
     if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/.test(v('w'))) bad.push(['w','your company website']);
@@ -1028,7 +1086,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function ansText(q){ var a = A[q.id]; return q.multi ? (a.length ? a.map(function(i){ return q.opts[i]; }).join(', ') : 'Not sure yet') : q.opts[a]; }
 
   var NX = 'assets/nexi-avatar.webp', NX_IDLE = 'assets/nexi-avatar-idle.webp';
-  function scrollChat(){ chat.scrollTop = chat.scrollHeight; requestAnimationFrame(function(){ chat.scrollTop = chat.scrollHeight; }); if (matchMedia('(max-width:767.98px)').matches) $('cbox').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'nearest'}); }
+  function scrollChat(){ chat.scrollTop = chat.scrollHeight; requestAnimationFrame(function(){ chat.scrollTop = chat.scrollHeight; }); }
   function botRow(cls, html, img){
     var last = chat.lastElementChild, r = document.createElement('div');
     r.className = 'row bot' + (last && last.classList.contains('bot') ? ' cont' : '');
