@@ -493,7 +493,6 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   position:relative;overflow:hidden;isolation:isolate;padding:28px 36px 32px}
 .is-lock .lock{display:flex}
 .is-lock .cal,.is-lock .times{display:none}
-.is-lock .picked{display:block}
 .lock::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(60% 55% at 50% 38%,var(--blue-050),rgba(234,240,251,0) 70%),
              radial-gradient(circle,rgba(49,103,202,.13) 1px,transparent 1.4px) 0 0/22px 22px;
@@ -521,11 +520,11 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-leaf small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .motion .lock.go:not(.is-booked) .lk-leaf small::before{animation:lkPing2 1s ease-out infinite}
 @keyframes lkPing2{0%{box-shadow:0 0 0 0 rgba(49,103,202,.5)}100%{box-shadow:0 0 0 7px rgba(49,103,202,0)}}
-.lk-leaf small{transition:opacity .2s .5s}
+.lk-leaf small{transition:opacity .15s .25s}
 .is-booked .lk-leaf small{opacity:0}
 .lk-pick em{color:var(--ink);font-weight:600}
 
-.lk-back{filter:blur(2.6px);opacity:.5;transition:transform .9s var(--out),opacity .7s,filter .7s}
+.lk-back{filter:blur(2.6px);opacity:.5;transition:transform .9s var(--out),opacity .35s,filter .35s}
 .lk-back:nth-child(1){transform:translate3d(-112px,26px,-120px) rotate(-17deg)}
 .lk-back:nth-child(2){transform:translate3d(-58px,6px,-60px) rotate(-8deg)}
 .lk-back:nth-child(3){transform:translate3d(58px,8px,-60px) rotate(8deg)}
@@ -552,16 +551,16 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 @keyframes lkScan{0%{opacity:0;translate:0 -50px}15%{opacity:1}85%{opacity:1}100%{opacity:0;translate:0 160px}}
 
 /* the BOOKED stamp */
-.lk-stamp{position:absolute;left:50%;top:86%;z-index:3;translate:-50% -50%;rotate:-7deg;opacity:0;pointer-events:none;
+.lk-stamp{position:absolute;left:50%;top:86%;z-index:3;transform:translateZ(40px);translate:-50% -50%;rotate:-7deg;opacity:0;pointer-events:none;
   padding:8px 16px 7px;border:3.5px solid var(--ok);border-radius:10px;color:var(--ok);background:rgba(255,255,255,.86);
   font:800 23px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px var(--ok)}
 .is-booked .lk-stamp{opacity:1}
 .motion .is-booked .lk-stamp{animation:lkStamp .4s cubic-bezier(.3,1.5,.5,1) .38s both}
 @keyframes lkStamp{0%{opacity:0;scale:2.7;rotate:-24deg;filter:blur(3px)}55%{opacity:1;filter:none}100%{opacity:1;scale:1;rotate:-7deg}}
-.lk-ring{position:absolute;left:50%;top:72%;z-index:1;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;
+.lk-ring{transform:translateZ(36px);position:absolute;left:50%;top:72%;z-index:1;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;
   border:2px solid var(--ok);opacity:0;pointer-events:none}
-.motion .is-booked .lk-ring{animation:lkRing .8s var(--out) .6s both}
+.motion .is-booked .lk-ring{animation:lkRing .8s var(--out) .6s forwards}
 .motion .is-booked .lk-ring.r2{animation-delay:.7s;border-color:var(--blue-300)}
 @keyframes lkRing{0%{opacity:.7;scale:.3}100%{opacity:0;scale:1.9}}
 
@@ -570,23 +569,26 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .lk-orbit path{fill:none;stroke-linecap:round}
 .lk-orbit .o1{stroke:var(--blue-100);stroke-width:1.5;stroke-dasharray:2 7}
 .lk-orbit .o2{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:22 78;stroke-dashoffset:22;opacity:0}
-.motion .lock.go:not(.is-booked) .lk-orbit .o2{opacity:.75;animation:lkTrail 1.1s linear}
+.motion .lock.go:not(.is-booked) .lk-orbit .o2{opacity:.75;animation:lkTrail .95s linear}
 @keyframes lkTrail{from{stroke-dashoffset:22}to{stroke-dashoffset:-78}}
 .is-booked .lk-orbit{opacity:0;transition:opacity .4s}
-.lk-plane{position:absolute;left:0;top:0;z-index:4;width:34px;height:34px;color:var(--blue);opacity:0;
+.lk-plane{position:absolute;left:0;top:0;z-index:4;transform:translateZ(44px);width:34px;height:34px;color:var(--blue);opacity:0;
   offset-path:path("M 20 140 A 200 110 0 1 1 420 140 A 200 110 0 1 1 20 140");offset-rotate:auto;offset-distance:0%}
 .lk-plane svg{width:100%;height:100%;display:block;rotate:45deg;filter:drop-shadow(0 6px 8px rgba(49,103,202,.35))}
-.motion .lock.go:not(.is-booked) .lk-plane{opacity:1;animation:lkFly 1.1s linear}
+.motion .lock.go:not(.is-booked) .lk-plane{opacity:1;animation:lkFly .95s linear}
 @keyframes lkFly{to{offset-distance:100%}}
 .motion .is-booked .lk-plane{offset-path:path("M 20 140 C 40 30, 190 -6, 300 50");animation:lkLand .45s cubic-bezier(.5,0,.3,1) both}
 @keyframes lkLand{0%{offset-distance:0%;opacity:1}85%{offset-distance:100%;opacity:1;scale:1}100%{offset-distance:100%;opacity:0;scale:.2}}
 
 /* confetti (pieces made in JS) */
-.lk-burst{position:absolute;left:50%;top:86%;z-index:5;width:0;height:0;pointer-events:none}
+.lk-burst{position:absolute;left:50%;top:86%;z-index:1;transform:translateZ(-30px);width:0;height:0;pointer-events:none}
 .lk-burst i{position:absolute;left:0;top:0;display:block;border-radius:2px}
 
 /* copy: phase A (holding) and phase B (booked) share one spot */
-.lk-copy{position:relative;width:100%;max-width:560px;display:grid;text-align:center}
+.lk-copy{position:relative;width:100%;max-width:560px;display:grid;text-align:center;margin-top:10px}
+.motion .lock.go .lk-a{animation:lkRise .45s var(--out) .1s backwards}
+.motion .lock.go .lk-stage{animation:lkStageIn .3s ease backwards}
+@keyframes lkStageIn{from{opacity:0}}
 .lk-a,.lk-b{grid-area:1 / 1;transition:opacity .45s,translate .6s var(--out)}
 .lk-b{opacity:0;translate:0 14px;visibility:hidden}
 .is-booked .lk-a{opacity:0;translate:0 -12px;visibility:hidden;transition:opacity .3s,translate .4s,visibility 0s .4s}
@@ -640,6 +642,22 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .motion .is-booked .lk-act{animation:lkWord .6s var(--out) 1.7s both}
 .lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+
+/* exit (15 Dec): text and stamp fade, then the booked date card flies into the "Your meeting" bar of the next step */
+.lock::before{transition:opacity .35s}
+.lock.is-leaving::before{opacity:0}
+.lock.is-leaving .lk-copy{opacity:0;translate:0 -14px;filter:blur(3px);transition:opacity .28s,translate .3s var(--out),filter .28s}
+.motion .lock.is-leaving .lk-ring,.lock.is-leaving .lk-burst{animation:none;opacity:0;transition:opacity .2s}
+.lk-ghost{position:fixed;left:0;top:0;z-index:60;margin:0;overflow:visible;transform-origin:0 0;pointer-events:none;will-change:transform,opacity}
+.lk-ghost .lk-stamp{opacity:1;top:96%;animation:none;transform:none}
+.lk-ghost .lk-top{border-radius:17px 17px 0 0}
+.biz .when.land{animation:lkLandBar .7s var(--out)}
+@keyframes lkLandBar{0%{background:var(--blue-100);box-shadow:0 0 0 0 rgba(49,103,202,.35)}60%{box-shadow:0 0 0 8px rgba(49,103,202,0)}100%{background:var(--blue-050)}}
+.motion .biz.enter .when{animation:lkBarIn .35s ease .32s backwards}
+@keyframes lkBarIn{from{opacity:0}}
+.motion .biz.enter h2,.motion .biz.enter > p,.motion .biz.enter .fields > div,.motion .biz.enter .actions,.motion .biz.enter .cfnote{
+  animation:lkRise .5s var(--out) backwards;animation-delay:calc(.12s + var(--i,0) * 45ms)}
+@keyframes lkRise{from{opacity:0;translate:0 14px}}
 @media screen and (max-width:1099.98px){
   .lock{grid-column:1 / -1;border-left:0}
 }
@@ -1175,11 +1193,14 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     if (bad.length){ $(bad[0][0]).focus(); return; }
     if (booked || skipLock) openBiz(); else openLock();   // 15 Dec: contact details sent -> slot booked animation; v4: then -> tell us about your business -> Nexi's 5 questions -> draft quotation
   });
-  function openBiz(){
+  function openBiz(fromLock){
     $('whenTxt3').textContent = $('whenTxt').textContent;
     $('bizWhen').textContent = DAYS[sel.getDay()] + ' ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()] + ', ' + fmt(pickedMin);
     if (!$('sys').value.trim()) $('sys').value = $('sw').value.trim();
     lockRun++; bk.classList.remove('is-form','is-ai','is-done','is-quote','is-lock'); bk.classList.add('is-biz'); window.scrollTo({top:0,behavior:'smooth'});
+    var bz = document.querySelector('.biz'); bz.classList.remove('enter'); lk.classList.remove('is-leaving');
+    if (fromLock === true){ [].forEach.call(bz.querySelectorAll('.fields > div'), function(d, i){ d.style.setProperty('--i', i + 2); });
+      bz.querySelector('.actions').style.setProperty('--i', 9); void bz.offsetWidth; bz.classList.add('enter'); setTimeout(function(){ bz.classList.remove('enter'); }, 1400); }
     if (!matchMedia('(max-width:767.98px)').matches) $('ind').focus({preventScroll:true});
   }
   $('bizBack').onclick = function(){ bk.classList.remove('is-biz'); bk.classList.add('is-form'); };
@@ -1206,14 +1227,41 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     bk.classList.remove('is-form','is-biz','is-ai','is-done','is-quote'); bk.classList.add('is-lock'); window.scrollTo({top:0,behavior:'smooth'});
     void lk.offsetWidth; lk.classList.add('go');
     $('lkLive').textContent = 'Locking in your slot.';
-    setTimeout(function(){ if (my === lockRun && bk.classList.contains('is-lock')) openBiz(); }, RMx ? 1800 : 3000);   // 3 s, then straight to the business questions
+    setTimeout(function(){ exitLock(my); }, RMx ? 1800 : 2600);   // ~3 s: exit starts at 2.6 s, business questions are on screen by 2.9 s
     if (RMx){ finishLock(my); return; }
     var steps = $('lkSteps').children;
     [0,1,2].forEach(function(i){ setTimeout(function(){ if (my !== lockRun) return;
-      if (i) steps[i-1].className = 'ok'; steps[i].className = 'on'; $('lkBar').style.setProperty('--p', (i + 1) * 30 + '%'); }, 60 + i * 340); });
+      if (i) steps[i-1].className = 'ok'; steps[i].className = 'on'; $('lkBar').style.setProperty('--p', (i + 1) * 30 + '%'); }, 50 + i * 290); });
     var done = false, end = function(){ if (done) return; done = true; finishLock(my); };
     $('lkPlane').addEventListener('animationend', function h(e){ if (e.animationName !== 'lkFly') return; $('lkPlane').removeEventListener('animationend', h); end(); });
     setTimeout(end, 1500);   // failsafe if the plane animation never ends
+  }
+  // exit: copy + stamp fade (.3 s), then the date card flies into the "Your meeting" bar and the business form rises in
+  function exitLock(my){
+    if (my !== lockRun || !bk.classList.contains('is-lock')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ openBiz(); return; }
+    lk.classList.add('is-leaving');
+    setTimeout(function(){
+      if (my !== lockRun || !bk.classList.contains('is-lock')) return;
+      var leaf = $('lkPick'), r1 = leaf.getBoundingClientRect(), W = leaf.offsetWidth, k1 = r1.width / W;
+      var g = leaf.cloneNode(true); g.removeAttribute('id'); g.className = 'lk-leaf lk-pick lk-ghost';
+      [].forEach.call(g.querySelectorAll('[id]'), function(x){ x.removeAttribute('id'); });
+      var sm = g.querySelector('small'); if (sm) sm.remove(); var sc = g.querySelector('.lk-scan'); if (sc) sc.remove();
+      var st = document.createElement('span'); st.className = 'lk-stamp'; st.textContent = 'Booked'; g.appendChild(st);
+      document.body.appendChild(g);
+      openBiz(true);
+      var bar = document.querySelector('.biz .when'), r2 = bar.getBoundingClientRect(), H = leaf.offsetHeight || 220;
+      var k2 = (r2.height - 10) / H, x2 = r2.left + 10, y2 = r2.top + 5;
+      var mx = (r1.left + x2) / 2, my2 = Math.min(r1.top, y2) - 30;
+      var A = g.animate([
+        {transform:'translate(' + r1.left + 'px,' + r1.top + 'px) scale(' + k1 + ')', opacity:1},
+        {transform:'translate(' + mx + 'px,' + my2 + 'px) scale(' + ((k1 + k2) / 2) + ') rotate(-4deg)', opacity:1, offset:.45},
+        {transform:'translate(' + x2 + 'px,' + y2 + 'px) scale(' + k2 + ')', opacity:1, offset:.85},
+        {transform:'translate(' + x2 + 'px,' + y2 + 'px) scale(' + k2 * .9 + ')', opacity:0}
+      ], {duration:560, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
+      A.onfinish = function(){ g.remove(); bar.classList.remove('land'); void bar.offsetWidth; bar.classList.add('land'); };
+      setTimeout(function(){ g.remove(); }, 1200);   // failsafe
+    }, 300);
   }
   function finishLock(my){
     if (my !== lockRun || !bk.classList.contains('is-lock')) return;
@@ -1227,17 +1275,17 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   function burst(){
     var box = $('lkBurst'), C = ['#3167CA','#6FA0F5','#1E4691','#DDE7F8','#137A4A','#3167CA'];
-    for (var i = 0; i < 46; i++){
+    for (var i = 0; i < 38; i++){
       var p = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 170, s = 5 + Math.random() * 7, kind = i % 3;
       p.style.width = (kind === 0 ? s * .55 : s) + 'px'; p.style.height = (kind === 0 ? s * 1.9 : s) + 'px';
       if (kind === 1) p.style.borderRadius = '50%';
       p.style.background = C[i % C.length];
       box.appendChild(p);
-      var x = Math.cos(a) * r, y = Math.sin(a) * r * .75 - 40, rot = (Math.random() - .5) * 900;
+      var a2 = Math.PI + Math.random() * Math.PI, x = Math.cos(a2) * r * 1.1, y = Math.sin(a2) * r * .8 - 30, rot = (Math.random() - .5) * 900;
       p.animate([
         {transform:'translate(-50%,-50%) translate(0,0) rotate(0) scale(.4)', opacity:1},
         {transform:'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) rotate(' + rot * .6 + 'deg) scale(1)', opacity:1, offset:.55},
-        {transform:'translate(-50%,-50%) translate(' + x * 1.15 + 'px,' + (y + 140) + 'px) rotate(' + rot + 'deg) scale(.9)', opacity:0}
+        {transform:'translate(-50%,-50%) translate(' + x * 1.15 + 'px,' + (y + 70) + 'px) rotate(' + rot + 'deg) scale(.9)', opacity:0}
       ], {duration:1000 + Math.random() * 500, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards'});
     }
     setTimeout(function(){ box.innerHTML = ''; }, 2300);
