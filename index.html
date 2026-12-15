@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
 <title>Book your BIR Blueprint Call + chat with Nexi | TechNext (sample)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,6 +308,11 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .ai-foot button{font:600 13.5px/1.3 var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);padding:6px 0}
 .ai-foot button:hover{color:var(--blue)}
 .ai-foot button:disabled{visibility:hidden}
+.msg .psum{margin:8px 0;padding:10px 12px;display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.psum div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;font:500 13.5px/1.4 var(--font)}
+.psum dt{color:var(--muted);font-weight:600}
+.psum dd{margin:0;color:var(--ink)}
+@media (max-width:767.98px){.psum div{grid-template-columns:minmax(0,1fr);gap:0}}
 .build{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:9px}
 .build li{display:flex;align-items:center;gap:10px;font:500 14.5px/1.3 var(--font);color:var(--muted);transition:color .3s}
 .build li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
@@ -748,7 +753,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   <!-- step 2c (v3): chat with Nexi. 5 pain-point questions, her follow-ups, and a chatbox for the client's own questions -->
   <section class="pane ai" aria-labelledby="aiH">
     <div class="when"><p><span>Your meeting</span><strong id="whenTxt2"></strong></p><button type="button" class="change" id="aiEdit">Edit business details</button></div>
-    <h2 id="aiH">5 quick questions for your <span>quotation</span></h2>
+    <h2 id="aiH">5 questions on your <span>main problem</span></h2>
     <div class="ai-body">
       <div class="ai-main">
         <div class="prog"><ol id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span id="progTxt">Question 1 of 5</span></div>
@@ -759,7 +764,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
           <input id="cin" maxlength="300" placeholder="Ask Nexi a question, or add detail" enterkeyhint="send">
           <button type="submit" id="csend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></button>
         </form>
-        <p class="cnote">Type your own question any time. Nexi adds it to your notes for the call.</p>
+        <p class="cnote">Pick an answer or type your own. A question to Nexi goes into your notes for the call.</p>
         <div class="ai-foot"><button type="button" id="aiBack" disabled>Previous question</button><button type="button" id="aiSkip">Skip this, we'll cover it on the call</button></div>
       </div>
     </div>
@@ -1002,8 +1007,8 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     startFilm(true);
   }
 
-  /* ================= v2: AI assistant (5 questions) -> draft quotation =================
-     Sample logic: questions branch on the "primary focus" answer; the live version would send the answers to an AI
+  /* ================= Nexi: 5 questions about the main problem -> draft quotation =================
+     Sample logic (v5, 15 Dec): scripted problem threads picked from the main problem + focus; the live version would send the answers to an AI
      model and write the quotation into Odoo (sale.order from template). Prices = Dec 2026 package PLAN (not approved). */
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var chat = $('chat'), opts = $('opts');
@@ -1018,72 +1023,116 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   function dstr(d, short){ return (short ? '' : DAYS[d.getDay()] + ', ') + d.getDate() + ' ' + (short ? MONTHS[d.getMonth()].slice(0,3) : MONTHS[d.getMonth()]) + ' ' + d.getFullYear(); }
   function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
-  // pain points by call focus (accountant words). fix = what the quotation does about it; add = line it pulls in
-  var PAINS = [
-    [ {t:'Books still in Excel or loose-leaf', fix:'Your books move into a BIR CAS-ready system. Type it once.', add:'cas', hand:1},
-      {t:'BIR reports take days to prepare', fix:'SLSP, 2307 and VAT reports come straight from your books.'},
-      {t:'Worried about BIR audits and penalties', fix:'Every entry keeps an audit trail, so you can show where each number came from.'},
-      {t:'Month-end closing is always late', fix:'Bank feeds and matched bills take the chasing out of month-end.', add:'auto'},
-      {t:'Data spread across too many files', fix:'Sales, purchases and accounting live in one database.'} ],
-    [ {t:'Not sure what EIS needs from us', fix:'The EIS readiness assessment gives you a written action list.', add:'eis'},
-      {t:'Our software cannot issue e-invoices', fix:'Your adviser maps how your invoices reach EIS, from your system or Odoo.', add:'eis'},
-      {t:'Invoices still written or typed by hand', fix:'Invoices come out of the system in series, typed once.', add:'cas', hand:1},
-      {t:'Running out of time before 31 Dec', fix:'We start with the steps EIS needs first, then the rest.', urgent:1},
-      {t:'No one on the team owns this', fix:'Your adviser team guides each step, and Compliance Care stays after go-live.'} ],
-    [ {t:'SLSP built by hand in Excel', fix:'Your SLSP comes straight from your books.', hand:1},
-      {t:'Chasing 2307s every quarter', fix:'2307s are prepared from the bills you already recorded.', add:'auto'},
-      {t:'Bank reconciliation takes too long', fix:'Bank feeds match payments for you to approve.', add:'auto'},
-      {t:'Quarter-end is a scramble', fix:'Quarter-end reports are ready from the same numbers, any day.'},
-      {t:'Errors found after filing', fix:'Every report pulls from one set of books, so totals match.'} ],
-    [ {t:'Each client uses different software', fix:'One routine on one system, client after client.'},
-      {t:'Staff re-key client data', fix:'Bank feeds and bills come in once. No re-keying.', add:'auto', hand:1},
-      {t:'Quarter-end crunch across all clients', fix:'Client reports are ready from their books, any day.'},
-      {t:'Hard to grow without hiring', fix:'Each new client follows the same set-up routine.'},
-      {t:'Clients ask about CAS and EIS', fix:'We set up your clients\' CAS with you, so you can say yes.'} ]
-  ];
-  var KW = [
-    [/excel|spreadsheet|loose.?leaf|manual|by hand|handwrit|paper|notebook|ledger/, /slsp|report|2550|1601|vat return|takes? (days|long|hours)|prepar/, /audit|penalt|\bfine|rdo|letter|open case|assessment/, /month.?end|clos(e|ing)|late|reconcil|bank/, /files|scattered|spread|too many|several (system|file|sheet)|retyp|re-?key|twice|duplicate/],
-    [/requirement|what .*(need|required)|not sure|don.?t know|no idea|confus|unclear|what (is|are) (eis|e-?invoic)/, /software|system|pos\b|cannot|can.?t|doesn.?t (support|issue)|not (able|compatible)/, /by hand|handwrit|typed|manual|booklet|receipt book|official receipt/, /deadline|31 dec|december|urgent|asap|soon|rush|running out|close/, /no one|nobody|in charge|owns?\b|no staff|small team|busy|resource/],
-    [/slsp|excel|by hand|manual|spreadsheet/, /2307|withholding|ewt|chas/, /bank|reconcil/, /quarter|qtr|scramble|crunch|deadline/, /error|mistake|wrong|amend|penalt|mismatch|do(es)?n.?t match/],
-    [/different (software|system|tool)|each client|many systems|various/, /re-?key|retyp|encod|data entry|manual|by hand/, /quarter|crunch|deadline|peak|overtime/, /grow|hire|hiring|scale|capacity|more clients/, /\bcas\b|\beis\b|clients? ask|e-?invoic/]
-  ];
+  // v5 (15 Dec): Nexi asks about the client's MAIN PROBLEM, not an interview. She reads everything they gave us
+  // (focus, software, business, the main problem in their own words), picks the thread that fits the problem, and each
+  // question follows from the last answer. Sample = scripted threads; live = an AI call that writes each question.
   function prob(){ return val('prob'); }
-  function guessPains(){
-    var t = prob().toLowerCase(), out = [];
-    if (!t) return out;
-    KW[focusIx()].forEach(function(re, k){ if (out.length < 3 && re.test(t)) out.push(k); });
-    return out;
+  function noteQ(){ var pb = prob(); return pb.length > 140 ? pb.slice(0, 137).replace(/\s+\S*$/, '') + '\u2026' : pb; }
+  function sysName(){ var s = val('sys') || val('sw'); return !s || /^(none|no|wala|n\/?a)\b/i.test(s) ? 'your current system' : s; }
+  function o(t, e, x){ var r = {t:t, e:e || ''}; if (x) for (var k in x) r[k] = x[k]; return r; }
+  var ELSE = function(){ return o('Something else', '', {vague:1, more:'Tell me in a few words. What happens?'}); };
+  var NOTSURE = function(t){ return o(t || 'Not sure', '', {vague:1, more:'No problem. What do you see when it happens? A few words is enough.'}); };
+  function uniq(list){ var seen = {}; return list.filter(function(x){ var k = x.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); }
+
+  var VOLQ = function(ask){ return { id:'vol', short:'Invoices a month', num:[200,1000,5000], def:1, after:'br', ask:function(){ return ask; },
+    opts:function(){ return [o('Under 200','Under 200 a month, noted.',{n:0}), o('200 to 1,000','200 to 1,000 a month, noted.',{n:1}),
+      o('1,000 to 5,000','1,000 to 5,000 a month, noted.',{n:2}), o('More than 5,000','More than 5,000 a month. We plan the data import with care.',{n:3})]; } }; };
+  var BRQ = { id:'br', short:'Branches or TINs', num:[1,3,10], def:0, ask:function(){ return 'And is that for one TIN, or for branches too?'; },
+    opts:function(){ return [o('Just one TIN','One TIN, noted.',{n:0}), o('2 to 3 branches','2 to 3 branches, noted.',{n:1}),
+      o('4 to 10 branches','4 to 10 branches, noted.',{n:2}), o('More than 10','More than 10. Your adviser maps every entity with you.',{n:3})]; } };
+  var TROUBLE = { id:'q5', short:'What it has cost so far', ask:function(){ return 'Last one. Has it caused any trouble with the BIR yet, or is it mostly the time it takes?'; },
+    opts:function(){ return [o('BIR letters or penalties','',{urgent:1, fix:'Every entry keeps an audit trail, so you can show where each number came from.'}),
+      o('Late or amended filings','',{urgent:1, fix:'Reports are ready from the books any day, so filings go out on time.'}),
+      o('Mostly the time it takes',''), o('Nothing yet, we want to stay ahead','')]; } };
+  function firstQ(ask){ return function(){ return 'You said: <q>' + esc(noteQ()) + '</q> ' + ask; }; }
+
+  var THREADS = {
+    books: [
+      { id:'q1', short:'Where it hurts most', ask:firstQ('Where does it hurt most?'), opts:function(){ return [
+        o('Typing the same entries twice','So the double typing hurts most.',{fix:'Each entry is typed once and flows to the books and the BIR reports.'}),
+        o('BIR reports take days','So the BIR reports are the slow part.',{fix:'SLSP, 2307 and VAT reports come straight from your books.'}),
+        o('Finding records when the BIR asks','So finding records is the hard part.',{fix:'Every entry keeps its document and audit trail, ready when the BIR asks.'}),
+        o('Month-end is always late','So month-end is where it hurts.',{fix:'Bank feeds and matched bills take the chasing out of month-end.', add:'auto'}), ELSE()]; } },
+      { id:'q2', short:'Books kept in', ask:function(){ return 'What are the books kept in today?'; }, opts:function(){ return uniq([
+        o('Excel','Excel, noted.',{manual:1}), o('Loose-leaf or bound books','Loose-leaf books, noted.',{manual:1}),
+        o(sysName(), sysName() + ', noted.'), o('A mix of these','A mix, noted.',{manual:1})]); } },
+      { id:'q3', short:'BIR CAS registration', ask:function(){ return 'Have you started on BIR CAS registration yet?'; }, opts:function(){ return [
+        o('Not started yet','Not started yet. That is fine, we start from the documents.',{st:0, add:'cas'}), o('Application filed','Filed already, good.',{st:1}),
+        o('Registered, the system needs updating','Registered already. Then it is about updating the system.',{st:2}), NOTSURE()]; } },
+      VOLQ('About how many sales invoices do you issue a month?'), TROUBLE ],
+    reports: [
+      { id:'q1', short:'Slowest part', ask:firstQ('Which part takes the longest?'), opts:function(){ return [
+        o('Pulling the sales and purchase lists together','So pulling the lists together is the slow part.',{fix:'Your SLSP comes straight from the invoices and bills already in the system.'}),
+        o('Checking it against the books','So the checking is the slow part.',{fix:'Every report pulls from one set of books, so the totals match without a separate check.'}),
+        o('Fixing TINs and supplier details','So fixing TINs and supplier details is the slow part.',{fix:'Each customer and supplier is kept once, with the TIN checked when it is entered.'}),
+        o('Getting it into the BIR format','So getting it into the BIR format is the slow part.',{fix:'Reports export in the format the BIR asks for.'}), ELSE()]; } },
+      { id:'q2', short:'Usual errors', ask:function(){ return 'When there are errors, what are they usually?'; }, opts:function(){ return [
+        o('Wrong or missing TINs','Wrong TINs, noted.',{fix:'TINs are checked once, when entered, and reused on every report.'}),
+        o('Totals that don\'t match the books','Totals that don\'t match, noted.',{fix:'Reports and books share the same entries, so the totals agree.'}),
+        o('Missing invoices or bills','Missing invoices and bills, noted.',{fix:'Supplier bills are read into the system and matched, so none go missing.', add:'auto'}),
+        NOTSURE('Not sure where they come from')]; } },
+      { id:'q3', short:'How it is done now', ask:function(){ return 'How do the sales and purchase figures get into the SLSP now?'; }, opts:function(){ return [
+        o('Exported from ' + sysName() + ', then fixed in Excel','Exported, then fixed in Excel. That is where the days go.'),
+        o('Typed in by hand','Typed in by hand. That explains the time and the errors.',{manual:1, add:'cas', fix:'Entries are typed once, in the system, and every report reuses them.'}),
+        o('Our bookkeeper or firm does it','Your bookkeeper does it, noted.'), ELSE()]; } },
+      VOLQ('About how many invoices go into it each month?'), TROUBLE ],
+    eis: [
+      { id:'q1', short:'Main worry', ask:firstQ('What worries you most about it?'), opts:function(){ return [
+        o('Not knowing what EIS needs from us','So the open question is what EIS needs from you.',{fix:'The EIS readiness assessment gives you a written action list.', add:'eis'}),
+        o('Our system can\'t send e-invoices','So your system is the blocker.',{fix:'Your adviser maps how your invoices reach EIS, from your system or Odoo.', add:'eis'}),
+        o('Invoices are still typed or written by hand','So the invoices are still made by hand.',{fix:'Invoices come out of the system in series, typed once.', add:'cas', manual:1}),
+        o('Running out of time','So time is the worry.',{fix:'We start with the steps EIS needs first, then the rest.', urgent:1, add:'eis'}), ELSE()]; } },
+      { id:'q2', short:'How invoices are made', ask:function(){ return 'How are your invoices made today?'; }, opts:function(){ return uniq([
+        o('From ' + sysName(),'From ' + sysName() + ', noted.'), o('Typed in Word or Excel','Typed in Word or Excel, noted.',{manual:1}),
+        o('Written in receipt booklets','Receipt booklets, noted.',{manual:1}), o('A mix of these','A mix, noted.',{manual:1})]); } },
+      { id:'q3', short:'Books today', ask:function(){ return 'Do your books already run on a registered CAS or CBA?'; }, opts:function(){ return [
+        o('Yes, CAS','CAS already. Then it is mostly the EIS link.',{st:0}), o('Yes, CBA','CBA, noted.',{st:1}),
+        o('No, manual or loose-leaf books','Manual books. Then the books come first, then EIS.',{st:2}), NOTSURE()]; } },
+      VOLQ('About how many invoices do you issue each month?'),
+      { id:'q5', short:'Heard about EIS', ask:function(){ return 'Last one. Has your RDO or your accountant said anything about EIS yet?'; }, opts:function(){ return [
+        o('Yes, we got a notice','',{urgent:1}), o('Our accountant raised it',''), o('Nothing yet',''), o('Not sure','')]; } } ],
+    close: [
+      { id:'q1', short:'What holds up month-end', ask:firstQ('What holds up month-end most?'), opts:function(){ return [
+        o('Matching bank payments','So bank matching holds it up.',{fix:'Bank feeds match payments for you to approve.', add:'auto'}),
+        o('Waiting for supplier bills','So it waits on supplier bills.',{fix:'Supplier bills are read into the system as they arrive.', add:'auto'}),
+        o('Chasing 2307s','So the 2307s hold it up.',{fix:'2307s are prepared from the bills you already recorded.', add:'auto'}),
+        o('Fixing entries after the fact','So fixing entries afterwards holds it up.',{fix:'Entries are checked when they are made, not at month-end.'}), ELSE()]; } },
+      { id:'q2', short:'Bank matching now', ask:function(){ return 'How are bank payments matched now?'; }, opts:function(){ return [
+        o('By hand, from statements in Excel','By hand from statements, noted.',{manual:1}), o('In ' + sysName() + ', one by one','One by one in ' + sysName() + ', noted.'),
+        o('Our bookkeeper does it','Your bookkeeper does it, noted.'), ELSE()]; } },
+      { id:'q3', short:'Bank accounts', ask:function(){ return 'How many bank accounts does that cover?'; }, opts:function(){ return [
+        o('1','One account, noted.'), o('2 to 3','2 to 3 accounts, noted.'), o('4 or more','4 or more accounts, noted.'), o('Not sure','No problem.')]; } },
+      VOLQ('About how many sales invoices go out each month?'), TROUBLE ],
+    firm: [
+      { id:'q1', short:'What eats staff time', ask:firstQ('What eats the most staff time?'), opts:function(){ return [
+        o('Re-keying client data','So the re-keying eats the time.',{fix:'Bank feeds and bills come in once. No re-keying.', add:'auto'}),
+        o('A different system for each client','So the different systems eat the time.',{fix:'One routine on one system, client after client.'}),
+        o('The quarter-end crunch','So quarter-end is the crunch.',{fix:'Client reports are ready from their books, any day.'}),
+        o('Clients asking about CAS and EIS','So the CAS and EIS questions take the time.',{fix:'We set up your clients\' CAS with you, so you can say yes.'}), ELSE()]; } },
+      { id:'q2', short:'Clients\' software', ask:function(){ return 'Which software are most of your clients on?'; }, opts:function(){ return [
+        o('A mix of QuickBooks, Xero and others','A mix, noted.'), o('Mostly Excel','Mostly Excel, noted.'), o('Their own systems, all different','All different, noted.'), ELSE()]; } },
+      { id:'q3', short:'How documents arrive', ask:function(){ return 'How do client documents reach your team?'; }, opts:function(){ return [
+        o('Email and photos','By email and photos, noted.'), o('Paper, picked up','On paper, noted.'), o('Shared folders','Shared folders, noted.'), o('A mix of these','A bit of everything, then.')]; } },
+      { id:'br', short:'Client companies', num:[5,20,50], def:0, ask:function(){ return 'How many client companies does this affect?'; }, opts:function(){ return [
+        o('1 to 5','1 to 5 clients, noted.',{n:0}), o('6 to 20','6 to 20 clients, noted.',{n:1}), o('21 to 50','21 to 50 clients, noted.',{n:2}), o('More than 50','More than 50. Your adviser plans the roll-out with you.',{n:3})]; } },
+      { id:'q5', short:'What it has cost so far', ask:function(){ return 'Last one. Has it led to late filings for any client yet, or is it mostly overtime?'; }, opts:function(){ return [
+        o('Late filings for some clients','',{urgent:1, fix:'Client reports are ready from their books any day, so filings go out on time.'}), o('Mostly overtime',''), o('We turn new clients away',''), o('Not yet','')]; } } ]
+  };
+  // which thread fits the main problem: the focus picked on the form wins if the note also points there
+  var THREAD_KW = { firm:/each client|client(s)?'? (data|software|system)|re-?key|our clients/, eis:/\beis\b|e-?invoic|einvoic|\bpti\b/,
+    reports:/slsp|2307|2550|vat return|alphalist|report/, close:/bank|reconcil|month.?end|clos(e|ing)/, books:/excel|spreadsheet|loose.?leaf|manual|by hand|\bbooks\b|\bcas\b/ };
+  var FOCUS_THREAD = ['books','eis','reports','firm'];
+  function pickThread(){
+    var t = prob().toLowerCase(), fd = FOCUS_THREAD[focusIx()], hit = [];
+    ['firm','eis','reports','close','books'].forEach(function(k){ if (THREAD_KW[k].test(t)) hit.push(k); });
+    return hit.indexOf(fd) > -1 ? fd : (hit[0] || fd);
   }
-  var N = [], mode = null, detailCb = null, busy = false;   // N = notes for the call {k, t, qi}
-  function buildQs(){
-    var f = focusIx(), partner = f === 3;
-    return [
-      { id:'pain', short:'Biggest headaches', multi:true, max:3, pre: guessPains(),
-        ask:'What slows ' + (partner ? 'your firm' : 'your team') + ' down most? Pick up to 3.' + (guessPains().length ? ' From your note, I already picked what matches. Change it if I got it wrong.' : ''),
-        opts: PAINS[f].map(function(x){ return x.t; }).concat(['Something else']) },
-      { id:'vol', short:'Invoices a month',
-        ask:(partner ? 'Across your clients, about how many sales invoices go out each month?' : 'About how many sales invoices and receipts does ' + esc(val('c')) + ' issue each month?') + ' So I size it right.',
-        opts:['Under 200','200 to 1,000','1,000 to 5,000','More than 5,000'],
-        ack:['Thanks, noted.','Thanks, noted.','Thanks, noted.','Thanks, noted. We plan the data import with care.'] },
-      { id:'br', short: partner ? 'Client companies, first year' : 'Branches / TINs',
-        ask: partner ? 'How many client companies would you move onto the system in the first year?' : 'How many branches or TINs need BIR-ready books?',
-        opts: partner ? ['1 to 5','6 to 20','21 to 50','More than 50'] : ['1 (head office only)','2 to 3','4 to 10','More than 10'],
-        ack: partner ? ['Thanks, noted.','Thanks, noted.','Thanks, noted.','Thanks. Your adviser plans the roll-out with you.'] :
-                       ['Thanks, noted.','Thanks. Each branch gets its own BIR reports.','Thanks. One set-up covers every branch.','Thanks. Your adviser maps every entity with you.'] },
-      [ { id:'st', short:'CAS / CBA status', ask:'Where are you with BIR CAS or CBA registration?',
-          opts:['Not started yet','Application filed','Registered, the system needs updating','Not sure'] },
-        { id:'st', short:'Current books', ask:'Do your books already run on a registered CAS or CBA?',
-          opts:['Yes, CAS','Yes, CBA','No, manual or loose-leaf books','Not sure'] },
-        { id:'st', short:'Reports made today', ask:'How are your SLSP and 2307s made today?',
-          opts:['By hand in Excel','Exported from our accounting software','Our bookkeeper or firm does it','Not sure'] },
-        { id:'st', short:'Firm\'s current method', ask:'How does your firm prepare client BIR reports today?',
-          opts:['Excel templates','Each client\'s own software','A mix of both','Not sure'] } ][f],
-      { id:'rep', short:'Reports from the system', multi:true, notSure:true, ask:'Last one. Which BIR reports should come straight from the system? Pick all that apply.',
-        opts:['SLSP (sales and purchases)','2307 and 1601-EQ','VAT return (2550Q)','Books of accounts','Alphalist','E-invoices for EIS'] }
-    ].map(function(q){ q.ack = q.ack || ['Got it.','Got it.','Got it.','Got it.']; return q; });
-  }
-  function qById(id){ return Qs.filter(function(q){ return q.id === id; })[0]; }
-  function ansText(q){ var a = A[q.id]; return q.multi ? (a.length ? a.map(function(i){ return q.opts[i]; }).join(', ') : 'Not sure yet') : q.opts[a]; }
+  var THREAD = 'books';
+  function buildQs(){ THREAD = pickThread(); return THREADS[THREAD]; }
+  function needBr(){ return +val('staff').replace(/[,\s]/g, '') >= 20 || /branch|tins\b|outlet|store/.test(prob().toLowerCase()); }
+  function nOf(id, d){ return A[id] && A[id].n !== undefined ? A[id].n : d; }
+  function ansText(q){ var a = A[q.id]; return a ? a.t : ''; }
+  var N = [], mode = null, detailCb = null, busy = false, openQ = null;   // N = notes for the call {k, t, qi}
 
   var NX = 'assets/nexi-avatar.webp', NX_IDLE = 'assets/nexi-avatar-idle.webp';
   function scrollChat(){ chat.scrollTop = chat.scrollHeight; requestAnimationFrame(function(){ chat.scrollTop = chat.scrollHeight; }); }
@@ -1112,102 +1161,113 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('aiBack').disabled = i === 0 || i >= 5;
   }
   function intro(){
-    var pb = prob(), sg = $('ctry').value !== 'Philippines';
-    return '<small>Nexi \u00b7 TechNext assistant</small>Hi ' + esc(first()) + ', I\'m Nexi. I read your note' + (pb ? ': <q>' + esc(pb.length > 140 ? pb.slice(0, 137).replace(/\s+\S*$/, '') + '\u2026' : pb) + '</q>' + (/[.!?\u2026]$/.test(pb.length > 140 ? '\u2026' : pb) ? '' : '.') : '.') +
-      ' Five quick questions about <b>' + esc(val('c')) + '</b> now, then I draft your quotation for Jeric and Neil to check with you on the call.' +
+    var sg = $('ctry').value !== 'Philippines';
+    return '<small>Nexi \u00b7 TechNext assistant</small>Hi ' + esc(first()) + ', I\'m Nexi. I read everything you told us about <b>' + esc(val('c').replace(/\.$/, '')) + '</b>.' +
+      ' I\'d like to understand your main problem a little better, then I draft your quotation for Jeric and Neil to check with you on the call.' +
       (sg ? ' BIR rules are Philippine rules, so your adviser checks what applies in ' + esc($('ctry').value === 'Singapore' ? 'Singapore' : 'your country') + '.' : '');
   }
-  function setMode(m, ph){ mode = m; $('cbox').classList.toggle('ask', m === 'detail'); $('cin').placeholder = ph || 'Ask Nexi a question, or add detail'; }
+  function setMode(m, ph){ mode = m; $('cbox').classList.toggle('ask', m === 'detail' || m === 'answer'); $('cin').placeholder = ph || 'Ask Nexi a question, or add detail'; }
+  // what Nexi says before question i: a short echo of the last answer, then the question
+  function askHtml(i){
+    var q = Qs[i], p = Qs[i - 1], a = p ? ((p.after && A[p.after] && A[p.after].asked) ? A[p.after] : A[p.id]) : null;
+    return (a && a.e ? a.e + ' ' : '') + q.ask();
+  }
 
   function openAI(){
-    Qs = buildQs(); A = {}; N = []; QUOTE = null; run++; setMode(null);
+    Qs = buildQs(); A = {}; N = []; QUOTE = null; run++; setMode(null); openQ = null;
     $('whenTxt2').textContent = $('whenTxt').textContent;
     bk.classList.remove('is-form','is-done','is-quote','is-biz'); bk.classList.add('is-ai'); window.scrollTo({top:0,behavior:'smooth'});
     chat.innerHTML = ''; opts.innerHTML = ''; progress(0);
     var my = run;
-    say(intro(), 500, my).then(function(){ return ask(0, my); }).catch(function(){});
+    say(intro(), 500, my).then(function(){ return flow(0, my); }).catch(function(){});
   }
   // go back: rebuild the chat up to question i (instant), then ask it again
   function rewind(i){
-    run++; var my = run; chat.innerHTML = ''; opts.innerHTML = ''; setMode(null); setBusy(false);
-    Qs.forEach(function(q, k){ if (k >= i) delete A[q.id]; });
+    run++; var my = run; chat.innerHTML = ''; opts.innerHTML = ''; setMode(null); setBusy(false); openQ = null;
+    Qs.forEach(function(q, k){ if (k >= i){ delete A[q.id]; if (q.after) delete A[q.after]; } });
     N = N.filter(function(n){ return n.qi < i; });
     bot(intro());
     for (var k = 0; k < i; k++){
-      bot('<small>Question ' + (k + 1) + ' of 5</small>' + Qs[k].ask); me(ansText(Qs[k]));
+      bot(askHtml(k)); me(ansText(Qs[k]));
+      if (Qs[k].after && A[Qs[k].after] && A[Qs[k].after].asked){ bot((A[Qs[k].id].e ? A[Qs[k].id].e + ' ' : '') + BRQ.ask()); me(A[Qs[k].after].t); }
       N.forEach(function(n){ if (n.qi === k){ me(n.t); } });
     }
-    ask(i, my).catch(function(){});
+    flow(i, my).catch(function(){});
   }
   function chip(label, delay){ var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = label; b.style.animationDelay = (delay || 0) + 'ms'; return b; }
-  function ask(i, my){
-    progress(i); opts.innerHTML = ''; setMode(null); if (!$('cin').value.trim()) opts.classList.remove('typing');
-    var q = Qs[i];
-    return say('<small>Question ' + (i + 1) + ' of 5</small>' + q.ask, 700, my).then(function(r){
-      markQ(r);
-      var picked = [], btns = [];
-      q.opts.forEach(function(o, k){
-        var b = chip(o, k * 50); btns.push(b);
-        if (q.multi) b.setAttribute('aria-pressed', 'false');
-        b.onclick = function(){
-          if (!q.multi){ answer(i, k, my); return; }
-          var on = b.getAttribute('aria-pressed') !== 'true';
-          if (on && q.max && picked.length >= q.max) return;
-          b.setAttribute('aria-pressed', on);
-          if (on) picked.push(k); else picked.splice(picked.indexOf(k), 1);
-          if (q.max) btns.forEach(function(x){ x.disabled = picked.length >= q.max && x.getAttribute('aria-pressed') !== 'true'; });
-          go.disabled = !picked.length; go.firstChild.textContent = picked.length ? 'Continue with ' + picked.length : 'Pick at least one';
-        };
-        opts.appendChild(b);
+  // a typed answer counts as the answer; numbers are read for the size questions
+  function typedRec(q, text){
+    var r = o(text, 'Thanks, that helps.', {k:-1}), m = text.replace(/,/g, '').match(/\d+/);
+    if (q.num){ var x = m ? +m[0] : null; r.n = x === null ? q.def : (x <= q.num[0] ? 0 : x <= q.num[1] ? 1 : x <= q.num[2] ? 2 : 3); r.e = 'Noted.'; }
+    return r;
+  }
+  // ask one question: answer chips, or the client types their own answer in the chatbox
+  function askThis(q, html, my){
+    return say(html, 700, my).then(function(r){
+      markQ(r); opts.innerHTML = ''; if (!$('cin').value.trim()) opts.classList.remove('typing');
+      return new Promise(function(res){
+        q.opts().forEach(function(op, k){
+          var b = chip(op.t, k * 50);
+          b.onclick = function(){ if (my !== run || openQ === null) return; openQ = null; opts.innerHTML = ''; setMode(null); me(op.t); var rec = o(op.t, op.e, op); rec.k = k; res(rec); };
+          opts.appendChild(b);
+        });
+        openQ = { q:q, res:function(rec){ opts.innerHTML = ''; setMode(null); res(rec); } };
+        setMode('answer', 'Pick one above, or type your own answer');
+        var f = opts.querySelector('.opt'); if (f && document.activeElement !== $('cin') && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
       });
-      if (q.multi){
-        if (q.notSure){ var ns = chip('Not sure yet', q.opts.length * 50); ns.onclick = function(){ answer(i, [], my); }; opts.appendChild(ns); }
-        var go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary'; go.disabled = true;
-        go.innerHTML = 'Pick at least one<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-        go.style.animationDelay = ((q.opts.length + 1) * 50) + 'ms';
-        go.onclick = function(){ answer(i, picked.slice().sort(function(a, b){ return a - b; }), my); };
-        opts.appendChild(go);
-        (q.pre || []).forEach(function(k){ if (btns[k]) btns[k].click(); });
-      }
-      var f = opts.querySelector('.opt'); if (f && document.activeElement !== $('cin') && !matchMedia('(max-width:767.98px)').matches) f.focus({preventScroll:true});
     });
   }
-  function painAck(a){
-    var P = PAINS[focusIx()];
-    if (!a.length || (a.length === 1 && !P[a[0]])) return prob() ? 'Thanks. Your note covers it, and Jeric and Neil read it before the call.' : 'Thanks. Tell me more in a moment.';
-    return 'Thanks. I\'ll build your quotation around ' + (a.length === 1 ? 'that.' : 'these.');
-  }
-  // Nexi asks for more detail: the client types it in the chatbox, or skips
-  function askDetail(fu, i, my){
-    return say(fu.ask, 650, my).then(function(r){
+  // Nexi asks for a few words: the client types it in the chatbox, or skips
+  function askDetail(ask, my){
+    return say(ask, 650, my).then(function(r){
       markQ(r);
       return new Promise(function(res){
-        setMode('detail', 'Type your answer here');
+        setMode('detail', 'Type a few words here');
         opts.innerHTML = '';
-        var sk = chip('Skip this one'); sk.onclick = function(){ if (my !== run) return; detailCb = null; setMode(null); opts.innerHTML = ''; res(false); };
+        var sk = chip('Skip this one'); sk.onclick = function(){ if (my !== run) return; detailCb = null; setMode(null); opts.innerHTML = ''; me('Skip'); res(null); };
         opts.appendChild(sk);
-        detailCb = function(text){ N.push({k:fu.k, t:text, qi:i}); setMode(null); opts.innerHTML = ''; res(true); };
+        detailCb = function(text){ setMode(null); opts.innerHTML = ''; res(text); };
         if (!matchMedia('(max-width:767.98px)').matches){ pf = true; $('cin').focus({preventScroll:true}); pf = false; }
       });
-    }).then(function(sent){ return say(sent ? 'Got it. That goes in your notes for Jeric and Neil.' : 'No problem. Moving on.', 500, my); });
+    });
   }
-  function answer(i, a, my){
-    if (my !== run) return;
-    var q = Qs[i]; A[q.id] = a; opts.innerHTML = ''; me(ansText(q));
-    var ack = q.id === 'pain' ? painAck(a)
-      : q.multi ? (a.length ? 'Got it: ' + a.length + (a.length === 1 ? ' report' : ' reports') + ' from the system.' : 'No problem, we pick the reports with you on the call.')
-      : q.ack[a];
-    var fu = null;
-    if (q.id === 'pain' && !prob()) fu = {k:'What goes wrong today', ask:'Tell me in one line what goes wrong today. Like: <q>SLSP takes three days and still has errors.</q> Type it below, or skip.'};
-    if (q.id === 'st' && a === 3) fu = {k:q.short + ', more detail', ask:'No problem. Anything you know helps, like <q>our bookkeeper files by hand</q>. Type it below, or skip.'};
-    var p = say(ack, 550, my);
-    if (fu) p = p.then(function(){ return askDetail(fu, i, my); });
-    (i < 4 ? p.then(function(){ return ask(i + 1, my); }) : p.then(function(){ return build(my); })).catch(function(){});
+  // the conversation from question i: each answer leads into the next question
+  function flow(i, my){
+    if (my !== run) return Promise.resolve();
+    if (i >= Qs.length) return playBack(my);
+    var q = Qs[i]; progress(i);
+    return askThis(q, askHtml(i), my).then(function(rec){
+      A[q.id] = rec;
+      if (!rec.vague) return;
+      return askDetail(rec.more, my).then(function(text){
+        if (text){ rec.t = text; rec.e = 'Thanks, that helps.'; } else rec.e = 'No problem.';
+      });
+    }).then(function(){
+      if (!q.after) return;
+      if (!needBr()){ A[q.after] = o('One TIN', '', {n:0}); return; }
+      return askThis(BRQ, (A[q.id].e ? A[q.id].e + ' ' : '') + BRQ.ask(), my).then(function(rec){ rec.asked = 1; A[q.after] = rec; });
+    }).then(function(){ return flow(i + 1, my); });
+  }
+  // after Q5: Nexi plays the main problem back, so the client can confirm or correct it
+  function sumRows(){
+    var rows = [['Main problem', noteQ()]];
+    Qs.forEach(function(q){ if (A[q.id]) rows.push([q.short, A[q.id].t]); if (q.after && A[q.after] && A[q.after].asked) rows.push([BRQ.short, A[q.after].t]); });
+    return rows;
+  }
+  function playBack(my){
+    progress(5);
+    var last = A[Qs[Qs.length - 1].id], html = (last && last.e ? last.e + ' ' : 'Thanks. ') + 'Here is your main problem as I understand it:<dl class="psum">' +
+      sumRows().map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>Did I get it right?';
+    var SQ = { id:'sum', opts:function(){ return [o('Yes, that\'s right',''), o('Add a correction','',{vague:1})]; } };
+    return askThis(SQ, html, my).then(function(rec){
+      if (rec.k === -1){ N.push({k:'Correction', t:rec.t, qi:5}); return; }
+      if (!rec.vague) return;
+      return askDetail('What should I change? Type it below.', my).then(function(text){ if (text) N.push({k:'Correction', t:text, qi:5}); });
+    }).then(function(){ return build(my); });
   }
   // the client's own questions: Nexi answers the common ones, every one goes into the notes for the call
   function reply(t){
-    var x = t.toLowerCase(), q = Qs[Object.keys(A).length] || {}, tail = ' I added it to your notes for the call.';
-    if (/\d/.test(x) && (q.id === 'vol' || q.id === 'br')) return 'Noted. Pick the closest option above so I can size your quotation.' + tail;
+    var x = t.toLowerCase(), tail = ' I added it to your notes for the call.';
     var R = [
       [/odoo|licen|subscription/, 'Odoo licences are not in TechNext\'s quotation. Odoo S.A. quotes and bills them directly.'],
       [/price|cost|how much|magkano|budget|expensive|discount|mahal/, 'Fair question. Your draft quotation shows the price for your answers. Jeric and Neil confirm scope and price on the call.'],
@@ -1234,12 +1294,15 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var t = $('cin').value.trim(); if (!t || busy) return;
     $('cin').value = ''; typingMode(false); me(t);
     if (mode === 'detail' && detailCb){ var cb = detailCb; detailCb = null; cb(t); return; }
-    N.push({k:/\?\s*$/.test(t) ? 'Your question' : 'Your note', t:t, qi:Object.keys(A).length});
+    // a question mark = their own question (answered, kept for the call); anything else answers the open question
+    if (openQ && !/\?\s*$/.test(t)){ var oq = openQ; openQ = null; oq.res(typedRec(oq.q, t)); return; }
+    var qi = Qs.filter(function(q){ return A[q.id]; }).length;
+    N.push({k:/\?\s*$/.test(t) ? 'Your question' : 'Your note', t:t, qi:qi});
     say(esc(reply(t)), 700, run).catch(function(){});
   });
   function build(my){
-    progress(5);
-    return say('Thanks, ' + esc(first()) + '. Drafting your quotation now.<ul class="build" id="build"><li>Reading your answers and notes</li><li>Matching TechNext services to your pain points</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
+    progress(5); setMode(null);
+    return say('Thanks, ' + esc(first()) + '. Drafting your quotation now.<ul class="build" id="build"><li>Reading everything you told me</li><li>Matching TechNext services to your main problem</li><li>Filling the TechNext quotation template</li></ul>', 600, my).then(function(){
       var li = $('build').children, k = 0;
       return new Promise(function(res){
         (function step(){
@@ -1251,19 +1314,29 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       });
     }).then(function(){ return wait(350); }).then(function(){ if (my !== run) return; renderQuote(); });
   }
+  // what the answers say for the quotation: fixes (with the lines they pull in), urgency, manual books, CAS status
+  function fixes(){ return Qs.map(function(q){ return A[q.id]; }).filter(function(a){ return a && (a.fix || a.add); }); }
+  function stOf(f){
+    var s = null, man = false;
+    Qs.forEach(function(q){ var a = A[q.id]; if (!a) return; if (a.st !== undefined && s === null) s = a.st; if (a.manual) man = true; });
+    if (f === 1 && THREAD !== 'eis') return man ? 2 : 0;
+    return s === null ? (man ? (f === 1 ? 2 : 0) : -1) : s;
+  }
+  var THREAD_FIX = { books:'Your books move into a BIR CAS-ready system, typed once, with the BIR reports straight from them.',
+    reports:'Your BIR reports come straight from one set of books, so they take minutes and the totals match.',
+    eis:'The EIS readiness assessment gives you a written action list, then your invoices are set up to reach EIS.',
+    close:'Bank feeds and matched bills take the chasing out of month-end.', firm:'One routine on one system, client after client.' };
+  var THREAD_REPS = { books:'SLSP, 2307, VAT and books of accounts', reports:'SLSP, 2307 and VAT', eis:'SLSP and e-invoice', close:'SLSP and 2307', firm:'SLSP, 2307 and VAT' };
 
   // ---------- quotation: lines from the answers (prices: Dec 2026 package plan, NOT approved) ----------
   var TIER = ['Starter','Standard','Plus'], CAS = [65000,125000,220000], CARE = [18000,28000,45000];
   var BR_COVER = ['1 TIN','up to 3 branches or TINs','up to 10 branches or TINs','more than 10 branches or TINs (scope confirmed on the call)'];
   function makeQuote(){
-    var f = focusIx(), t = Math.max([0,0,1,2][A.vol], [0,1,2,2][A.br]);
-    var QR = qById('rep'), reps = (A.rep || []).map(function(i){ return QR.opts[i].replace(/ \(.*\)/, ''); });
-    var wantsEIS = (A.rep || []).indexOf(5) > -1;
-    var repTxt = reps.length ? reps.filter(function(r){ return r !== 'E-invoices for EIS'; }).join(', ') : 'SLSP, 2307 and VAT';
-    if (!repTxt) repTxt = 'SLSP, 2307 and VAT';
+    var f = focusIx(), t = Math.max([0,0,1,2][nOf('vol', nOf('br', 0))], [0,1,2,2][nOf('br', 0)]), ST = stOf(f);
+    var wantsEIS = THREAD === 'eis' || /\beis\b|e-?invoic/i.test(prob()), repTxt = THREAD_REPS[THREAD];
     var casLine = function(tier, qty, note){
       return { t:'5 Days* BIR CAS Set-Up \u00b7 ' + TIER[tier], qty:qty || 1, unit:CAS[tier], uom:'Set-up',
-        d:(f === 0 && A.st === 2 ? 'Update of your registered system in Odoo' : 'Odoo set up for BIR CAS') + ': chart of accounts, VAT and withholding taxes, ' + repTxt + ' report formats, and ' + (f === 0 && A.st === 2 ? 'a check of your registered CAS records' : 'the documents for your CAS application') + '. Covers ' + (note || BR_COVER[A.br]) + '.' };
+        d:(f === 0 && ST === 2 ? 'Update of your registered system in Odoo' : 'Odoo set up for BIR CAS') + ': chart of accounts, VAT and withholding taxes, ' + repTxt + ' report formats, and ' + (f === 0 && ST === 2 ? 'a check of your registered CAS records' : 'the documents for your CAS application') + '. Covers ' + (note || BR_COVER[A.br]) + '.' };
     };
     var EIS = { t:'BIR EIS (E-Invoicing) readiness assessment', qty:1, unit:9990, uom:'Assessment',
       d:'Checks your invoice data, your Permit to Issue (PTI) steps and what your system must send to EIS. You get a written action list.' };
@@ -1271,13 +1344,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       d:'Bank feeds and supplier bills read into Odoo and matched, so 2307s and the SLSP fill themselves.' };
     var set = [], opt = [];
     if (f === 0){ set.push(casLine(t)); if (wantsEIS) set.push(EIS); opt.push(wantsEIS ? AUTO : EIS); }
-    else if (f === 1){ set.push(EIS); if (A.st >= 2) set.push(casLine(t)); else opt.push(casLine(t)); if (!opt.length) opt.push(AUTO); }
+    else if (f === 1){ set.push(EIS); if (ST >= 2) set.push(casLine(t)); else opt.push(casLine(t)); if (!opt.length) opt.push(AUTO); }
     else if (f === 2){ set.push(casLine(t)); set.push(AUTO); opt.push(EIS); if (wantsEIS){ set.push(EIS); opt = []; } }
     else { set.push(casLine(0, 1, 'your first client company')); opt.push({ t:'Each additional client company set-up', qty:1, unit:CAS[0], uom:'Set-up', d:'Same routine for the next client, run by your team with ours.' }); }
     // pain points pull their fix into the set-up (and out of "optional")
     var has = function(arr, t){ for (var k = 0; k < arr.length; k++) if (arr[k].t.split(' \u00b7')[0] === t.split(' \u00b7')[0]) return k; return -1; };
     var ensure = function(line){ var k = has(opt, line.t); if (k > -1) opt.splice(k, 1); if (has(set, line.t) < 0) set.push(line); };
-    (A.pain || []).forEach(function(i){ var P = PAINS[f][i]; if (!P || !P.add) return;
+    fixes().forEach(function(P){ if (!P.add) return;
       if (P.add === 'auto') ensure(AUTO); if (P.add === 'eis') ensure(EIS); if (P.add === 'cas' && f !== 3) ensure(casLine(t)); });
     if (!opt.length) [EIS, AUTO].forEach(function(l){ if (!opt.length && has(set, l.t) < 0) opt.push(l); });
     var care = { t:'Compliance Care \u00b7 ' + TIER[t], qty:12, unit:CARE[t], uom:'Months',
@@ -1307,12 +1380,13 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var optHtml = Q.opt.length ? '<div class="q-opt"><p class="d-k">Optional \u00b7 not in the total</p>' + Q.opt.map(function(l){
       return '<div class="q-opt-row"><div><strong>' + esc(l.t) + '</strong><small>' + esc(l.d) + '</small></div><b>' + peso(l.unit) + '</b></div>'; }).join('') +
       '<p class="q-opt-foot">Ask your adviser to add it on the call.</p></div>' : '';
-    var basis = bizRows().map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + Qs.filter(function(q){ return q.id !== 'pain'; }).map(function(q){ return '<div><dt>' + esc(q.short) + '</dt><dd>' + esc(ansText(q)) + '</dd></div>'; }).join('') +
-      '<div><dt>Primary focus</dt><dd>' + esc($('need').value) + '</dd></div>';
-    var PF = PAINS[focusIx()], myPains = (A.pain || []).map(function(i){ return PF[i]; }).filter(Boolean);
-    var kick = myPains.some(function(x){ return x.urgent; }) || $('start').selectedIndex === 0 ? 'Next open week' : 'Agreed on the call';
+    var basis = bizRows().concat(sumRows().slice(1), [['Primary focus', $('need').value]]).map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
+    var myPains = fixes().filter(function(x){ return x.fix; });
+    if (!myPains.length && A.q1) myPains = [{t:A.q1.t, fix:THREAD_FIX[THREAD]}];   // typed answer: the thread's main fix (live: the AI writes it)
+    var urgent = Qs.some(function(q){ return A[q.id] && A[q.id].urgent; });
+    var kick = urgent || $('start').selectedIndex === 0 ? 'Next open week' : 'Agreed on the call';
     var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    var painHtml = myPains.length ? '<div class="q-pain"><p class="d-k">Your pain points, and what fixes them</p><ul>' + myPains.map(function(x){ return '<li><strong>' + esc(x.t) + '</strong>' + ARROW + '<span>' + esc(x.fix) + '</span></li>'; }).join('') + '</ul></div>' : '';
+    var painHtml = myPains.length ? '<div class="q-pain"><p class="d-k">Your main problem, and what fixes it</p><ul>' + myPains.map(function(x){ return '<li><strong>' + esc(x.t) + '</strong>' + ARROW + '<span>' + esc(x.fix) + '</span></li>'; }).join('') + '</ul></div>' : '';
     var NN = (prob() ? [{k:'Main problem to solve', t:prob()}] : []).concat(N);
     var notesHtml = NN.length ? '<div class="q-notes"><p class="d-k">Your notes for the call</p><ul>' + NN.map(function(n){ return '<li><span>' + esc(n.k) + '</span>' + esc(n.t) + '</li>'; }).join('') + '</ul><p class="f">Jeric and Neil answer these on your call.</p></div>' : '';
     var steps = [
@@ -1374,7 +1448,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     $('qRedo').onclick = function(){ bk.classList.remove('is-quote'); bk.classList.add('is-ai'); rewind(0); };
   }
 
-  $('aiBack').onclick = function(){ var i = Object.keys(A).length; if (i > 0) rewind(i - 1); };
+  $('aiBack').onclick = function(){ var i = Qs.filter(function(q){ return A[q.id]; }).length; if (i > 0) rewind(i - 1); };
   $('aiSkip').onclick = function(){ run++; setBusy(false); QUOTE = null; N.forEach(function(){}); fillDone(); };
   $('aiEdit').onclick = function(){ run++; setBusy(false); bk.classList.remove('is-ai'); bk.classList.add('is-biz'); };
   $('dqView').onclick = function(){ vid.pause(); bk.classList.remove('is-done'); bk.classList.add('is-quote'); window.scrollTo({top:0}); };
@@ -1407,7 +1481,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
     var pk = function(t){ var b = [].filter.call(opts.querySelectorAll('button'), function(x){ return x.textContent.replace('\u2713\u00a0','').indexOf(t) === 0; })[0]; if (b) b.click(); return !!b; };
     var tx = function(t){ $('cin').value = t; $('cbox').requestSubmit(); return true; };
     var S = [
-      function(){ var o = opts.querySelectorAll('.opt'); if (o.length < 6) return false; if (!opts.querySelector('.opt[aria-pressed="true"]')) o[0].click(); return pk('Continue'); },
+      function(){ var c = opts.querySelectorAll('.opt'); if (c.length < 4) return false; c[1].click(); return true; },
       function(){ return mode === null && $('progTxt').textContent === 'Question 2 of 5' && opts.querySelector('.opt') && tx('How much is the Odoo licence?'); }
     ], k = 0;
     (function tick(){ if (k >= S.length) return; if (!busy && S[k]()) k++; setTimeout(tick, RM ? 40 : 500); })();
@@ -1432,7 +1506,9 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
       }
       if (H[1] === 'chat') autoplay();
       if (H[1] !== 'ai' && H[1] !== 'chat' && H[1] !== 'biz'){
-        run++; Qs = buildQs(); A = {pain:[0,3], vol:2, br:1, st:2, rep:[0,1,2,5]};
+        run++; Qs = buildQs(); A = {};
+        Qs.forEach(function(q, k){ var op = q.opts()[[1,0,1,2,0][k]]; A[q.id] = o(op.t, op.e, op); });
+        if (Qs[3].after) A.br = needBr() ? (function(){ var op = BRQ.opts()[1], r = o(op.t, op.e, op); r.asked = 1; return r; })() : o('One TIN', '', {n:0});
         N = [{k:'Your question', t:'Can we keep QuickBooks while we move?', qi:2}];
         renderQuote();
         if (H[1] === 'done'){ fillDone(); vid.pause(); pl.classList.remove('is-playing'); }
