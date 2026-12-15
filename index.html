@@ -499,7 +499,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   -webkit-mask:radial-gradient(75% 70% at 50% 40%,#000 40%,transparent 100%);mask:radial-gradient(75% 70% at 50% 40%,#000 40%,transparent 100%)}
 
 .lk-stage{position:relative;width:100%;height:300px;display:grid;place-items:center;perspective:1000px}
-.lk-world{position:relative;width:440px;height:280px;flex:none;transform-style:preserve-3d;transition:transform 1s var(--out)}
+.lk-world{position:relative;width:440px;height:280px;flex:none;margin-inline:min(0px, calc((100% - 440px) / 2));transform-style:preserve-3d;transition:transform 1s var(--out)}
 .is-booked .lk-world{transform:scale(1.06)}
 .lk-world.shake{animation:lkShake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes lkShake{15%{translate:-5px 3px}30%{translate:4px -3px}45%{translate:-3px 2px}60%{translate:2px -1px}80%{translate:-1px 0}100%{translate:0 0}}
@@ -638,14 +638,17 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 @keyframes lkGo{to{width:100%}}
 .lk-slow{margin:14px auto 0;max-width:40ch;font:500 13.5px/1.45 var(--font);color:var(--amber);opacity:0;transition:opacity .4s}
 .is-slow .lk-slow{opacity:1}
-.lk-c{grid-area:1 / 1;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .35s,translate .5s var(--out)}
+.lk-c{grid-area:1 / 1;padding-top:12px;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .35s,translate .5s var(--out)}
 .is-failed .lk-a{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-.is-failed .lk-c{opacity:1;visibility:visible;translate:0 0;transition:opacity .4s .5s,translate .6s var(--out) .5s}
+.is-failed .lk-c{opacity:1;visibility:visible;translate:0 0;transition:opacity .4s .25s,translate .6s var(--out) .25s}
 .lk-c > p{margin:0 auto 18px;max-width:44ch;font-size:15px;line-height:1.55}
 .lk-c .lk-act{gap:10px}
 .is-failed .lk-back{opacity:.25}
-.is-failed .lk-pick{transform:rotate(-2deg);filter:grayscale(.6)}
+.is-failed .lk-pick{transform:none;filter:grayscale(.6)}
 .is-failed .lk-leaf small,.is-failed .lk-orbit,.is-failed .lk-scan{opacity:0}
+.is-failed .lk-orbit{transition:opacity .25s}
+.motion .lock.go.is-failed .lk-plane{opacity:0;animation:lkFly .95s linear infinite;transition:opacity .25s}
+.motion .lock.go.is-failed .lk-orbit .o2{animation:lkTrail .95s linear infinite}
 .is-failed .lk-stage .lk-stamp{opacity:1;color:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px var(--amber)}
 .motion .is-failed .lk-stage .lk-stamp{animation:lkStamp .4s cubic-bezier(.3,1.5,.5,1) .15s both}
 .lk-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}
@@ -1276,7 +1279,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
   }
   function failLock(my, why){
     if (my !== lockRun || !bk.classList.contains('is-lock')) return;
-    var when = DAYS[sel.getDay()] + ' ' + sel.getDate() + ' ' + MONTHS[sel.getMonth()].slice(0,3) + ', ' + fmt(pickedMin);
+    var when = DAYS[sel.getDay()] + '\u00a0' + sel.getDate() + '\u00a0' + MONTHS[sel.getMonth()].slice(0,3) + ', ' + fmt(pickedMin).replace(/ /g, '\u00a0');
     lk.querySelector('.lk-stage .lk-stamp').textContent = why === 'taken' ? 'Taken' : 'No reply';
     $('lkFH').textContent = why === 'taken' ? 'That time was just taken' : 'Odoo did not answer in time';
     $('lkFP').textContent = why === 'taken' ? 'Someone booked ' + when + ' a moment before you. Your details are kept, so you only need to pick another time.'
